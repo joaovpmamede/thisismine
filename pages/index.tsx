@@ -1,9 +1,23 @@
-import type { NextPage } from 'next'
-import Head from 'next/head'
-import Image from 'next/image'
-import styles from '../styles/Home.module.css'
+import type { NextPage } from 'next';
+import Head from 'next/head';
+import Image from 'next/image';
+import Pusher from 'pusher-js';
+import * as PusherTypes from 'pusher-js';
+import styles from '../styles/Home.module.css';
+import { useEffect } from 'react';
+
+const pusher = new Pusher('e16ebffe4234704cefd0', {
+  cluster: 'eu',
+});
 
 const Home: NextPage = () => {
+  useEffect(() => {
+    const channel = pusher.subscribe('my-channel');
+    channel.bind('my-event', (data: { message: string }) => {
+      alert(data.message);
+    });
+  }, []);
+
   return (
     <div className={styles.container}>
       <Head>
@@ -66,7 +80,7 @@ const Home: NextPage = () => {
         </a>
       </footer>
     </div>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;
