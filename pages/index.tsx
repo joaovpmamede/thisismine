@@ -1,22 +1,49 @@
 import type { NextPage } from 'next';
 import Head from 'next/head';
 import Image from 'next/image';
+import { useCallback } from 'react';
 import Pusher from 'pusher-js';
-import * as PusherTypes from 'pusher-js';
 import styles from '../styles/Home.module.css';
-import { useEffect } from 'react';
 
-const pusher = new Pusher('e16ebffe4234704cefd0', {
-  cluster: 'eu',
+const pusher = new Pusher(process.env.NEXT_PUBLIC_PUSHER_KEY!, {
+  cluster: process.env.NEXT_PUBLIC_PUSHER_CLUSTER,
+  authEndpoint: '/api/pusher/auth',
+});
+const channel = pusher.subscribe('presence-my-channel');
+channel.bind('pusher:subscription_succeeded', () => {
+  console.log('Subscribed to channel');
 });
 
 const Home: NextPage = () => {
-  useEffect(() => {
-    const channel = pusher.subscribe('my-channel');
-    channel.bind('my-event', (data: { message: string }) => {
-      alert(data.message);
-    });
-  }, []);
+  const uploadPhoto = useCallback(
+    async (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files![0];
+      const filename = encodeURIComponent(file.name);
+      const res = await fetch(`/api/upload-url?file=${filename}`);
+      const { url, fields } = await res.json();
+      const formData = new FormData();
+
+      Object.entries({ ...fields, file }).forEach(([key, value]) => {
+        formData.append(key, value);
+      });
+
+      const upload = await fetch(url, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (upload.ok) {
+        const url = `${upload.url}/${filename}`;
+        channel.trigger('client-my-event', {
+          url,
+        });
+        console.log('Uploaded successfully!');
+      } else {
+        console.error('Upload failed.');
+      }
+    },
+    []
+  );
 
   return (
     <div className={styles.container}>
@@ -64,6 +91,14 @@ const Home: NextPage = () => {
               Instantly deploy your Next.js site to a public URL with Vercel.
             </p>
           </a>
+        </div>
+        <div>
+          <p>Upload a .png or .jpg image (max 1MB).</p>
+          <input
+            onChange={uploadPhoto}
+            type="file"
+            accept="image/png, image/jpeg"
+          />
         </div>
       </main>
 
