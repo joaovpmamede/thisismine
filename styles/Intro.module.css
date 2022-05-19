@@ -1,0 +1,30 @@
+.container {
+  position: relative;
+  width: 100vw;
+  height: calc(100vh - 133px);
+}
+
+.image{
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+  max-width: 60vw;
+  height: auto;
+}
+
+.title_wrap{
+  padding-top: 27vh;
+  padding-left: 10vw;
+}
+
+.title{
+  
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 50px;
+}
+
+.title span {
+  color: #75D0D1;
+}

@@ -1,0 +1,43 @@
+.container {
+  position: relative;
+  width: 944px;
+  height: calc(100vh - 133px);
+  margin: 0 auto;
+}
+
+.mask {
+  width: 944px;
+  height: 339px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 54px;
+  margin: 114px 0 11px;
+}
+
+.video{
+  width: 944px;
+  height: 544px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.generatedImage{
+  width: 944px;
+  height: 339px;
+}
+
+.hidden{
+  display: none;
+}
+
+.btns{
+  display: grid;
+  align-items: flex-end;
+  grid-template-columns: repeat(3,1fr);
+}
+
+.btn{
+  text-align: center;
+}
