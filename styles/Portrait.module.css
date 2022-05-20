@@ -11,7 +11,7 @@
   overflow: hidden;
   position: relative;
   border-radius: 54px;
-  margin: 114px 0 11px;
+  margin: 114px auto 11px;
 }
 
 .video{
@@ -21,6 +21,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%,-50%);
+  margin: 0 auto;
 }
 
 .generatedImage{
@@ -30,4 +31,25 @@
 
 .hidden{
   display: none;
+}
+
+.test{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-column-gap: 20px;
+}
+
+.test label {
+  color: #333;
+  font: 700 12px/20px 'IBM Plex Mono', monospace;
+}
+
+.test input {
+  color: #333;
+  font: 700 20px/20px 'IBM Plex Mono', monospace;
+  outline: none;
+  border: none;
+  border-bottom: 1px solid #333;
+  width: 60px;
+  text-align: right;
 }

@@ -35,6 +35,7 @@ const Portrait: NextPage = () => {
   const photoRef = useRef<HTMLCanvasElement>(null);
 
   const [photo, setPhoto] = useState<string | boolean>(false);
+  const [threshold, setThreshold] = useState<number>(64);
 
   const getVideo = useCallback(() => {
     navigator.mediaDevices
@@ -67,13 +68,17 @@ const Portrait: NextPage = () => {
         
         //read canvas and apply filter
         const sourceImageData = ctx.getImageData(0, 0, 944, 277);
-        const outputImageData = applyThreshold(sourceImageData, 64);
+        const outputImageData = applyThreshold(sourceImageData, threshold);
         ctx.putImageData(outputImageData, 0, 0);
         setPhoto(true);
         dispatch({type: 'update', key: 'image', value: photoRef.current.toDataURL()})
       }
     }
   };
+
+  const saveThreshold = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setThreshold(parseInt(e.currentTarget.value,10));
+  }
 
   const rejectPhoto = useCallback(() => {
     setPhoto(false);
@@ -112,6 +117,12 @@ const Portrait: NextPage = () => {
             <TakePhoto onClick={() => takePhoto()}></TakePhoto>
           </div>
         }
+
+        <div className={styles.test}>
+          <label>For testing purposes: insert threshold</label>
+          <input type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
+        </div>
+
 
         <span></span>
       </div>
