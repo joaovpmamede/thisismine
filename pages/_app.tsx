@@ -61,7 +61,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
               </div> : <div></div>
             }
               <Link href="/" passHref={true}>
-                <Uniqos />
+                <Uniqos href="/" />
               </Link>
               <div className="iqos"><Iqos/></div>
             </header>

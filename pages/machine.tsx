@@ -22,6 +22,8 @@ const Machine: NextPage = () => {
     dispatch({ type: "update", key: 'machine', value: index });
   }, [dispatch, setSelected]);
 
+  console.log('machine', machine);
+
   return (
     <div className="container">
       <h3 className={styles.title}>Escolhe a tua máquina</h3>
@@ -42,9 +44,9 @@ const Machine: NextPage = () => {
           <Link href={'/'}>Voltar</Link>
         </Button>
 
-        <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
+        {machine && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
           <Link href={'/type'}>Avançar</Link>
-        </Button>
+        </Button>}
 
         <span></span>
       </div>

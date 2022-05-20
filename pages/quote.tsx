@@ -1,8 +1,6 @@
 import type { NextPage } from 'next';
-import { useContext } from 'react';
 import Link from 'next/link';
 
-import AppContext from "../context/appContext";
 import styles from '../styles/SelectIcons.module.css';
 import Button from '../components/Button';
 

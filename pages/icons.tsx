@@ -59,7 +59,7 @@ const Icons: NextPage = () => {
             const CurrentIcon = Icons[index];
             return (
               <a href="#" key={`icon${index}`} className={`${styles.item} ${selected === 'icon' + (index + 1) ? styles.selected : ''}`} onClick={(e) => handleIconSelection(e, 'icon' + (index + 1))}>
-                <CurrentIcon />
+                <CurrentIcon color="black" />
               </a>
             );
           })}

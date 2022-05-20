@@ -1,7 +1,7 @@
 /*global window */
 
 import type { NextPage } from 'next';
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import Link from 'next/link';
 
 import AppContext from "../context/appContext";
@@ -9,23 +9,13 @@ import styles from '../styles/Preview.module.css';
 import Button from '../components/Button';
 import {Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10} from '../components/Icons/icons';
 
-const getWindowDimensions = () => {
-  let window = global.window;
-
-  const width = window.innerWidth
-  const height = window.innerHeight
-  return {
-      width,
-      height
-  };
-}
 
 const Icons = [Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10];
 const iconNames = ['icon1', 'icon2', 'icon3', 'icon4', 'icon5', 'icon6', 'icon7', 'icon8', 'icon9', 'icon10'];
 
 const CurrentIcon = (props: { icon: string | null, color: string }) => {
   const { icon, color } = props;
-  let SelectedIcon:JSX.Element | null = null;
+  let SelectedIcon:any = null;
 
   iconNames.forEach((ic, index) => {
     if (ic === icon) {
@@ -39,7 +29,6 @@ const CurrentIcon = (props: { icon: string | null, color: string }) => {
 const Preview: NextPage = () => {
   const {state} = useContext(AppContext);
   const { machine, type, image, icon } = state;
-  const [windowDimensions, setWindowDimensions] = useState(getWindowDimensions());
   
   const previewImage = 'preview_machine_' + machine;
   let ctnWidth = 0;
@@ -48,9 +37,7 @@ const Preview: NextPage = () => {
   let proportion = 1;
   let previewHeight = 0;
 
-  if (windowDimensions && type === 'portrait') {
-    ctnWidth = windowDimensions.width * 0.5;
-    ctnHeight = ctnWidth / 825 * 677;
+  if (type === 'portrait') {
     previewWidth = 230;
     proportion = 125 / 450;
     previewHeight = previewWidth * proportion;
@@ -84,9 +71,9 @@ const Preview: NextPage = () => {
       </div>
       
       <div className={styles.image_wrap}>
-        <img className={styles.image} src={`/images/${previewImage}.png`} alt="Uniqos" width={ctnWidth} height={ctnHeight} />
+        <img className={styles.image} src={`/images/${previewImage}.png`} alt="Uniqos" />
 
-        {type === 'portrait' && 
+        {type === 'portrait' && image &&
           <img className={styles.portrait_preview} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
         }
 
