@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 
 import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
-import styles from '../styles/Face.module.css';
+import styles from '../styles/Portrait.module.css';
 import Button from '../components/Button';
 import { TakePhoto } from '../components/Icons/takePhoto';
 
@@ -25,7 +25,7 @@ const applyThreshold = (sourceImageData: ImageData, threshold: number) => {
   return sourceImageData;
 }
 
-const Face: NextPage = () => {
+const Portrait: NextPage = () => {
   const state = useContext(AppContext);
   const dispatch = useContext(DispatchContext);
 
@@ -60,14 +60,14 @@ const Face: NextPage = () => {
       if (ctx) {
         //create canvas from video src
         const width = 944;
-        const height = 339;
+        const height = 277;
         photo.width = width;
         photo.height = height;
-        ctx!.drawImage(video, 0, -0.5 * (544 - 339), 944, 544); 
+        ctx!.drawImage(video, 0, -0.5 * (544 - 277), 944, 544); 
         
         //read canvas and apply filter
-        const sourceImageData = ctx.getImageData(0, 0, 944, 339);
-        const outputImageData = applyThreshold(sourceImageData, 128);
+        const sourceImageData = ctx.getImageData(0, 0, 944, 277);
+        const outputImageData = applyThreshold(sourceImageData, 64);
         ctx.putImageData(outputImageData, 0, 0);
         setPhoto(true);
         dispatch({type: 'update', key: 'image', value: photoRef.current.toDataURL()})
@@ -84,7 +84,7 @@ const Face: NextPage = () => {
    }, [videoRef, getVideo]);
   
   return (
-    <div className={styles.container}>
+    <div className="container">
       
         <div className={styles.canvas_wrap}>
           <div className={styles.mask}>
@@ -95,7 +95,7 @@ const Face: NextPage = () => {
           </div>
       </div>
       
-      <div className={styles.btns} style={{paddingTop: photo ? '86px' : 0}}>
+      <div className="btns" style={{paddingTop: photo ? '86px' : 0}}>
         {photo ? 
           <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F" onClick={() => rejectPhoto()}>Nova Foto</Button> :
           <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
@@ -105,14 +105,13 @@ const Face: NextPage = () => {
         
         {photo ?
           <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-            <Link href={'/machine'}>Avançar</Link>
+            <Link href={'/preview'}>Avançar</Link>
           </Button>
         :  
-          <div className={styles.btn}>
+          <div className="btn">
             <TakePhoto onClick={() => takePhoto()}></TakePhoto>
           </div>
         }
-
 
         <span></span>
       </div>
@@ -120,4 +119,4 @@ const Face: NextPage = () => {
   );
 };
 
-export default Face;
+export default Portrait;

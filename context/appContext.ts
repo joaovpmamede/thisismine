@@ -5,6 +5,7 @@ export const initialState = {
   image: null,
   machine: null,
   type: null,
+  icon: null,
 };
 
 type AppContext = {

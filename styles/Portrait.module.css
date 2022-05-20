@@ -7,7 +7,7 @@
 
 .mask {
   width: 944px;
-  height: 339px;
+  height: 277px;
   overflow: hidden;
   position: relative;
   border-radius: 54px;
@@ -25,19 +25,9 @@
 
 .generatedImage{
   width: 944px;
-  height: 339px;
+  height: 277;
 }
 
 .hidden{
   display: none;
-}
-
-.btns{
-  display: grid;
-  align-items: flex-end;
-  grid-template-columns: repeat(3,1fr);
-}
-
-.btn{
-  text-align: center;
 }

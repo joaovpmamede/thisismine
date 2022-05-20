@@ -22,15 +22,15 @@ const Type: NextPage = () => {
   }, [setSelected, dispatch]);
 
   return (
-    <div className={styles.container}>
+    <div className="container">
       <h3 className={styles.title}>Escolhe o teu tipo de personalização</h3>
       <div className={styles.grid}>
-        <a href="#" className={`${styles.item} ${selected==='face' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'face')}>
+        <a href="#" className={`${styles.item} ${selected==='portrait' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'portrait')}>
           <Face />
           <h3 className={styles.item_title}>portrait</h3>
           <p className={styles.item_content}>Tira uma foto</p>
         </a>
-        <a href="#" className={`${styles.item} ${selected==='icon' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'icon')}>
+        <a href="#" className={`${styles.item} ${selected==='icons' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'icons')}>
           <Life />
           <h3 className={styles.item_title}>Life icon</h3>
           <p className={styles.item_content}>Escolhe o icon com que mais te identificas</p>
@@ -42,7 +42,7 @@ const Type: NextPage = () => {
         </a>
 
       </div>
-      <div className={styles.btns}>
+      <div className="btns">
         <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
           <Link href={'/machine'}>Voltar</Link>
         </Button>

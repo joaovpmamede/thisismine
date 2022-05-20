@@ -2,17 +2,20 @@ import React, {useReducer} from 'react';
 import '../styles/globals.css'
 import type { AppProps } from 'next/app'
 import Head from 'next/head';
+import Link from 'next/link';
 
 import AppContext, { initialState } from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
 
 import {Iqos} from '../components/Icons/iqos';
 import { Uniqos } from '../components/Icons/uniqos';
+import Button from '../components/Button';
 
 export type AppState = {
   machine: number | null;
   type: string | null;
   image: string | null;
+  icon: string | null;
 }
 
 export type ValueOf<T> = T[keyof T];
@@ -33,9 +36,9 @@ const reducer = (state: AppState, action: AppAction) => {
 }
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
-  const { showBtns } = pageProps;
 
   const [state, dispatch] = useReducer(reducer, initialState);
+  const { type } = state;
 
   return (
     <DispatchContext.Provider value={dispatch}>
@@ -50,9 +53,16 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
             <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;500;700&display=swap" rel="stylesheet" />
           </Head>
           <header className="header">
-              {showBtns && <div></div>}
-              {!showBtns && <div></div>}
-              <Uniqos />
+            {type ?
+              <div className="header__type">
+                <Button height={40} color={type === 'portrait' ? '#75D0D1' : '#36333F'} bgcolor={type === 'portrait' ? '#36333F' : '#fff'} bordercolor={type === 'portrait' ? '#36333F' : '#75D0D1'}>portrait</Button>
+                <Button height={40} color={type === 'icons' ? '#75D0D1' : '#36333F'} bgcolor={type === 'icons' ? '#36333F' : '#fff'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'}>life icon</Button>
+                <Button height={40} color={type==='quote' ? '#75D0D1' : '#36333F'} bgcolor={type==='quote' ? '#36333F' : '#fff'} bordercolor={type==='quote' ? '#36333F' : '#75D0D1'}>portrait</Button>
+              </div> : <div></div>
+            }
+              <Link href="/" passHref={true}>
+                <Uniqos />
+              </Link>
               <div className="iqos"><Iqos/></div>
             </header>
           <Component {...pageProps} />

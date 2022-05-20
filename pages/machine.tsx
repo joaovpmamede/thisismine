@@ -23,7 +23,7 @@ const Machine: NextPage = () => {
   }, [dispatch, setSelected]);
 
   return (
-    <div className={styles.container}>
+    <div className="container">
       <h3 className={styles.title}>Escolhe a tua máquina</h3>
       <div className={styles.grid}>
         {
@@ -37,7 +37,7 @@ const Machine: NextPage = () => {
             )
           })}
       </div>
-      <div className={styles.btns}>
+      <div className="btns">
         <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
           <Link href={'/'}>Voltar</Link>
         </Button>
