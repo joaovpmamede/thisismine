@@ -23,8 +23,8 @@ const getWindowDimensions = () => {
 const Icons = [Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10];
 const iconNames = ['icon1', 'icon2', 'icon3', 'icon4', 'icon5', 'icon6', 'icon7', 'icon8', 'icon9', 'icon10'];
 
-const CurrentIcon = (props: { icon: string | null }) => {
-  const { icon } = props;
+const CurrentIcon = (props: { icon: string | null, color: string }) => {
+  const { icon, color } = props;
   let SelectedIcon:JSX.Element | null = null;
 
   iconNames.forEach((ic, index) => {
@@ -32,10 +32,8 @@ const CurrentIcon = (props: { icon: string | null }) => {
       SelectedIcon = Icons[index];
     }
   });
-
-  console.log(SelectedIcon);
   
-  return <SelectedIcon />;
+  return <SelectedIcon color={color}/>;
 }
 
 const Preview: NextPage = () => {
@@ -51,7 +49,6 @@ const Preview: NextPage = () => {
   let previewHeight = 0;
 
   if (windowDimensions && type === 'portrait') {
-    
     ctnWidth = windowDimensions.width * 0.5;
     ctnHeight = ctnWidth / 825 * 677;
     previewWidth = 230;
@@ -59,7 +56,12 @@ const Preview: NextPage = () => {
     previewHeight = previewWidth * proportion;
   }
 
-  console.log(type);
+  let currentColor = 'black';
+  if (machine && machine >= 2) {
+    currentColor = 'white';
+  } else {
+    currentColor = 'black';
+  }
 
   return (
     <div className="container">
@@ -88,7 +90,7 @@ const Preview: NextPage = () => {
           <img className={styles.portrait_preview} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
         }
 
-        {type === 'icons' && <div className={styles.icon_preview}><CurrentIcon icon={icon} /></div>}
+        {type === 'icons' && <div className={styles.icon_preview}><CurrentIcon icon={icon} color={currentColor} /></div>}
 
       </div>
         

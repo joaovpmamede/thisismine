@@ -20,9 +20,6 @@ const Icons: NextPage = () => {
   const [selected, setSelected] = useState<AppContext['state']['icon']>(icon);
   const [currentPage, setCurrentPage] = useState<number>(0);
 
-  console.log(totalPages, currentPage)
-
-
   const handleIconSelection = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, selectedIcon: string) => {
     e.preventDefault();
     setSelected(selectedIcon);
@@ -56,7 +53,6 @@ const Icons: NextPage = () => {
 
   return (
     <div className={`container ${styles.container}`}>
-      <h3 className={styles.title}>Escolhe a tua máquina</h3>
       <div className={styles.grid_wrap}>
         <div className={styles.grid} style={{transform: `translateY(${-1* currentPage * 438 }px)`}}>
           {Icons.map((ic, index) => {
@@ -71,7 +67,7 @@ const Icons: NextPage = () => {
       </div>
       <div className="btns">
         <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
-          <Link href={'/machine'}>Voltar</Link>
+          <Link href={'/type'}>Voltar</Link>
         </Button>
 
         <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
