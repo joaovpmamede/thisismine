@@ -1,0 +1,54 @@
+.image_wrap{
+  position: fixed;
+  bottom: -10px;
+  right: 0;
+  z-index: 1;
+  max-width: 65vw;
+}
+
+.image{
+  width: 700px;
+  height: auto;
+}
+
+.portrait_preview {
+  position: absolute;
+  top: 190px;
+  right: 180px;
+  transform: rotate(-90deg);
+}
+
+.icon_preview {
+  position: absolute;
+  top: 160px;
+  right: 265px;
+  max-width: 70px;
+
+  
+}
+
+@media screen and (max-width: 1024px) {
+  .icon_preview {
+    top: 160px;
+    right: 235px;
+  }
+}
+
+.icon_preview svg {
+  width: 100%;
+}
+
+.title_wrap{
+  padding-top: 27vh;
+  padding-left: 10vw;
+}
+
+.title{
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 50px;
+}
+
+.title span {
+  color: #75D0D1;
+}

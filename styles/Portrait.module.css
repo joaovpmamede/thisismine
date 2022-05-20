@@ -1,0 +1,33 @@
+.container {
+  position: relative;
+  width: 944px;
+  height: calc(100vh - 133px);
+  margin: 0 auto;
+}
+
+.mask {
+  width: 944px;
+  height: 277px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 54px;
+  margin: 114px 0 11px;
+}
+
+.video{
+  width: 944px;
+  height: 544px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.generatedImage{
+  width: 944px;
+  height: 277;
+}
+
+.hidden{
+  display: none;
+}
