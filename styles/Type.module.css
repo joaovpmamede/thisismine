@@ -21,6 +21,7 @@
   display: block;
   text-align: center;
   padding: 36px;
+  position: relative;
 }
 
 .selected {
@@ -36,9 +37,21 @@
   text-transform: uppercase;
   color: #36333F;
   padding: 117px 0 23px;
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  padding: 0 20px;
+  top: 60%;
+  left: 0;
 }
 
 .item_content{
   font: 400 14px/20px 'IBM Plex Mono', monospace;
   color: #36333F;
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  padding: 0 40px;
+  top: 70%;
+  left: 0;
 }
