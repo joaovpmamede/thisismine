@@ -21,16 +21,14 @@
 .icon_preview {
   position: absolute;
   top: 160px;
-  right: 265px;
+  right: 260px;
   max-width: 70px;
-
-  
 }
 
 @media screen and (max-width: 1024px) {
   .icon_preview {
     top: 160px;
-    right: 235px;
+    right: 226px;
   }
 }
 
@@ -51,4 +49,14 @@
 
 .title span {
   color: #75D0D1;
+}
+
+.rotationCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 333px;
+  height: 944px;
+  top: 0;
+  left: 0;
 }

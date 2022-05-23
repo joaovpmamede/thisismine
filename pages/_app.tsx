@@ -16,6 +16,7 @@ export type AppState = {
   type: string | null;
   image: string | null;
   icon: string | null;
+  quote: string | null;
 }
 
 export type ValueOf<T> = T[keyof T];

@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: repeat(3,1fr);
   grid-column-gap: 19px;
-  max-width: 100%;
+  width: 935px;
   margin: auto;
   overflow: hidden;
 }
