@@ -7,7 +7,7 @@
 
 .mask {
   width: 944px;
-  height: 277px;
+  height: 333px;
   overflow: hidden;
   position: relative;
   border-radius: 54px;
@@ -26,7 +26,7 @@
 
 .generatedImage{
   width: 944px;
-  height: 277;
+  height: 333px;
 }
 
 .hidden{

@@ -51,7 +51,7 @@ const Portrait: NextPage = () => {
         console.error("error:", err);
       });
   }, [videoRef]);
-  
+
   const takePhoto = () => {
     if (photoRef.current && videoRef.current) {
       let video = videoRef.current;
@@ -61,58 +61,58 @@ const Portrait: NextPage = () => {
       if (ctx) {
         //create canvas from video src
         const width = 944;
-        const height = 277;
+        const height = 333;
         photo.width = width;
         photo.height = height;
-        ctx!.drawImage(video, 0, -0.5 * (544 - 277), 944, 544); 
-        
+        ctx!.drawImage(video, 0, -0.5 * (544 - 333), 944, 544);
+
         //read canvas and apply filter
-        const sourceImageData = ctx.getImageData(0, 0, 944, 277);
+        const sourceImageData = ctx.getImageData(0, 0, 944, 333);
         const outputImageData = applyThreshold(sourceImageData, threshold);
         ctx.putImageData(outputImageData, 0, 0);
         setPhoto(true);
-        dispatch({type: 'update', key: 'image', value: photoRef.current.toDataURL()})
+        dispatch({ type: 'update', key: 'image', value: photoRef.current.toDataURL() })
       }
     }
   };
 
   const saveThreshold = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setThreshold(parseInt(e.currentTarget.value,10));
+    setThreshold(parseInt(e.currentTarget.value, 10));
   }
 
   const rejectPhoto = useCallback(() => {
     setPhoto(false);
   }, [setPhoto]);
 
-   useEffect(() => {
+  useEffect(() => {
     getVideo();
-   }, [videoRef, getVideo]);
-  
+  }, [videoRef, getVideo]);
+
   return (
     <div className="container">
-      
-        <div className={styles.canvas_wrap}>
-          <div className={styles.mask}>
+
+      <div className={styles.canvas_wrap}>
+        <div className={styles.mask}>
           <>
             <video className={`${styles.video} ${photo ? styles.hidden : ''}`} ref={videoRef} style={{ width: '944px', height: '554px' }} />
             <canvas className={`${!photo ? styles.hidden : ''}`} ref={photoRef} />
-            </>
-          </div>
+          </>
+        </div>
       </div>
-      
-      <div className="btns" style={{paddingTop: photo ? '86px' : 0}}>
-        {photo ? 
+
+      <div className="btns" style={{ paddingTop: photo ? '86px' : 0 }}>
+        {photo ?
           <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F" onClick={() => rejectPhoto()}>Nova Foto</Button> :
           <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
             <Link href={'/type'}>Voltar</Link>
           </Button>
         }
-        
+
         {photo ?
           <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
             <Link href={'/preview'}>Avançar</Link>
           </Button>
-        :  
+          :
           <div className="btn">
             <TakePhoto onClick={() => takePhoto()}></TakePhoto>
           </div>

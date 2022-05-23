@@ -1,38 +1,55 @@
-/*global window */
-
 import type { NextPage } from 'next';
-import { useContext } from 'react';
+import { useContext, useRef } from 'react';
 import Link from 'next/link';
+import { jsPDF } from "jspdf";
 
 import AppContext from "../context/appContext";
 import styles from '../styles/Preview.module.css';
 import Button from '../components/Button';
-import {Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10} from '../components/Icons/icons';
+import { Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27 } from '../components/Icons/icons';
+import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6 } from '../components/Icons/quotes';
 
 
-const Icons = [Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10];
-const iconNames = ['icon1', 'icon2', 'icon3', 'icon4', 'icon5', 'icon6', 'icon7', 'icon8', 'icon9', 'icon10'];
+const Icons = [Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27];
+const iconNames = ['icon1', 'icon2', 'icon3', 'icon4', 'icon5', 'icon6', 'icon7', 'icon8', 'icon9', 'icon10',
+  'icon11', 'icon12', 'icon13', 'icon14', 'icon15', 'icon16', 'icon17', 'icon18', 'icon19', 'icon20',
+  'icon21', 'icon22', 'icon23', 'icon24', 'icon25', 'icon26', 'icon27'];
+const Quotes = [Quote1, Quote2, Quote3, Quote4, Quote5, Quote6];
+const quotesNames = ['quote1', 'quote2', 'quote3', 'quote4', 'quote5', 'quote6',];
 
 const CurrentIcon = (props: { icon: string | null, color: string }) => {
   const { icon, color } = props;
-  let SelectedIcon:any = null;
+  let SelectedIcon: any = null;
 
   iconNames.forEach((ic, index) => {
     if (ic === icon) {
       SelectedIcon = Icons[index];
     }
   });
-  
-  return <SelectedIcon color={color}/>;
+
+  return <SelectedIcon color={color} />;
+}
+
+const CurrentQuote = (props: { quote: string | null, color: string }) => {
+  const { quote, color } = props;
+  let SelectedQuote: any = null;
+
+  quotesNames.forEach((q, index) => {
+    if (q === quote) {
+      SelectedQuote = Quotes[index];
+    }
+  });
+
+  return <SelectedQuote color={color} />;
 }
 
 const Preview: NextPage = () => {
-  const {state} = useContext(AppContext);
-  const { machine, type, image, icon } = state;
-  
+  const { state } = useContext(AppContext);
+  const { machine, type, image, icon, quote } = state;
+
+  const rotationCanvas = useRef<HTMLCanvasElement>(null);
+
   const previewImage = 'preview_machine_' + machine;
-  let ctnWidth = 0;
-  let ctnHeight = 0;
   let previewWidth = 0;
   let proportion = 1;
   let previewHeight = 0;
@@ -50,6 +67,29 @@ const Preview: NextPage = () => {
     currentColor = 'black';
   }
 
+  const createPDF = () => {
+    if (image && rotationCanvas && rotationCanvas.current) {
+      const ctx = rotationCanvas.current.getContext('2d')!;
+      const img = new Image();
+      img.src = image;
+      rotationCanvas.current.height = 944;
+      rotationCanvas.current.width = 333;
+      ctx.rotate(-90 * Math.PI / 180);
+      ctx.translate(-944, 0);
+      ctx.drawImage(img, 0, 0);
+
+      const doc = new jsPDF({
+        orientation: "portrait",
+        unit: "in",
+        format: [1.5, 4.25]
+      });
+      doc.addImage(rotationCanvas.current.toDataURL("image/jpeg", 100), "JPEG", 0, 0, 1.5, 4.25);
+      doc.save('a4');
+    }
+  }
+
+  console.log(quote, type);
+
   return (
     <div className="container">
       <div className={styles.title_wrap}>
@@ -60,27 +100,32 @@ const Preview: NextPage = () => {
 
       <div className="btns">
         <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
-          <Link href={`/${type}`}>Voltar</Link>
+          <Link href={`/${type ? type : '/'}`}>Voltar</Link>
         </Button>
 
-        <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-          <Link href={'/'}>Imprimir</Link>
+        <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1" onClick={() => createPDF()}>
+          Imprimir
         </Button>
 
         <span></span>
       </div>
-      
+
       <div className={styles.image_wrap}>
         <img className={styles.image} src={`/images/${previewImage}.png`} alt="Uniqos" />
 
         {type === 'portrait' && image &&
-          <img className={styles.portrait_preview} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
+          <>
+            <img className={styles.portrait_preview} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
+            <canvas ref={rotationCanvas} className={styles.rotationCanvas}></canvas>
+          </>
         }
 
         {type === 'icons' && <div className={styles.icon_preview}><CurrentIcon icon={icon} color={currentColor} /></div>}
 
+        {type === 'quote' && <div className={styles.icon_preview}><CurrentQuote quote={quote} color={currentColor} /></div>}
+
       </div>
-        
+
     </div>
   );
 };
