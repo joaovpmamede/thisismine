@@ -377,10 +377,10 @@ export const Icon19 = (props: { color: string }) => {
   const selectedColor = color ? color : 'black';
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.72 306.14">
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.06px" d="M12.33 167.8c0 27.74 18.59 50.22 41.53 50.22s41.53-22.48 41.53-50.22M53.86 100.06v117.96" />
-      <circle fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.06px" cx="53.86" cy="94.09" r="5.97" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.06px" d="M43.56 107.7h20.6M36.7 115.62h34.32" />
-      <path stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.06px" d="m95.39 167.8-7.78 13.78 12.27 1.39-4.49-15.17zM12.33 167.8l7.77 13.78-12.26 1.39 4.49-15.17z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.06px" d="M12.33 167.8c0 27.74 18.59 50.22 41.53 50.22s41.53-22.48 41.53-50.22M53.86 100.06v117.96" />
+      <circle fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.06px" cx="53.86" cy="94.09" r="5.97" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.06px" d="M43.56 107.7h20.6M36.7 115.62h34.32" />
+      <path stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.06px" d="m95.39 167.8-7.78 13.78 12.27 1.39-4.49-15.17zM12.33 167.8l7.77 13.78-12.26 1.39 4.49-15.17z" />
     </svg>
   );
 }
@@ -390,8 +390,8 @@ export const Icon20 = (props: { color: string }) => {
   const selectedColor = color ? color : 'black';
   return (
     <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.72 306.14">
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.89px" d="M56.75 135.51s-6.31-7.38-10.15-9.57c-10.83-6.16-17.22-3.78-23.69-5.6-2.67-.76-10.66-7.59-10.66-7.59s2.32 5.12 3 6.19c2.61 3.85 8.14 9.8 24.4 12.16a75.71 75.71 0 0 1 17.1 4.41ZM76.87 170.52c-1.81-4.35-.84-17.9-.84-17.9 0-8.4-1.93-18.15-2.85-24.8-.38-2.75.2-11.73.2-11.73s-1.39 3.36-1.83 4.4c-1.62 3.74-6.51 10.1-2.78 26.06 0 0 1.81 10.14 3.85 13.75M65.2 165c-23.32-9.43-11.85-13.77-27.2-21 0 0 10-5.64 33.34 17.18.78.76 6.56 11.74 6.56 11.74A48.67 48.67 0 0 0 65.2 165ZM87.43 202.81s-1.9-14.94 2.3-21.25c3.92-5.87 1.12-10.9 5.73-23.34 0 0-11.72-1.49-11.81 31.17M56.75 135.51c.27-4.61 1.11-9.4 3.13-12.48 4.66-7.08-5.87-15.1 9-28.4a15.9 15.9 0 0 0-11 6.91c-7.37 10.7-5.36 19.45-3 31.73M87.43 202.81a44.11 44.11 0 0 0-7.2-6.78c-2.29-1.77-5.06-3.11-6.92-5-5.6-5.75-3.57-10-14.47-14.47 0 0 14.61-4.4 27.57 23.28" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.89px" d="M46.43 120.72c-.21-2.1-1.5-11.56-2.51-15.52-2.13-8.31-6.65-8.42-6.13-15.71 0 0-3.27 5.33-3.08 9.34s1.33 4.89 3.38 8.08 4 5.11 5.79 8.53c4.61 10.91 12.87 20.07 12.87 20.07 16 18.89 25.18 43.82 34.14 81.14" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.89px" d="M56.75 135.51s-6.31-7.38-10.15-9.57c-10.83-6.16-17.22-3.78-23.69-5.6-2.67-.76-10.66-7.59-10.66-7.59s2.32 5.12 3 6.19c2.61 3.85 8.14 9.8 24.4 12.16a75.71 75.71 0 0 1 17.1 4.41ZM76.87 170.52c-1.81-4.35-.84-17.9-.84-17.9 0-8.4-1.93-18.15-2.85-24.8-.38-2.75.2-11.73.2-11.73s-1.39 3.36-1.83 4.4c-1.62 3.74-6.51 10.1-2.78 26.06 0 0 1.81 10.14 3.85 13.75M65.2 165c-23.32-9.43-11.85-13.77-27.2-21 0 0 10-5.64 33.34 17.18.78.76 6.56 11.74 6.56 11.74A48.67 48.67 0 0 0 65.2 165ZM87.43 202.81s-1.9-14.94 2.3-21.25c3.92-5.87 1.12-10.9 5.73-23.34 0 0-11.72-1.49-11.81 31.17M56.75 135.51c.27-4.61 1.11-9.4 3.13-12.48 4.66-7.08-5.87-15.1 9-28.4a15.9 15.9 0 0 0-11 6.91c-7.37 10.7-5.36 19.45-3 31.73M87.43 202.81a44.11 44.11 0 0 0-7.2-6.78c-2.29-1.77-5.06-3.11-6.92-5-5.6-5.75-3.57-10-14.47-14.47 0 0 14.61-4.4 27.57 23.28" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.89px" d="M46.43 120.72c-.21-2.1-1.5-11.56-2.51-15.52-2.13-8.31-6.65-8.42-6.13-15.71 0 0-3.27 5.33-3.08 9.34s1.33 4.89 3.38 8.08 4 5.11 5.79 8.53c4.61 10.91 12.87 20.07 12.87 20.07 16 18.89 25.18 43.82 34.14 81.14" />
     </svg>
   );
 }
@@ -401,10 +401,10 @@ export const Icon21 = (props: { color: string }) => {
   const selectedColor = color ? color : 'black';
   return (
     <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.72 306.14">
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.57px" d="M32.47 188.71V92.83M92.4 205.86v-95.88" />
-      <circle stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.57px" cx="23.89" cy="187.58" r="8.58" />
-      <circle stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.57px" cx="83.83" cy="204.74" r="8.58" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.57px" d="m32.47 92.83 59.93 17.15M32.47 105.47l59.93 17.15" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.57px" d="M32.47 188.71V92.83M92.4 205.86v-95.88" />
+      <circle stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.57px" cx="23.89" cy="187.58" r="8.58" />
+      <circle stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.57px" cx="83.83" cy="204.74" r="8.58" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.57px" d="m32.47 92.83 59.93 17.15M32.47 105.47l59.93 17.15" />
     </svg>
   );
 }
@@ -414,8 +414,8 @@ export const Icon22 = (props: { color: string }) => {
   const selectedColor = color ? color : 'black';
   return (
     <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.72 306.14">
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.13px" d="M53.76 130.45c0-29.84.1-41 .27-41L41.49 81.3 40.2 53.68s9.07 7.14 13.12 7S65 54.14 65 54.14l.09 27.22L54 89.47M53.77 222v-52" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.13px" d="M40.6 62.24s8.88 7.15 12.93 7 11.54-7 11.54-7M41 71.45s8.71 8.1 12.75 8S65 71.17 65 71.17M36.79 213s26.58 8.75 34.13.38c0 0-17.52 23.52-17.6 39.07 0 .02-11.98-32.45-16.53-39.45ZM54.03 89.47l-.71-28.8M52.67 123.51c6.27 1.55 4 1.23 6.27 1.55a19.14 19.14 0 0 0 6.15-.72 12.44 12.44 0 0 1-10.54 6.36c-3.81.24-4.87-1.47-7.7-2.2a8.51 8.51 0 0 0-5.42.47s3.57-7.35 11.24-5.46ZM53.85 176.88c-6.27-1.55-4-1.23-6.27-1.55a19.14 19.14 0 0 0-6.15.72A12.44 12.44 0 0 1 52 169.69c3.81-.24 4.87 1.47 7.7 2.2a8.51 8.51 0 0 0 5.42-.47s-3.61 7.35-11.27 5.46Z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.13px" d="M53.76 130.45c0-29.84.1-41 .27-41L41.49 81.3 40.2 53.68s9.07 7.14 13.12 7S65 54.14 65 54.14l.09 27.22L54 89.47M53.77 222v-52" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.13px" d="M40.6 62.24s8.88 7.15 12.93 7 11.54-7 11.54-7M41 71.45s8.71 8.1 12.75 8S65 71.17 65 71.17M36.79 213s26.58 8.75 34.13.38c0 0-17.52 23.52-17.6 39.07 0 .02-11.98-32.45-16.53-39.45ZM54.03 89.47l-.71-28.8M52.67 123.51c6.27 1.55 4 1.23 6.27 1.55a19.14 19.14 0 0 0 6.15-.72 12.44 12.44 0 0 1-10.54 6.36c-3.81.24-4.87-1.47-7.7-2.2a8.51 8.51 0 0 0-5.42.47s3.57-7.35 11.24-5.46ZM53.85 176.88c-6.27-1.55-4-1.23-6.27-1.55a19.14 19.14 0 0 0-6.15.72A12.44 12.44 0 0 1 52 169.69c3.81-.24 4.87 1.47 7.7 2.2a8.51 8.51 0 0 0 5.42-.47s-3.61 7.35-11.27 5.46Z" />
     </svg>
   );
 }
@@ -425,9 +425,9 @@ export const Icon23 = (props: { color: string }) => {
   const selectedColor = color ? color : 'black';
   return (
     <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.72 306.14">
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.15px" d="M26.89 210.94S73.32 108.66 73.61 109l-6.14-11.89 7.39-19.37s3.39 9.45 7.16 11 11.53-2 11.53-2l-8.32 18.51L73.61 109" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.15px" d="M21.59 198.56s7.71 13.2 18.14 8.67c0 0-16.43 10.72-23 25 0-.05 6.11-25.35 4.86-33.67ZM73.61 108.96l8.41-20.22M74.43 208.91S34.94 103.76 35.36 103.76l-12.73-4-8.47-18.96s9.08 4.29 12.84 2.72S33.76 74 33.76 74l7.19 19-5.59 10.82" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.15px" d="M61.93 203.91s14.79 3.88 19-6.7c0 0-4 19.2 1.38 33.91-.04 0-13.62-22.22-20.38-27.21ZM35.36 103.76l-8.35-20.24" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.15px" d="M26.89 210.94S73.32 108.66 73.61 109l-6.14-11.89 7.39-19.37s3.39 9.45 7.16 11 11.53-2 11.53-2l-8.32 18.51L73.61 109" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.15px" d="M21.59 198.56s7.71 13.2 18.14 8.67c0 0-16.43 10.72-23 25 0-.05 6.11-25.35 4.86-33.67ZM73.61 108.96l8.41-20.22M74.43 208.91S34.94 103.76 35.36 103.76l-12.73-4-8.47-18.96s9.08 4.29 12.84 2.72S33.76 74 33.76 74l7.19 19-5.59 10.82" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.15px" d="M61.93 203.91s14.79 3.88 19-6.7c0 0-4 19.2 1.38 33.91-.04 0-13.62-22.22-20.38-27.21ZM35.36 103.76l-8.35-20.24" />
     </svg>
   );
 }
@@ -437,7 +437,7 @@ export const Icon24 = (props: { color: string }) => {
   const selectedColor = color ? color : 'black';
   return (
     <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.72 306.14">
-      <g fill={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="2.15px">
+      <g fill={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.15px">
         <path fill="none" stroke={selectedColor} d="M38.34 150.4a32.09 32.09 0 0 0 52 25.15 25.58 25.58 0 1 1 0-50.29 32.09 32.09 0 0 0-52 25.14Z" />
         <circle cx="11.39" cy="155.9" r="1.02" />
         <path d="M11.39 157.41a1.52 1.52 0 1 1 1.52-1.51 1.52 1.52 0 0 1-1.52 1.51Zm0-2a.52.52 0 0 0 0 1 .52.52 0 1 0 0-1Z" />
@@ -481,10 +481,10 @@ export const Icon25 = (props: { color: string }) => {
   const selectedColor = color ? color : 'black';
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.72 306.14">
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.89px" d="M53.86 132.72c1.54-21-6.16-28.76 7.1-37.91s15.9 10 22.05 7.67c8-3.08 23 13.89 7.74 21.43-22.18 10.97-36.89 8.81-36.89 8.81Z" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.89px" d="M53.86 132.72c-20.94-2.66-29 4.62-37.48-9.11s10.85-15.35 8.83-21.61C22.56 93.8 40.3 79.8 47 95.42c9.8 22.73 6.86 37.3 6.86 37.3Z" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.89px" d="M53.86 132.72c-1.54 21.05 6.16 28.75-7.11 37.91s-15.9-10-22-7.67c-8 3.08-23-13.89-7.74-21.43 22.14-10.97 36.85-8.81 36.85-8.81Z" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.89px" d="M53.86 132.72c20.94 2.66 29-4.63 37.48 9.11s-10.86 15.34-8.83 21.61c2.65 8.19-15.1 22.19-21.81 6.58-9.78-22.73-6.84-37.3-6.84-37.3ZM29.34 217.78S62 198 55.24 155.66" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.89px" d="M53.86 132.72c1.54-21-6.16-28.76 7.1-37.91s15.9 10 22.05 7.67c8-3.08 23 13.89 7.74 21.43-22.18 10.97-36.89 8.81-36.89 8.81Z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.89px" d="M53.86 132.72c-20.94-2.66-29 4.62-37.48-9.11s10.85-15.35 8.83-21.61C22.56 93.8 40.3 79.8 47 95.42c9.8 22.73 6.86 37.3 6.86 37.3Z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.89px" d="M53.86 132.72c-1.54 21.05 6.16 28.75-7.11 37.91s-15.9-10-22-7.67c-8 3.08-23-13.89-7.74-21.43 22.14-10.97 36.85-8.81 36.85-8.81Z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.89px" d="M53.86 132.72c20.94 2.66 29-4.63 37.48 9.11s-10.86 15.34-8.83 21.61c2.65 8.19-15.1 22.19-21.81 6.58-9.78-22.73-6.84-37.3-6.84-37.3ZM29.34 217.78S62 198 55.24 155.66" />
     </svg>
   );
 }
@@ -494,12 +494,12 @@ export const Icon26 = (props: { color: string }) => {
   const selectedColor = color ? color : 'black';
   return (
     <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.72 306.14">
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.29px" d="m65.71 135.44-11.92-20.63-11.91 20.63a32.55 32.55 0 0 0 11.91 44.47h0a32.56 32.56 0 0 0 11.92-44.47Z" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.29px" d="m92 164 7.93-20-21.23 3.11a29.3 29.3 0 0 0-24.77 33.21h0A29.3 29.3 0 0 0 92 164Z" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.29px" d="m15.73 164-7.94-20L29 147.11a29.3 29.3 0 0 1 24.78 33.21h0A29.3 29.3 0 0 1 15.73 164Z" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.29px" d="M53.79 179.91h0A22.83 22.83 0 0 0 85 188.27l14.48-8.36-12.78-7.37" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.29px" d="m79 147-2.8-21.26-17 13.05a29.3 29.3 0 0 0-5.41 41.08h0A29.29 29.29 0 0 0 79 147ZM53.79 179.91h0a22.83 22.83 0 0 1-31.2 8.36l-14.48-8.36L21 172.49" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.29px" d="m28.57 147 2.8-21.26 17 13.05a29.3 29.3 0 0 1 5.41 41.08h0A29.3 29.3 0 0 1 28.57 147Z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.29px" d="m65.71 135.44-11.92-20.63-11.91 20.63a32.55 32.55 0 0 0 11.91 44.47h0a32.56 32.56 0 0 0 11.92-44.47Z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.29px" d="m92 164 7.93-20-21.23 3.11a29.3 29.3 0 0 0-24.77 33.21h0A29.3 29.3 0 0 0 92 164Z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.29px" d="m15.73 164-7.94-20L29 147.11a29.3 29.3 0 0 1 24.78 33.21h0A29.3 29.3 0 0 1 15.73 164Z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.29px" d="M53.79 179.91h0A22.83 22.83 0 0 0 85 188.27l14.48-8.36-12.78-7.37" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.29px" d="m79 147-2.8-21.26-17 13.05a29.3 29.3 0 0 0-5.41 41.08h0A29.29 29.29 0 0 0 79 147ZM53.79 179.91h0a22.83 22.83 0 0 1-31.2 8.36l-14.48-8.36L21 172.49" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.29px" d="m28.57 147 2.8-21.26 17 13.05a29.3 29.3 0 0 1 5.41 41.08h0A29.3 29.3 0 0 1 28.57 147Z" />
     </svg>
   );
 }
@@ -509,9 +509,9 @@ export const Icon27 = (props: { color: string }) => {
   const selectedColor = color ? color : 'black';
   return (
     <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.72 306.14">
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.29px" d="M18.36 148.75a14 14 0 0 1 28-.27h0a14 14 0 0 1 27.95.27 16.27 16.27 0 0 1-.48 3.75c-2.62 9.35-10 18.21-10 18.21a170.16 170.16 0 0 1-17.48 19.12s-12.12-11.12-20.4-23.12c-.03 0-7.59-10.19-7.59-17.96Z" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.29px" d="M34.14 171.44q-.7-1-1.38-1.95a55.78 55.78 0 0 1-3.45-5.49M62.58 141.4c4.55 1.53 4.41 6.67 4.41 6.67h2.26" />
-      <path fill="none" stroke={selectedColor} strokeLinecap="round" stroke-Lenejoin="round" strokeWidth="1.29px" d="M65.69 143.72s15-11.63 15-11.39l.24-8 9.54-8s-1 6 .54 7.87 6.64 2.32 6.64 2.32l-9.78 7.29-7.18-1.46M31.61 168.65l-10.97 7.79M20.73 169.27s1.81 5.8 6.24 8.67a28.4 28.4 0 0 0-16 5.31S19 174 20.73 169.27ZM80.74 132.33l10.32-8.15M70.6 133.33l4-5.64M66.91 131.42l3.54-9.9M63.09 130.75l.46-6.04M77.72 140.93l6.49-2.38M78.59 144.99l10.49-.82M78.23 148.86l5.96 1.14M19.6 183.02l-.2 3.05M23.03 182.23l.88 4.31M26.45 181.27l1.15 2.65M13.01 174.65l-2.99-.62M14.68 171.54l-3.92-1.99M16.52 168.5l-2.26-1.8" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.29px" d="M18.36 148.75a14 14 0 0 1 28-.27h0a14 14 0 0 1 27.95.27 16.27 16.27 0 0 1-.48 3.75c-2.62 9.35-10 18.21-10 18.21a170.16 170.16 0 0 1-17.48 19.12s-12.12-11.12-20.4-23.12c-.03 0-7.59-10.19-7.59-17.96Z" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.29px" d="M34.14 171.44q-.7-1-1.38-1.95a55.78 55.78 0 0 1-3.45-5.49M62.58 141.4c4.55 1.53 4.41 6.67 4.41 6.67h2.26" />
+      <path fill="none" stroke={selectedColor} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.29px" d="M65.69 143.72s15-11.63 15-11.39l.24-8 9.54-8s-1 6 .54 7.87 6.64 2.32 6.64 2.32l-9.78 7.29-7.18-1.46M31.61 168.65l-10.97 7.79M20.73 169.27s1.81 5.8 6.24 8.67a28.4 28.4 0 0 0-16 5.31S19 174 20.73 169.27ZM80.74 132.33l10.32-8.15M70.6 133.33l4-5.64M66.91 131.42l3.54-9.9M63.09 130.75l.46-6.04M77.72 140.93l6.49-2.38M78.59 144.99l10.49-.82M78.23 148.86l5.96 1.14M19.6 183.02l-.2 3.05M23.03 182.23l.88 4.31M26.45 181.27l1.15 2.65M13.01 174.65l-2.99-.62M14.68 171.54l-3.92-1.99M16.52 168.5l-2.26-1.8" />
     </svg>
   );
 }

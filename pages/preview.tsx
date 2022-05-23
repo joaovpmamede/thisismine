@@ -88,7 +88,14 @@ const Preview: NextPage = () => {
     }
   }
 
-  console.log(quote, type);
+  let pdfSuffix;
+  if (machine) {
+    if (machine < 2) {
+      pdfSuffix = '_b';
+    } else {
+      pdfSuffix = '_w';
+    }
+  }
 
   return (
     <div className="container">
@@ -103,10 +110,19 @@ const Preview: NextPage = () => {
           <Link href={`/${type ? type : '/'}`}>Voltar</Link>
         </Button>
 
-        <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1" onClick={() => createPDF()}>
+        {type === 'portrait' && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1" onClick={() => createPDF()}>
           Imprimir
-        </Button>
+        </Button>}
 
+        {type === 'icons' &&
+          <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
+            <Link href={`pdf/${icon}${pdfSuffix}.pdf`} passHref={true}>
+              <a target="_blank">
+                Imprimir
+              </a>
+            </Link>
+          </Button>
+        }
         <span></span>
       </div>
 
@@ -126,7 +142,7 @@ const Preview: NextPage = () => {
 
       </div>
 
-    </div>
+    </div >
   );
 };
 
