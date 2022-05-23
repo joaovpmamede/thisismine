@@ -61,13 +61,13 @@ const Portrait: NextPage = () => {
       if (ctx) {
         //create canvas from video src
         const width = 944;
-        const height = 277;
+        const height = 333;
         photo.width = width;
         photo.height = height;
-        ctx!.drawImage(video, 0, -0.5 * (544 - 277), 944, 544); 
+        ctx!.drawImage(video, 0, -0.5 * (544 - 333), 944, 544); 
         
         //read canvas and apply filter
-        const sourceImageData = ctx.getImageData(0, 0, 944, 277);
+        const sourceImageData = ctx.getImageData(0, 0, 944, 333);
         const outputImageData = applyThreshold(sourceImageData, threshold);
         ctx.putImageData(outputImageData, 0, 0);
         setPhoto(true);
@@ -131,3 +131,6 @@ const Portrait: NextPage = () => {
 };
 
 export default Portrait;
+
+4.25 - 1.5
+944 
