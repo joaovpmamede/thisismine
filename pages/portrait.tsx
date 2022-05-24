@@ -107,7 +107,6 @@ const Portrait: NextPage = () => {
   }, [setPhoto]);
 
   const toggleCamera = () => {
-    alert(cameras)
     if (cameras.length <= 1) {
       return;
     } else {
@@ -134,9 +133,6 @@ const Portrait: NextPage = () => {
     if (cameras) {
       if (!currentCamera) {
         setCurrentCamera(cameras[0]);
-        getVideo();
-      } else {
-        getVideo();
       }
     }
   }, [cameras, currentCamera, setCurrentCamera, getVideo]);
