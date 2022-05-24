@@ -33,7 +33,7 @@ const Machine: NextPage = () => {
             const s = selected === index ? true : false;
 
             return (
-              <a href="#" className={`${styles.item} ${selected === index ? styles.selected : ''}`} key={`machine${index}`} onClick={(e) => handleMachineSelection(e,index)}>
+              <a href="#" className={`${styles.item} ${selected === index + 1 ? styles.selected : ''}`} key={`machine${index}`} onClick={(e) => handleMachineSelection(e, index + 1)}>
                 <Image layout="intrinsic" src={`/images/machine_${image}.png`} width="214" height="337" alt={image} />
               </a>
             )
@@ -50,7 +50,7 @@ const Machine: NextPage = () => {
 
         <span></span>
       </div>
-        
+
     </div>
   );
 };
