@@ -49,7 +49,7 @@ const Portrait: NextPage = () => {
 
       navigator.mediaDevices
         .getUserMedia({
-          audio: false, video: { deviceId: { exact: currentCamera }, facingMode: 'envinroment', width: 1280, height: 720 }
+          audio: false, video: { deviceId: { exact: currentCamera }, width: 1280, height: 720 }
         })
         .then(stream => {
           setSurrentStream(stream);
