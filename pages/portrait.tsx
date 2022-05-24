@@ -4,6 +4,7 @@ import type { NextPage } from 'next';
 import { useState, useRef, useEffect, useCallback, useContext } from 'react';
 import Link from 'next/link';
 
+import DispatchContext from "../context/dispatchContext";
 import styles from '../styles/Portrait.module.css';
 import Button from '../components/Button';
 import { TakePhoto } from '../components/Icons/takePhoto';
@@ -34,6 +35,8 @@ const applyThreshold = (sourceImageData: ImageData, threshold: number) => {
 const Portrait: NextPage = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const photoRef = useRef<HTMLCanvasElement>(null);
+
+  const dispatch = useContext(DispatchContext);
 
   const [photo, setPhoto] = useState<string | boolean>(false);
   const [cameras, setCameras] = useState<any[]>([]);
@@ -123,6 +126,7 @@ const Portrait: NextPage = () => {
 
   useEffect(() => {
     navigator.mediaDevices.enumerateDevices().then(getDevices);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
