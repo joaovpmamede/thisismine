@@ -69,7 +69,6 @@ const Portrait: NextPage = () => {
   const getDevices = (mediaDevices: any[]) => {
     mediaDevices.forEach((mediaDevice: mediaDevice) => {
       if (mediaDevice.kind === 'videoinput') {
-        alert(mediaDevice.deviceId);
         setCameras([...cameras, mediaDevice.deviceId]);
       }
     });
@@ -108,7 +107,6 @@ const Portrait: NextPage = () => {
   }, [setPhoto]);
 
   const toggleCamera = () => {
-    alert(cameras)
     if (cameras.length <= 1) {
       return;
     } else {
