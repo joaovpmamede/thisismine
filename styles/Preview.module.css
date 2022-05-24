@@ -16,6 +16,7 @@
   top: 190px;
   right: 180px;
   transform: rotate(-90deg);
+  border-radius: 8px;
 }
 
 .icon_preview {
@@ -59,4 +60,5 @@
   height: 944px;
   top: 0;
   left: 0;
+  display: none;
 }
