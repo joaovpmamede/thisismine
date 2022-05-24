@@ -59,7 +59,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
             <title>This is mine</title>
           </Head>
           <header className="header">
-            {type && currentPage !== '/machine' && currentPage !== '/type' ?
+            {type && (currentPage === '/icons' || currentPage === '/quotes' || currentPage === '/portrait') ?
               <div className="header__type">
                 <Button height={40} color={type === 'portrait' ? '#75D0D1' : '#36333F'} bgcolor={type === 'portrait' ? '#36333F' : '#fff'} bordercolor={type === 'portrait' ? '#36333F' : '#75D0D1'} onClick={() => handleType('portrait')}>portrait</Button>
                 <Button height={40} color={type === 'icons' ? '#75D0D1' : '#36333F'} bgcolor={type === 'icons' ? '#36333F' : '#fff'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('icons')}>life icon</Button>

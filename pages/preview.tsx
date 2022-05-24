@@ -70,23 +70,41 @@ const Preview: NextPage = () => {
     pdfSuffix = '_b';
   }
 
+  function roundedImage(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number = 16) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
   const createPDF = () => {
     if (image && rotationCanvas && rotationCanvas.current) {
-      const ctx = rotationCanvas.current.getContext('2d')!;
       const img = new Image();
       img.src = image;
+      const ctx = rotationCanvas.current.getContext('2d')!;
+      ctx.save();
       rotationCanvas.current.height = 944;
       rotationCanvas.current.width = 333;
+      roundedImage(ctx, 0, 0, 333, 944, 16);
       ctx.rotate(-90 * Math.PI / 180);
       ctx.translate(-944, 0);
+      ctx.clip();
       ctx.drawImage(img, 0, 0);
+      ctx.restore();
 
       const doc = new jsPDF({
         orientation: "portrait",
         unit: "in",
         format: [1.5, 4.25]
       });
-      doc.addImage(rotationCanvas.current.toDataURL("image/jpeg", 100), "JPEG", 0, 0, 1.5, 4.25);
+      doc.addImage(rotationCanvas.current.toDataURL("image/png", 100), "PNG", 0, 0, 1.5, 4.25);
       doc.save(String(Math.round(Date.now() / 1000)));
     }
   }
