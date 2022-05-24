@@ -49,6 +49,9 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     router.push(`/${type}`);
   }
 
+  const currentPage = router.pathname;
+  console.log(currentPage)
+
   return (
     <DispatchContext.Provider value={dispatch}>
       <AppContext.Provider value={{ state }}>
@@ -57,10 +60,10 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
             <title>Create Next App</title>
           </Head>
           <header className="header">
-            {type ?
+            {type && currentPage !== '/machine' && currentPage !== '/type' ?
               <div className="header__type">
                 <Button height={40} color={type === 'portrait' ? '#75D0D1' : '#36333F'} bgcolor={type === 'portrait' ? '#36333F' : '#fff'} bordercolor={type === 'portrait' ? '#36333F' : '#75D0D1'} onClick={() => handleType('portrait')}>portrait</Button>
-                <Button height={40} color={type === 'icons' ? '#75D0D1' : '#36333F'} bgcolor={type === 'icons' ? '#36333F' : '#fff'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('icon')}>life icon</Button>
+                <Button height={40} color={type === 'icons' ? '#75D0D1' : '#36333F'} bgcolor={type === 'icons' ? '#36333F' : '#fff'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('icons')}>life icon</Button>
                 <Button height={40} color={type === 'quote' ? '#75D0D1' : '#36333F'} bgcolor={type === 'quote' ? '#36333F' : '#fff'} bordercolor={type === 'quote' ? '#36333F' : '#75D0D1'} onClick={() => handleType('quote')}>quote</Button>
               </div> : <div></div>
             }

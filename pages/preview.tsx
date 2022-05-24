@@ -60,11 +60,14 @@ const Preview: NextPage = () => {
     previewHeight = previewWidth * proportion;
   }
 
+  let pdfSuffix;
   let currentColor = 'black';
-  if (machine && machine >= 2) {
+  if (machine && machine >= 3) {
     currentColor = 'white';
+    pdfSuffix = '_w';
   } else {
     currentColor = 'black';
+    pdfSuffix = '_b';
   }
 
   const createPDF = () => {
@@ -84,16 +87,7 @@ const Preview: NextPage = () => {
         format: [1.5, 4.25]
       });
       doc.addImage(rotationCanvas.current.toDataURL("image/jpeg", 100), "JPEG", 0, 0, 1.5, 4.25);
-      doc.save('a4');
-    }
-  }
-
-  let pdfSuffix;
-  if (machine) {
-    if (machine < 2) {
-      pdfSuffix = '_b';
-    } else {
-      pdfSuffix = '_w';
+      doc.save(String(Math.round(Date.now() / 1000)));
     }
   }
 
