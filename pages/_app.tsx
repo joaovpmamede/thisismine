@@ -50,14 +50,13 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   }
 
   const currentPage = router.pathname;
-  console.log(currentPage)
 
   return (
     <DispatchContext.Provider value={dispatch}>
       <AppContext.Provider value={{ state }}>
         <>
           <Head>
-            <title>Create Next App</title>
+            <title>This is mine</title>
           </Head>
           <header className="header">
             {type && currentPage !== '/machine' && currentPage !== '/type' ?
