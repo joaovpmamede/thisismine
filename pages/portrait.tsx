@@ -107,6 +107,7 @@ const Portrait: NextPage = () => {
   }, [setPhoto]);
 
   const toggleCamera = () => {
+    alert(cameras)
     if (cameras.length <= 1) {
       return;
     } else {
@@ -171,11 +172,10 @@ const Portrait: NextPage = () => {
         }
 
         <div className={styles.test}>
-          <button onClick={() => toggleCamera()}>
+          <input type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
+          <button className={styles.toggler} onClick={() => toggleCamera()}>
             <ToggleCamera />
           </button>
-          <label>For testing purposes: insert threshold</label>
-          <input type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
         </div>
         <span></span>
       </div>
