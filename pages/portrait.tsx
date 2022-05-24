@@ -10,6 +10,7 @@ import DispatchContext from "../context/dispatchContext";
 import styles from '../styles/Portrait.module.css';
 import Button from '../components/Button';
 import { TakePhoto } from '../components/Icons/takePhoto';
+import { ToggleCamera } from '../components/Icons/toggleCamera';
 
 const applyThreshold = (sourceImageData: ImageData, threshold: number) => {
   const src = sourceImageData.data;
@@ -35,11 +36,12 @@ const Portrait: NextPage = () => {
   const photoRef = useRef<HTMLCanvasElement>(null);
 
   const [photo, setPhoto] = useState<string | boolean>(false);
+  const [camera, setCamera] = useState<any>(false);
   const [threshold, setThreshold] = useState<number>(64);
 
   const getVideo = useCallback(() => {
     navigator.mediaDevices
-      .getUserMedia({ audio: false, video: { width: 1280, height: 720 } })
+      .getUserMedia({ audio: false, video: { facingMode: 'envinroment', width: 1280, height: 720 } })
       .then(stream => {
         if (videoRef.current) {
           let video = videoRef.current;
@@ -84,6 +86,10 @@ const Portrait: NextPage = () => {
     setPhoto(false);
   }, [setPhoto]);
 
+  const toggleCamera = () => {
+    console.log('here');
+  }
+
   useEffect(() => {
     getVideo();
   }, [videoRef, getVideo]);
@@ -122,8 +128,6 @@ const Portrait: NextPage = () => {
           <label>For testing purposes: insert threshold</label>
           <input type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
         </div>
-
-
         <span></span>
       </div>
     </div>
