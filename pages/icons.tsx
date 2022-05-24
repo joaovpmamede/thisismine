@@ -59,7 +59,6 @@ const Icons: NextPage = () => {
           {Icons.map((ic, index) => {
             const CurrentIcon = Icons[index];
             const rotatedIcon = rotateIconsIndex.filter(i => i === index);
-            console.log(rotatedIcon);
             return (
               <a href="#" key={`icon${index}`} style={{ transform: `rotate(${rotatedIcon.length > 0 ? '90' : '0'}deg)` }} className={`${styles.item} ${selected === 'icon' + (index + 1) ? styles.selected : ''}`} onClick={(e) => handleIconSelection(e, 'icon' + (index + 1))}>
                 <CurrentIcon color="black" />
