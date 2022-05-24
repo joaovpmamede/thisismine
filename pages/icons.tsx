@@ -15,6 +15,7 @@ const Icons: NextPage = () => {
   const { icon } = state;
 
   const Icons = [Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27];
+  const rotateIconsIndex = [3, 7, 10, 11, 14]
   const totalPages = Math.floor((Icons.length - 1) / 10);
 
   const [selected, setSelected] = useState<AppContext['state']['icon']>(icon);
@@ -57,8 +58,10 @@ const Icons: NextPage = () => {
         <div className={styles.grid} style={{ transform: `translateY(${-1 * currentPage * 438}px)` }}>
           {Icons.map((ic, index) => {
             const CurrentIcon = Icons[index];
+            const rotatedIcon = rotateIconsIndex.filter(i => i === index);
+            console.log(rotatedIcon);
             return (
-              <a href="#" key={`icon${index}`} className={`${styles.item} ${selected === 'icon' + (index + 1) ? styles.selected : ''}`} onClick={(e) => handleIconSelection(e, 'icon' + (index + 1))}>
+              <a href="#" key={`icon${index}`} style={{ transform: `rotate(${rotatedIcon.length > 0 ? '90' : '0'}deg)` }} className={`${styles.item} ${selected === 'icon' + (index + 1) ? styles.selected : ''}`} onClick={(e) => handleIconSelection(e, 'icon' + (index + 1))}>
                 <CurrentIcon color="black" />
               </a>
             );
