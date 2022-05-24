@@ -3,14 +3,18 @@
 import type { NextPage } from 'next';
 import { useState, useRef, useEffect, useCallback, useContext } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 
-import AppContext from "../context/appContext";
-import DispatchContext from "../context/dispatchContext";
 import styles from '../styles/Portrait.module.css';
 import Button from '../components/Button';
 import { TakePhoto } from '../components/Icons/takePhoto';
 import { ToggleCamera } from '../components/Icons/toggleCamera';
+
+type mediaDevice = {
+  kind: string;
+  deviceId: MediaTrackConstraintSet["deviceId"];
+};
+
+type md = string[];
 
 const applyThreshold = (sourceImageData: ImageData, threshold: number) => {
   const src = sourceImageData.data;
@@ -26,33 +30,46 @@ const applyThreshold = (sourceImageData: ImageData, threshold: number) => {
   return sourceImageData;
 }
 
+
 const Portrait: NextPage = () => {
-  const state = useContext(AppContext);
-  const dispatch = useContext(DispatchContext);
-
-  const router = useRouter();
-
   const videoRef = useRef<HTMLVideoElement>(null);
   const photoRef = useRef<HTMLCanvasElement>(null);
 
   const [photo, setPhoto] = useState<string | boolean>(false);
-  const [camera, setCamera] = useState<any>(false);
+  const [cameras, setCameras] = useState<any[]>([]);
+  const [currentCamera, setCurrentCamera] = useState<string>('');
+  const [currentStream, setSurrentStream] = useState<MediaStream | null>(null);
   const [threshold, setThreshold] = useState<number>(64);
 
   const getVideo = useCallback(() => {
-    navigator.mediaDevices
-      .getUserMedia({ audio: false, video: { facingMode: 'envinroment', width: 1280, height: 720 } })
-      .then(stream => {
-        if (videoRef.current) {
-          let video = videoRef.current;
-          video.srcObject = stream;
-          video.play();
-        }
-      })
-      .catch(err => {
-        console.error("error:", err);
-      });
-  }, [videoRef]);
+    if (currentCamera) {
+
+      navigator.mediaDevices
+        .getUserMedia({
+          audio: false, video: { deviceId: { exact: currentCamera }, facingMode: 'envinroment', width: 1280, height: 720 }
+        })
+        .then(stream => {
+          setSurrentStream(stream);
+          if (videoRef.current) {
+            let video = videoRef.current;
+            video.srcObject = stream;
+            video.play();
+          }
+        })
+        .catch(err => {
+          console.error("error:", err);
+        });
+    }
+
+  }, [videoRef, currentCamera]);
+
+  const getDevices = (mediaDevices: any[]) => {
+    mediaDevices.forEach((mediaDevice: mediaDevice) => {
+      if (mediaDevice.kind === 'videoinput') {
+        setCameras([...cameras, mediaDevice.deviceId]);
+      }
+    });
+  }
 
   const takePhoto = () => {
     if (photoRef.current && videoRef.current) {
@@ -87,12 +104,37 @@ const Portrait: NextPage = () => {
   }, [setPhoto]);
 
   const toggleCamera = () => {
-    console.log('here');
+    if (cameras.length <= 1) {
+      return;
+    } else {
+      stopMediaTracks();
+      const otherCamera = cameras.filter(camera => camera !== currentCamera);
+      setCurrentCamera(otherCamera[0]);
+    }
+  }
+
+  const stopMediaTracks = () => {
+    if (currentStream) {
+      currentStream.getTracks().forEach(track => {
+        track.stop();
+      });
+    }
   }
 
   useEffect(() => {
-    getVideo();
-  }, [videoRef, getVideo]);
+    navigator.mediaDevices.enumerateDevices().then(getDevices);
+  }, []);
+
+  useEffect(() => {
+    if (cameras) {
+      if (!currentCamera) {
+        setCurrentCamera(cameras[0]);
+        getVideo();
+      } else {
+        getVideo();
+      }
+    }
+  }, [cameras, currentCamera, setCurrentCamera, getVideo]);
 
   return (
     <div className="container">
@@ -125,6 +167,9 @@ const Portrait: NextPage = () => {
         }
 
         <div className={styles.test}>
+          <button onClick={() => toggleCamera()}>
+            <ToggleCamera />
+          </button>
           <label>For testing purposes: insert threshold</label>
           <input type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
         </div>
