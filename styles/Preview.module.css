@@ -21,15 +21,15 @@
 
 .icon_preview {
   position: absolute;
-  top: 160px;
-  right: 186px;
+  top: 130px;
+  right: 156px;
   max-width: 94px;
 }
 
 @media screen and (max-width: 1024px) {
   .icon_preview {
     top: 110px;
-    right: 162px;
+    right: 139px;
     max-width: 84px;
   }
 }
