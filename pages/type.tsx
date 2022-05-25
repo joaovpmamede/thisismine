@@ -15,8 +15,20 @@ const Type: NextPage = () => {
   const dispatch = useContext(DispatchContext);
   const [selected, setSelected] = useState<AppContext['state']['type']>(type);
 
-  const handleTypeSelection = useCallback((e: any, type: string) => {
+  const handleTypeSelection = useCallback(async (e: any, type: string) => {
     e.preventDefault();
+    if (type === 'portrait') {
+      const constraints = {
+        video: true,
+        audio: false,
+      };
+      try {
+        await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (err) {
+        alert('Por favor dê permissões para usar a câmera');
+        return;
+      }
+    }
     setSelected(type);
     dispatch({ type: "update", key: 'type', value: type });
   }, [setSelected, dispatch]);
