@@ -1,4 +1,6 @@
-import React, { useReducer, useRef } from 'react';
+/* global window */
+
+import React, { useReducer, useRef, useEffect } from 'react';
 import '../styles/globals.css'
 import type { AppProps } from 'next/app'
 import Head from 'next/head';
@@ -19,6 +21,7 @@ export type AppState = {
   icon: string | null;
   quote: string | null;
   logged: boolean;
+  appReady: boolean;
 }
 
 export type ValueOf<T> = T[keyof T];
@@ -51,6 +54,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   const passRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLParagraphElement>(null);
   const router = useRouter();
+  const currentPage = router.pathname;
 
   const handleType = (type: string) => {
     dispatch({ type: 'update', 'key': 'type', value: type });
@@ -64,17 +68,28 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
 
       const valid = users.filter(u => u.user === user && u.pass === pass);
       if (valid.length > 0) {
-        dispatch({ type: 'update', key: 'logged', value: 'false' });
+        dispatch({ type: 'update', key: 'logged', value: 'true' });
+        window.localStorage.setItem('usession', String(Date.now() + 24 * 60 * 60 * 1000));
       } else {
         if (messageRef.current) {
           messageRef.current.innerHTML = 'Dados inválidos';
         }
       }
-
     }
   }
 
-  const currentPage = router.pathname;
+  //1 653 493 060 895
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const uSession = window.localStorage.getItem('usession');
+      const now = Date.now();
+      if (uSession && now <= parseInt(uSession, 10)) {
+        dispatch({ type: 'update', key: 'logged', value: 'true' });
+      }
+    }
+  }, []);
+
 
   return (
     <DispatchContext.Provider value={dispatch}>

@@ -22,8 +22,6 @@ const Machine: NextPage = () => {
     dispatch({ type: "update", key: 'machine', value: index });
   }, [dispatch, setSelected]);
 
-  console.log('machine', machine);
-
   return (
     <div className="container">
       <h3 className={styles.title}>Escolhe a tua máquina</h3>
