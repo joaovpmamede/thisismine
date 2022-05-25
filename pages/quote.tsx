@@ -69,9 +69,9 @@ const Quote: NextPage = () => {
           <Link href={'/type'}>Voltar</Link>
         </Button>
 
-        <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
+        {quote && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
           <Link href={'/preview'}>Avançar</Link>
-        </Button>
+        </Button>}
 
         {totalPages > 0 ?
           <div className={styles.scrollers}>
