@@ -1,4 +1,4 @@
-import React, { useReducer } from 'react';
+import React, { useReducer, useRef } from 'react';
 import '../styles/globals.css'
 import type { AppProps } from 'next/app'
 import Head from 'next/head';
@@ -18,6 +18,7 @@ export type AppState = {
   image: string | null;
   icon: string | null;
   quote: string | null;
+  logged: boolean;
 }
 
 export type ValueOf<T> = T[keyof T];
@@ -37,16 +38,40 @@ const reducer = (state: AppState, action: AppAction) => {
   }
 }
 
+const users = [
+  { user: 'smoker', pass: '123' },
+  { user: 'uniqos', pass: '234' }
+]
+
 const MyApp = ({ Component, pageProps }: AppProps) => {
-
   const [state, dispatch] = useReducer(reducer, initialState);
-  const { type } = state;
+  const { type, logged } = state;
 
+  const userRef = useRef<HTMLInputElement>(null);
+  const passRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLParagraphElement>(null);
   const router = useRouter();
 
   const handleType = (type: string) => {
     dispatch({ type: 'update', 'key': 'type', value: type });
     router.push(`/${type}`);
+  }
+
+  const handleLogin = () => {
+    if (userRef.current && passRef.current) {
+      const user = userRef.current.value;
+      const pass = passRef.current.value;
+
+      const valid = users.filter(u => u.user === user && u.pass === pass);
+      if (valid.length > 0) {
+        dispatch({ type: 'update', key: 'logged', value: 'false' });
+      } else {
+        if (messageRef.current) {
+          messageRef.current.innerHTML = 'Dados inválidos';
+        }
+      }
+
+    }
   }
 
   const currentPage = router.pathname;
@@ -71,7 +96,18 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
             </Link>
             <div className="iqos"><Iqos /></div>
           </header>
-          <Component {...pageProps} />
+          {logged && <Component {...pageProps} />}
+          {!logged &&
+            <div className="login"  >
+              <h1 className="login__title" >Login</h1>
+              <label className="login__label">User</label>
+              <input className="login__input" name="user" type="text" ref={userRef} />
+              <label className="login__label">Password</label>
+              <input className="login__input" name="pass" type="password" ref={passRef} />
+              <button className="login__btn" onClick={() => handleLogin()}>Login</button>
+              <p className="login__message" ref={messageRef}></p>
+            </div>
+          }
         </>
       </AppContext.Provider>
     </DispatchContext.Provider>
