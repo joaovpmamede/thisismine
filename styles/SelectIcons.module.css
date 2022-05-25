@@ -21,6 +21,9 @@
   height: 200px;
   border: 1px solid #75D0D1;
   border-radius: 32px;
+}
+
+.item > div {
   display: flex;
   align-items: center;
   justify-content: center;

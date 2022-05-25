@@ -60,8 +60,10 @@ const Icons: NextPage = () => {
             const CurrentIcon = Icons[index];
             const rotatedIcon = rotateIconsIndex.filter(i => i === index);
             return (
-              <a href="#" key={`icon${index}`} style={{ transform: `rotate(${rotatedIcon.length > 0 ? '90' : '0'}deg)` }} className={`${styles.item} ${selected === 'icon' + (index + 1) ? styles.selected : ''}`} onClick={(e) => handleIconSelection(e, 'icon' + (index + 1))}>
-                <CurrentIcon color="black" />
+              <a href="#" key={`icon${index}`} className={`${styles.item} ${selected === 'icon' + (index + 1) ? styles.selected : ''}`} onClick={(e) => handleIconSelection(e, 'icon' + (index + 1))}>
+                <div style={{ transform: `rotate(${rotatedIcon.length > 0 ? '90' : '0'}deg)` }}>
+                  <CurrentIcon color="black" />
+                </div>
               </a>
             );
           })}

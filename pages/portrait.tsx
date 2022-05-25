@@ -45,8 +45,8 @@ const Portrait: NextPage = () => {
   const [threshold, setThreshold] = useState<number>(64);
 
   const getVideo = useCallback(() => {
+    console.log('getVideo', currentCamera)
     if (currentCamera) {
-
       navigator.mediaDevices
         .getUserMedia({
           audio: false, video: { deviceId: { exact: currentCamera }, width: 1280, height: 720 }
@@ -134,8 +134,11 @@ const Portrait: NextPage = () => {
       if (!currentCamera) {
         setCurrentCamera(cameras[0]);
       }
+      getVideo();
     }
   }, [cameras, currentCamera, setCurrentCamera, getVideo]);
+
+  console.log(cameras, currentCamera)
 
   return (
     <div className="container">

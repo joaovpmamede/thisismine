@@ -6,7 +6,7 @@
 
 .image{
   position: absolute;
-  bottom: 0;
+  bottom: 8vh;
   right: 0;
   z-index: 1;
   max-width: 60vw;

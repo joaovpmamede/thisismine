@@ -1,20 +1,20 @@
 .image_wrap{
   position: fixed;
-  bottom: -10px;
-  right: 0;
+  bottom: 8vh;
+  right: 2vw;
   z-index: 1;
-  max-width: 65vw;
+  max-width: 55vw;
 }
 
 .image{
-  width: 700px;
+  width: 100%;
   height: auto;
 }
 
 .portrait_preview {
   position: absolute;
   top: 190px;
-  right: 180px;
+  right: 64px;
   transform: rotate(-90deg);
   border-radius: 8px;
 }
@@ -22,14 +22,15 @@
 .icon_preview {
   position: absolute;
   top: 160px;
-  right: 260px;
-  max-width: 70px;
+  right: 186px;
+  max-width: 94px;
 }
 
 @media screen and (max-width: 1024px) {
   .icon_preview {
-    top: 160px;
-    right: 226px;
+    top: 110px;
+    right: 162px;
+    max-width: 84px;
   }
 }
 
