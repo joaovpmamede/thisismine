@@ -13,10 +13,17 @@
 
 .portrait_preview {
   position: absolute;
-  top: 190px;
-  right: 64px;
+  top: 200px;
+  right: 90px;
   transform: rotate(-90deg);
   border-radius: 8px;
+}
+
+@media screen and (max-width: 1024px) {
+  .portrait_preview {
+    top: 180px;
+    right: 86px;
+  }
 }
 
 .icon_preview {
