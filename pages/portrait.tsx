@@ -165,12 +165,12 @@ const Portrait: NextPage = () => {
         }
 
         <div className={styles.test}>
+          <input type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
           {cameras.length > 1 ?
             <button className={styles.toggler} onClick={toggleCamera}>
               <ToggleCamera />
             </button>
           : null}
-          <input type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
         </div>
         <span></span>
       </div>
