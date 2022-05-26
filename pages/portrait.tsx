@@ -9,6 +9,7 @@ import styles from '../styles/Portrait.module.css';
 import Button from '../components/Button';
 import { TakePhoto } from '../components/Icons/takePhoto';
 import { ToggleCamera } from '../components/Icons/toggleCamera';
+import { TabletRotation } from '../components/Icons/tabletRotation';
 
 const applyThreshold = (sourceImageData: ImageData, threshold: number) => {
   const src = sourceImageData.data;
@@ -53,7 +54,7 @@ const Portrait: NextPage = () => {
         .catch(err => {
           console.error("error:", err);
         });
-      }
+    }
   }, [currentCamera]);
 
   const takePhoto = () => {
@@ -64,14 +65,14 @@ const Portrait: NextPage = () => {
 
       if (ctx) {
         //create canvas from video src
-        const width = 944;
-        const height = 333;
+        const width = 740;
+        const height = 400;
         photo.width = width;
         photo.height = height;
-        ctx!.drawImage(video, 0, -0.5 * (544 - 333), 944, 544);
+        ctx!.drawImage(video, 0, -0.5 * (544 - 400), 740, 544);
 
         //read canvas and apply filter
-        const sourceImageData = ctx.getImageData(0, 0, 944, 333);
+        const sourceImageData = ctx.getImageData(0, 0, 740, 400);
         const outputImageData = applyThreshold(sourceImageData, threshold);
         ctx.putImageData(outputImageData, 0, 0);
         setPhoto(true);
@@ -111,8 +112,8 @@ const Portrait: NextPage = () => {
       else {
         let front = cameras.find(x => x.label.match(/\bfront\b/));
         let back = cameras.filter(x => x.label.match(/\bback\b/) && x.label.match(/\b0\b/))
-        if (!front || back.length !=1) {
-          setCameras([cameras[0], cameras[cameras.length-1]]);
+        if (!front || back.length != 1) {
+          setCameras([cameras[0], cameras[cameras.length - 1]]);
         } else {
           setCameras([front, back[0]]);
         }
@@ -137,12 +138,26 @@ const Portrait: NextPage = () => {
   return (
     <div className="container">
 
-      <div className={styles.canvas_wrap}>
-        <div className={styles.mask}>
-          <>
-            <video className={`${styles.video} ${photo ? styles.hidden : ''}`} ref={videoRef} style={{ width: '944px', height: '554px' }} />
-            <canvas className={`${!photo ? styles.hidden : ''}`} ref={photoRef} />
-          </>
+      <div className={styles.portraitGrid}>
+        <div>
+          <div className={styles.rotationSVG}>
+            <TabletRotation />
+          </div>
+          <span className={styles.rotationHelper}>Roda para uma <br />melhor fotografia</span>
+        </div>
+        <div className={styles.canvas_wrap}>
+          <div className={styles.mask}>
+            <>
+              <video className={`${styles.video} ${photo ? styles.hidden : ''}`} ref={videoRef} style={{ width: '740px', height: '554px' }} />
+              <canvas className={`${!photo ? styles.hidden : ''}`} ref={photoRef} />
+            </>
+          </div>
+        </div>
+        <div>
+          <div className={styles.filterWrap}>
+            <div className={styles.filterLabel}>filtro</div>
+            <input className={styles.filterInput} type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
+          </div>
         </div>
       </div>
 
@@ -164,15 +179,13 @@ const Portrait: NextPage = () => {
           </div>
         }
 
-        <div className={styles.test}>
-          <input type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
+        <div>
           {cameras.length > 1 ?
             <button className={styles.toggler} onClick={toggleCamera}>
               <ToggleCamera />
             </button>
-          : null}
+            : null}
         </div>
-        <span></span>
       </div>
     </div>
   );

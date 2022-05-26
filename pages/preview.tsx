@@ -55,9 +55,9 @@ const Preview: NextPage = () => {
   let previewHeight = 0;
 
   if (type === 'portrait') {
-    previewWidth = 230;
-    proportion = 125 / 450;
-    previewHeight = previewWidth * proportion;
+    previewWidth = 170;
+    proportion = 400 / 740;
+    previewHeight = Math.ceil(previewWidth * proportion);
   }
 
   let pdfSuffix;
@@ -90,11 +90,11 @@ const Preview: NextPage = () => {
       img.src = image;
       const ctx = rotationCanvas.current.getContext('2d')!;
       ctx.save();
-      rotationCanvas.current.height = 944;
-      rotationCanvas.current.width = 333;
-      roundedImage(ctx, 0, 0, 333, 944, 16);
+      rotationCanvas.current.height = 740;
+      rotationCanvas.current.width = 400;
+      roundedImage(ctx, 0, 0, 400, 740, 16);
       ctx.rotate(-90 * Math.PI / 180);
-      ctx.translate(-944, 0);
+      ctx.translate(-740, 0);
       ctx.clip();
       ctx.drawImage(img, 0, 0);
       ctx.restore();
@@ -126,15 +126,6 @@ const Preview: NextPage = () => {
           Imprimir
         </Button>}
 
-        {type === 'icons' &&
-          <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-            <Link href={`pdf/${icon}${pdfSuffix}.pdf`} passHref={true}>
-              <a target="_blank">
-                Imprimir
-              </a>
-            </Link>
-          </Button>
-        }
         <span></span>
       </div>
 

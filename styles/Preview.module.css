@@ -13,25 +13,17 @@
 
 .portrait_preview {
   position: absolute;
-  top: 190px;
-  right: 64px;
+  top: 200px;
+  right: 148px;
   transform: rotate(-90deg);
   border-radius: 8px;
 }
 
 .icon_preview {
   position: absolute;
-  top: 130px;
-  right: 156px;
+  top: 110px;
+  right: 187px;
   max-width: 94px;
-}
-
-@media screen and (max-width: 1024px) {
-  .icon_preview {
-    top: 110px;
-    right: 139px;
-    max-width: 84px;
-  }
 }
 
 .icon_preview svg {
@@ -57,8 +49,8 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 333px;
-  height: 944px;
+  width: 400px;
+  height: 740px;
   top: 0;
   left: 0;
   display: none;
