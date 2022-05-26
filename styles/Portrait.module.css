@@ -69,11 +69,11 @@
 }
 
 .mask {
-  width: 760px;
+  width: 740px;
   height: 400px;
   overflow: hidden;
   position: relative;
-  border-radius: 54px;
+  border-radius: 76px;
   margin: 0 auto;
 }
 
