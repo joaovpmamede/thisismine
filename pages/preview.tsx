@@ -55,7 +55,7 @@ const Preview: NextPage = () => {
   let previewHeight = 0;
 
   if (type === 'portrait') {
-    previewWidth = 170;
+    previewWidth = 160;
     proportion = 400 / 740;
     previewHeight = Math.ceil(previewWidth * proportion);
   }
