@@ -6,7 +6,7 @@ import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
 import styles from '../styles/SelectQuotes.module.css';
 import Button from '../components/Button';
-import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6 } from '../components/Icons/quotes';
+import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20 } from '../components/Icons/quotes';
 
 
 const Quote: NextPage = () => {
@@ -14,8 +14,8 @@ const Quote: NextPage = () => {
   const dispatch = useContext(DispatchContext);
   const { quote } = state;
 
-  const Quotes = [Quote1, Quote2, Quote3, Quote4, Quote5, Quote6];
-  const totalPages = Math.floor((Quotes.length - 1) / 10);
+  const Quotes = [Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20];
+  const totalPages = Math.floor((Quotes.length - 1) / 8);
 
   const [selected, setSelected] = useState<AppContext['state']['quote']>(quote);
   const [currentPage, setCurrentPage] = useState<number>(0);
@@ -80,11 +80,11 @@ const Quote: NextPage = () => {
                 <path d="M3.4098 1.71151e-05H62.4197C63.092 0.00138855 63.7488 0.199926 64.3074 0.570662C64.8661 0.941399 65.3017 1.46778 65.5592 2.08344C65.8168 2.6991 65.8848 3.37651 65.7548 4.03044C65.6248 4.68437 65.3025 5.28555 64.8285 5.75825L35.3236 35.011C35.0073 35.3247 34.6317 35.5735 34.2184 35.7432C33.8051 35.913 33.3621 36.0004 32.9148 36.0004C32.4674 36.0004 32.0244 35.913 31.6111 35.7432C31.1978 35.5735 30.8222 35.3247 30.5059 35.011L1.00093 5.75825C0.523381 5.28691 0.197971 4.68552 0.0659197 4.03039C-0.0661315 3.37527 0.0011522 2.69598 0.259308 2.07888C0.517464 1.46177 0.954833 0.934686 1.51579 0.564536C2.07675 0.194387 2.73597 -0.00211166 3.4098 1.71151e-05Z" fill="#75D0D1" />
               </svg>
             </a>
-            {quote && <a className={styles.scroll_arrow} onClick={(e) => handleDown(e)}>
+            <a className={styles.scroll_arrow} onClick={(e) => handleDown(e)}>
               <svg width="66" height="36" viewBox="0 0 66 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M62.5896 36.0001H3.57979C2.90596 36.0022 2.24665 35.8057 1.68569 35.4356C1.12473 35.0654 0.687452 34.5383 0.429297 33.9212C0.171141 33.3041 0.103767 32.6248 0.235818 31.9697C0.367869 31.3146 0.69337 30.7132 1.17092 30.2419L30.6758 1.01108C30.9921 0.697417 31.3677 0.448592 31.781 0.278836C32.1943 0.109081 32.6373 0.0217285 33.0847 0.0217285C33.532 0.0217285 33.9751 0.109081 34.3884 0.278836C34.8017 0.448592 35.1772 0.697417 35.4935 1.01108L64.9985 30.2638C65.465 30.7376 65.7806 31.3368 65.9064 31.9871C66.0321 32.6373 65.9623 33.3098 65.7056 33.921C65.4489 34.5322 65.0167 35.0552 64.4627 35.4248C63.9087 35.7944 63.2574 35.9945 62.5896 36.0001Z" fill="#75D0D1" />
               </svg>
-            </a>}
+            </a>
           </div>
           :
           <span></span>
