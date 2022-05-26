@@ -28,16 +28,16 @@
 
 .icon_preview {
   position: absolute;
-  top: 130px;
-  right: 156px;
+  top: 110px;
+  right: 187px;
   max-width: 94px;
 }
 
 @media screen and (max-width: 1024px) {
   .icon_preview {
     top: 110px;
-    right: 139px;
-    max-width: 84px;
+    right: 165px;
+    max-width: 75px;
   }
 }
 
