@@ -19,26 +19,11 @@
   border-radius: 8px;
 }
 
-@media screen and (max-width: 1024px) {
-  .portrait_preview {
-    top: 180px;
-    right: 86px;
-  }
-}
-
 .icon_preview {
   position: absolute;
   top: 110px;
   right: 187px;
   max-width: 94px;
-}
-
-@media screen and (max-width: 1024px) {
-  .icon_preview {
-    top: 110px;
-    right: 165px;
-    max-width: 75px;
-  }
 }
 
 .icon_preview svg {
