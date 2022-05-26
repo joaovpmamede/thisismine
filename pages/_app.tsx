@@ -42,7 +42,7 @@ const reducer = (state: AppState, action: AppAction) => {
 
 const users = [
   { user: 'smoker', pass: '123' },
-  { user: 'uniqos', pass: '234' }
+  { user: 'uniqos', pass: '123' }
 ]
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
