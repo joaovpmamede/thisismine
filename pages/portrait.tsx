@@ -10,13 +10,6 @@ import Button from '../components/Button';
 import { TakePhoto } from '../components/Icons/takePhoto';
 import { ToggleCamera } from '../components/Icons/toggleCamera';
 
-type mediaDevice = {
-  kind: string;
-  deviceId: MediaTrackConstraintSet["deviceId"];
-};
-
-type md = string[];
-
 const applyThreshold = (sourceImageData: ImageData, threshold: number) => {
   const src = sourceImageData.data;
 
@@ -31,7 +24,6 @@ const applyThreshold = (sourceImageData: ImageData, threshold: number) => {
   return sourceImageData;
 }
 
-
 const Portrait: NextPage = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const photoRef = useRef<HTMLCanvasElement>(null);
@@ -40,19 +32,18 @@ const Portrait: NextPage = () => {
 
   const [photo, setPhoto] = useState<string | boolean>(false);
   const [cameras, setCameras] = useState<any[]>([]);
-  const [currentCamera, setCurrentCamera] = useState<string>('');
-  const [currentStream, setSurrentStream] = useState<MediaStream | null>(null);
+  const [currentCamera, setCurrentCamera] = useState<MediaDeviceInfo>();
+  const [currentStream, setCurrentStream] = useState<MediaStream | null>(null);
   const [threshold, setThreshold] = useState<number>(64);
 
   const getVideo = useCallback(() => {
-    console.log('getVideo', currentCamera)
     if (currentCamera) {
       navigator.mediaDevices
         .getUserMedia({
-          audio: false, video: { deviceId: { exact: currentCamera }, width: 1280, height: 720 }
+          audio: false, video: { deviceId: { exact: currentCamera.deviceId }, width: 1280, height: 720 }
         })
         .then(stream => {
-          setSurrentStream(stream);
+          setCurrentStream(stream);
           if (videoRef.current) {
             let video = videoRef.current;
             video.srcObject = stream;
@@ -62,17 +53,8 @@ const Portrait: NextPage = () => {
         .catch(err => {
           console.error("error:", err);
         });
-    }
-
-  }, [videoRef, currentCamera]);
-
-  const getDevices = (mediaDevices: any[]) => {
-    mediaDevices.forEach((mediaDevice: mediaDevice) => {
-      if (mediaDevice.kind === 'videoinput') {
-        setCameras([...cameras, mediaDevice.deviceId]);
       }
-    });
-  }
+  }, [currentCamera]);
 
   const takePhoto = () => {
     if (photoRef.current && videoRef.current) {
@@ -106,39 +88,51 @@ const Portrait: NextPage = () => {
     setPhoto(false);
   }, [setPhoto]);
 
-  const toggleCamera = () => {
-    if (cameras.length <= 1) {
-      return;
-    } else {
-      stopMediaTracks();
-      const otherCamera = cameras.filter(camera => camera !== currentCamera);
-      setCurrentCamera(otherCamera[0]);
-    }
-  }
-
-  const stopMediaTracks = () => {
+  const stopMediaTracks = useCallback(() => {
     if (currentStream) {
       currentStream.getTracks().forEach(track => {
         track.stop();
       });
     }
-  }
+  }, [currentStream]);
+
+  const toggleCamera = useCallback(() => {
+    stopMediaTracks();
+    const otherCamera = cameras.filter(camera => camera !== currentCamera);
+    setCurrentCamera(otherCamera[0]);
+  }, [cameras, currentCamera, stopMediaTracks]);
 
   useEffect(() => {
+    const getDevices = (mediaDevices: MediaDeviceInfo[]) => {
+      let cameras = mediaDevices.filter(mediaDevice => mediaDevice.kind === 'videoinput');
+      if (cameras.length <= 2) {
+        setCameras(cameras);
+      }
+      else {
+        let front = cameras.find(x => x.label.match(/\bfront\b/));
+        let back = cameras.filter(x => x.label.match(/\bback\b/) && x.label.match(/\b0\b/))
+        if (!front || back.length !=1) {
+          setCameras([cameras[0], cameras[cameras.length-1]]);
+        } else {
+          setCameras([front, back[0]]);
+        }
+      }
+    }
     navigator.mediaDevices.enumerateDevices().then(getDevices);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (cameras) {
-      if (!currentCamera) {
-        setCurrentCamera(cameras[0]);
-      }
+    if (cameras.length && !currentCamera) {
+      setCurrentCamera(cameras[0]);
+    }
+  }, [cameras, currentCamera]);
+
+  useEffect(() => {
+    if (currentCamera) {
       getVideo();
     }
-  }, [cameras, currentCamera, setCurrentCamera, getVideo]);
-
-  console.log(cameras, currentCamera)
+  }, [currentCamera, getVideo]);
 
   return (
     <div className="container">
@@ -172,9 +166,11 @@ const Portrait: NextPage = () => {
 
         <div className={styles.test}>
           <input type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
-          <button className={styles.toggler} onClick={() => toggleCamera()}>
-            <ToggleCamera />
-          </button>
+          {cameras.length > 1 ?
+            <button className={styles.toggler} onClick={toggleCamera}>
+              <ToggleCamera />
+            </button>
+          : null}
         </div>
         <span></span>
       </div>

@@ -7,6 +7,7 @@ export const initialState = {
   type: null,
   icon: null,
   quote: null,
+  logged: false,
 };
 
 type AppContext = {
