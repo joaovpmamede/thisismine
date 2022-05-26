@@ -126,15 +126,6 @@ const Preview: NextPage = () => {
           Imprimir
         </Button>}
 
-        {type === 'icons' &&
-          <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-            <Link href={`pdf/${icon}${pdfSuffix}.pdf`} passHref={true}>
-              <a target="_blank">
-                Imprimir
-              </a>
-            </Link>
-          </Button>
-        }
         <span></span>
       </div>
 
