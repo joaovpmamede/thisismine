@@ -14,7 +14,7 @@
 .portrait_preview {
   position: absolute;
   top: 200px;
-  right: 148px;
+  right: 155px;
   transform: rotate(-90deg);
   border-radius: 8px;
 }

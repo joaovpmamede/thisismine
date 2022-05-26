@@ -69,7 +69,7 @@ const Portrait: NextPage = () => {
         const height = 400;
         photo.width = width;
         photo.height = height;
-        ctx!.drawImage(video, 0, -0.5 * (544 - 400), 740, 544);
+        ctx!.drawImage(video, 0, -0.5 * (416 - 400), 740, 416);
 
         //read canvas and apply filter
         const sourceImageData = ctx.getImageData(0, 0, 740, 400);
