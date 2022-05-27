@@ -1,7 +1,6 @@
 import type { NextPage } from 'next';
-import { useContext, useRef } from 'react';
+import { useContext, useReducer, useRef } from 'react';
 import Link from 'next/link';
-import { jsPDF } from "jspdf";
 
 import AppContext from "../context/appContext";
 import styles from '../styles/Preview.module.css';
@@ -43,8 +42,73 @@ const CurrentQuote = (props: { quote: string | null, color: string }) => {
   return <SelectedQuote color={color} />;
 }
 
+type State = {
+  showBtn: boolean;
+  actionLabel: string;
+  action: boolean;
+  successMsg: string;
+  errorMsg: string;
+}
+
+enum ActionKind {
+  READY = 'READY',
+  SAVING = 'SAVING',
+  SAVED = 'SAVED',
+  ERROR = 'ERROR',
+}
+
+type Action = {
+  type: ActionKind;
+}
+
+const reducer = (state: State, action: Action) => {
+  switch (action.type) {
+    case ActionKind.READY:
+      return { ...state,
+        showBtn: true,
+        actionLabel: 'Salvar Imagem',
+        action: true,
+        successMsg: '',
+        errorMsg: ''
+      }
+    case ActionKind.SAVING:
+      return { ...state,
+        showBtn: true,
+        actionLabel: 'A Salvar...',
+        action: false,
+        successMsg: '',
+        errorMsg: ''
+      }
+    case ActionKind.SAVED:
+      return { ...state,
+        showBtn: false,
+        actionLabel: '',
+        action: false,
+        successMsg: 'Imagem guardada com sucesso!',
+        errorMsg: ''
+      }
+    case ActionKind.ERROR:
+      return { ...state,
+        showBtn: false,
+        actionLabel: '',
+        action: false,
+        successMsg: '',
+        errorMsg: 'Erro ao salvar a imagem. Tente novamente.'
+      }
+  }
+}
+
+const initialState = {
+  showBtn: true,
+  actionLabel: 'Salvar Imagem',
+  action: true,
+  successMsg: '',
+  errorMsg: '',
+}
+
 const Preview: NextPage = () => {
   const { state } = useContext(AppContext);
+  const [{ showBtn, actionLabel, action, successMsg, errorMsg }, dispatch] = useReducer(reducer, initialState);
   const { machine, type, image, icon, quote } = state;
 
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
@@ -84,8 +148,9 @@ const Preview: NextPage = () => {
     ctx.closePath();
   }
 
-  const createPDF = () => {
+  const saveImage = () => {
     if (image && rotationCanvas && rotationCanvas.current) {
+      dispatch({ type: ActionKind.SAVING })
       const img = new Image();
       img.src = image;
       const ctx = rotationCanvas.current.getContext('2d')!;
@@ -99,13 +164,42 @@ const Preview: NextPage = () => {
       ctx.drawImage(img, 0, 0);
       ctx.restore();
 
-      const doc = new jsPDF({
-        orientation: "portrait",
-        unit: "in",
-        format: [1.5, 4.25]
-      });
-      doc.addImage(rotationCanvas.current.toDataURL("image/png", 100), "PNG", 0, 0, 1.5, 4.25);
-      doc.save(String(Math.round(Date.now() / 1000)));
+      // Convert image to file (by default a PNG) so we can upload and save it on Dropbox
+      rotationCanvas.current.toBlob(async function(blob: any) {
+        try {
+          const date = new Date();
+          const filename = encodeURIComponent(`${date.toISOString()}.jpeg`);
+          // Get the pre signed url for S3 upload
+          const res = await fetch(`/api/upload-url?file=${filename}`);
+          const { url, fields } = await res.json();
+          const formData = new FormData();
+          Object.entries({ ...fields, file: blob }).forEach(([key, value]: [string, any]) => {
+            formData.append(key, value);
+          });
+          // Upload to S3
+          const upload = await fetch(url, {
+            method: 'POST',
+            body: formData,
+          });
+          if (upload.ok) {
+            const url = `${upload.url}/${filename}`;
+            // Send image url to email sender
+            await fetch(`/api/email?fileUrl=${url}&filename=${filename}`);
+          } else {
+            dispatch({ type: ActionKind.ERROR });
+            setTimeout(() => {
+              dispatch({ type: ActionKind.READY })
+            }, 3000);
+          }
+          dispatch({ type: ActionKind.SAVED });
+        } catch (err) {
+          console.log(err);
+          dispatch({ type: ActionKind.ERROR })
+          setTimeout(() => {
+            dispatch({ type: ActionKind.READY })
+          }, 3000);
+        }
+      }, 'image/jpeg');
     }
   }
 
@@ -119,12 +213,18 @@ const Preview: NextPage = () => {
 
       <div className="btns">
         <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
-          <Link href={`/${type ? type : '/'}`}>Voltar</Link>
+          {successMsg ? <Link href={`/`}>Voltar</Link> : <Link href={`/${type ? type : '/'}`}>Voltar</Link>}
         </Button>
 
-        {type === 'portrait' && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1" onClick={() => createPDF()}>
-          Imprimir
-        </Button>}
+        {type === 'portrait' && showBtn ? 
+          <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1" onClick={() => action ? saveImage() : {}}>
+            {actionLabel}
+          </Button>
+          : null
+        }
+
+        {successMsg ? <p>{successMsg}</p> : null}
+        {errorMsg ? <p>{errorMsg}</p> : null}
 
         {type === 'icons' &&
           <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
