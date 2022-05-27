@@ -30,7 +30,7 @@ const Quote: NextPage = () => {
     e.preventDefault();
     if (totalPages <= 0) return false;
 
-    if (currentPage < totalPages) {
+    if (currentPage < totalPages - 1) {
       setCurrentPage(currentPage + 1);
     } else {
       return false;
