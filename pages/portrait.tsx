@@ -136,58 +136,60 @@ const Portrait: NextPage = () => {
   }, [currentCamera, getVideo]);
 
   return (
-    <div className="container">
+    <>
+      <div className="containerBig">
 
-      <div className={styles.portraitGrid}>
-        <div>
-          <div className={styles.rotationSVG}>
-            <TabletRotation />
+        <div className={styles.portraitGrid}>
+          <div>
+            <div className={styles.rotationSVG}>
+              <TabletRotation />
+            </div>
+            <span className={styles.rotationHelper}>Roda para uma <br />melhor fotografia</span>
           </div>
-          <span className={styles.rotationHelper}>Roda para uma <br />melhor fotografia</span>
-        </div>
-        <div className={styles.canvas_wrap}>
-          <div className={styles.mask}>
-            <>
+          <div className={styles.canvas_wrap}>
+            <div className={styles.mask}>
               <video className={`${styles.video} ${photo ? styles.hidden : ''}`} ref={videoRef} style={{ width: '740px', height: '554px' }} />
               <canvas className={`${!photo ? styles.hidden : ''}`} ref={photoRef} />
-            </>
+            </div>
           </div>
-        </div>
-        <div>
-          <div className={styles.filterWrap}>
-            <div className={styles.filterLabel}>filtro</div>
-            <input className={styles.filterInput} type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
+          <div>
+            <div className={styles.filterWrap}>
+              <div className={styles.filterLabel}>filtro</div>
+              <input className={styles.filterInput} type="number" onChange={(e) => saveThreshold(e)} defaultValue="64" />
+            </div>
           </div>
         </div>
       </div>
+      <div className="container">
 
-      <div className="btns" style={{ paddingTop: photo ? '86px' : 0 }}>
-        {photo ?
-          <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F" onClick={() => rejectPhoto()}>Nova Foto</Button> :
-          <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
-            <Link href={'/type'}>Voltar</Link>
-          </Button>
-        }
+        <div className="btns" style={{ paddingTop: photo ? '86px' : 0 }}>
+          {photo ?
+            <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F" onClick={() => rejectPhoto()}>Nova Foto</Button> :
+            <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
+              <Link href={'/type'}>Voltar</Link>
+            </Button>
+          }
 
-        {photo ?
-          <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-            <Link href={'/preview'}>Avançar</Link>
-          </Button>
-          :
-          <div className="btn">
-            <TakePhoto onClick={() => takePhoto()}></TakePhoto>
+          {photo ?
+            <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
+              <Link href={'/preview'}>Avançar</Link>
+            </Button>
+            :
+            <div className="btn">
+              <TakePhoto onClick={() => takePhoto()}></TakePhoto>
+            </div>
+          }
+
+          <div className={styles.togglerWrapper}>
+            {cameras.length > 1 ?
+              <button className={styles.toggler} onClick={toggleCamera}>
+                <ToggleCamera />
+              </button>
+              : null}
           </div>
-        }
-
-        <div>
-          {cameras.length > 1 ?
-            <button className={styles.toggler} onClick={toggleCamera}>
-              <ToggleCamera />
-            </button>
-            : null}
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
