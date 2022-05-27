@@ -6,15 +6,15 @@ import AppContext from "../context/appContext";
 import styles from '../styles/Preview.module.css';
 import Button from '../components/Button';
 import { Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27 } from '../components/Icons/icons';
-import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6 } from '../components/Icons/quotes';
+import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20 } from '../components/Icons/quotes';
 
 
 const Icons = [Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27];
 const iconNames = ['icon1', 'icon2', 'icon3', 'icon4', 'icon5', 'icon6', 'icon7', 'icon8', 'icon9', 'icon10',
   'icon11', 'icon12', 'icon13', 'icon14', 'icon15', 'icon16', 'icon17', 'icon18', 'icon19', 'icon20',
   'icon21', 'icon22', 'icon23', 'icon24', 'icon25', 'icon26', 'icon27'];
-const Quotes = [Quote1, Quote2, Quote3, Quote4, Quote5, Quote6];
-const quotesNames = ['quote1', 'quote2', 'quote3', 'quote4', 'quote5', 'quote6',];
+const Quotes = [Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20];
+const quotesNames = ['quote1', 'quote2', 'quote3', 'quote4', 'quote5', 'quote6', 'quote7', 'quote8', 'quote9', 'quote10', 'quote11', 'quote12', 'quote13', 'quote14', 'quote15', 'quote16', 'quote17', 'quote18', 'quote19', 'quote20'];
 
 const CurrentIcon = (props: { icon: string | null, color: string }) => {
   const { icon, color } = props;
@@ -33,13 +33,22 @@ const CurrentQuote = (props: { quote: string | null, color: string }) => {
   const { quote, color } = props;
   let SelectedQuote: any = null;
 
+  const rotatedQuotes = [0, 1, 6, 11, 13];
+  let style;
+
   quotesNames.forEach((q, index) => {
     if (q === quote) {
       SelectedQuote = Quotes[index];
+      console.log(rotatedQuotes.indexOf(index));
+      if (rotatedQuotes.indexOf(index) >= 0) {
+        style = { transform: 'rotate(-90deg)' };
+      } else {
+        style = { transform: 'rotate(0deg)' };
+      }
     }
   });
 
-  return <SelectedQuote color={color} />;
+  return <div style={style}><SelectedQuote color={color} /></div>;
 }
 
 type State = {
@@ -119,9 +128,9 @@ const Preview: NextPage = () => {
   let previewHeight = 0;
 
   if (type === 'portrait') {
-    previewWidth = 230;
-    proportion = 125 / 450;
-    previewHeight = previewWidth * proportion;
+    previewWidth = 160;
+    proportion = 400 / 740;
+    previewHeight = Math.ceil(previewWidth * proportion);
   }
 
   let pdfSuffix;
@@ -155,11 +164,11 @@ const Preview: NextPage = () => {
       img.src = image;
       const ctx = rotationCanvas.current.getContext('2d')!;
       ctx.save();
-      rotationCanvas.current.height = 944;
-      rotationCanvas.current.width = 333;
-      roundedImage(ctx, 0, 0, 333, 944, 16);
+      rotationCanvas.current.height = 740;
+      rotationCanvas.current.width = 400;
+      roundedImage(ctx, 0, 0, 400, 740, 16);
       ctx.rotate(-90 * Math.PI / 180);
-      ctx.translate(-944, 0);
+      ctx.translate(-740, 0);
       ctx.clip();
       ctx.drawImage(img, 0, 0);
       ctx.restore();
@@ -226,15 +235,6 @@ const Preview: NextPage = () => {
         {successMsg ? <p>{successMsg}</p> : null}
         {errorMsg ? <p>{errorMsg}</p> : null}
 
-        {type === 'icons' &&
-          <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-            <Link href={`pdf/${icon}${pdfSuffix}.pdf`} passHref={true}>
-              <a target="_blank">
-                Imprimir
-              </a>
-            </Link>
-          </Button>
-        }
         <span></span>
       </div>
 
