@@ -134,8 +134,8 @@ const Preview: NextPage = () => {
   let previewHeight = 0;
 
   if (type === 'portrait') {
-    previewWidth = 160;
-    proportion = 400 / 740;
+    previewWidth = 90;
+    proportion = 410 / 300;
     previewHeight = Math.ceil(previewWidth * proportion);
   }
 
@@ -179,11 +179,11 @@ const Preview: NextPage = () => {
       img.src = image;
       const ctx = rotationCanvas.current.getContext('2d')!;
       ctx.save();
-      rotationCanvas.current.height = 740;
-      rotationCanvas.current.width = 400;
-      roundedImage(ctx, 0, 0, 400, 740, 16);
-      ctx.rotate(-90 * Math.PI / 180);
-      ctx.translate(-740, 0);
+      rotationCanvas.current.height = 410;
+      rotationCanvas.current.width = 300;
+      roundedImage(ctx, 0, 0, 300, 410, 16);
+      //ctx.rotate(-90 * Math.PI / 180);
+      //ctx.translate(-300, 0);
       ctx.clip();
       ctx.drawImage(img, 0, 0);
       ctx.restore();
