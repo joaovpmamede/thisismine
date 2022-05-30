@@ -41,7 +41,7 @@ const Portrait: NextPage = () => {
     if (currentCamera) {
       navigator.mediaDevices
         .getUserMedia({
-          audio: false, video: { deviceId: { exact: currentCamera.deviceId }, width: 740, height: 400 }
+          audio: false, video: { deviceId: { exact: currentCamera.deviceId }, width: 740, height: 410 }
         })
         .then(stream => {
           setCurrentStream(stream);
@@ -65,14 +65,14 @@ const Portrait: NextPage = () => {
 
       if (ctx) {
         //create canvas from video src
-        const width = 740;
+        const width = 300;
         const height = 400;
         photo.width = width;
         photo.height = height;
-        ctx!.drawImage(video, 0, 0, 740, 400);
+        ctx!.drawImage(video, 0, 0, 300, 410, 0, 0, 300, 410);
 
         //read canvas and apply filter
-        const sourceImageData = ctx.getImageData(0, 0, 740, 400);
+        const sourceImageData = ctx.getImageData(0, 0, 300, 410);
         const outputImageData = applyThreshold(sourceImageData, threshold);
         ctx.putImageData(outputImageData, 0, 0);
         setPhoto(true);
@@ -148,7 +148,7 @@ const Portrait: NextPage = () => {
           </div>
           <div className={styles.canvas_wrap}>
             <div className={styles.mask}>
-              <video className={`${styles.video} ${photo ? styles.hidden : ''}`} ref={videoRef} style={{ width: '740px', height: '400px' }} />
+              <video className={`${styles.video} ${photo ? styles.hidden : ''}`} ref={videoRef} style={{ width: '740px', height: '410px' }} />
               <canvas className={`${!photo ? styles.hidden : ''}`} ref={photoRef} />
             </div>
           </div>
