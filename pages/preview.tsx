@@ -6,7 +6,7 @@ import AppContext from "../context/appContext";
 import styles from '../styles/Preview.module.css';
 import Button from '../components/Button';
 import { Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27 } from '../components/Icons/icons';
-import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20 } from '../components/Icons/quotes';
+import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20 } from '../components/Icons/previewquotes';
 
 
 const Icons = [Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27];
@@ -33,21 +33,13 @@ const CurrentQuote = (props: { quote: string | null, color: string }) => {
   const { quote, color } = props;
   let SelectedQuote: any = null;
 
-  const rotatedQuotes = [0, 1, 2, 3, 4, 6, 11, 13, 14];
-  let style;
-
   quotesNames.forEach((q, index) => {
     if (q === quote) {
       SelectedQuote = Quotes[index];
-      if (rotatedQuotes.indexOf(index) >= 0) {
-        style = { transform: 'rotate(-90deg)' };
-      } else {
-        style = { transform: 'rotate(0deg)' };
-      }
     }
   });
 
-  return <div style={style}><SelectedQuote color={color} /></div>;
+  return <SelectedQuote color={color} />;
 }
 
 type State = {
@@ -273,7 +265,7 @@ const Preview: NextPage = () => {
 
         {type === 'icons' && <div className={styles.icon_preview}><CurrentIcon icon={icon} color={currentColor} /></div>}
 
-        {type === 'quote' && <div className={styles.icon_preview}><CurrentQuote quote={quote} color={currentColor} /></div>}
+        {type === 'quote' && <div className={styles.quote_preview}><CurrentQuote quote={quote} color={currentColor} /></div>}
 
       </div>
 
