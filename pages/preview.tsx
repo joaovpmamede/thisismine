@@ -64,16 +64,19 @@ enum ActionKind {
   SAVING = 'SAVING',
   SAVED = 'SAVED',
   ERROR = 'ERROR',
+  ERROR_EMAIL = 'ERROR_EMAIL',
 }
 
 type Action = {
   type: ActionKind;
+  imagePath?: string;
 }
 
 const reducer = (state: State, action: Action) => {
   switch (action.type) {
     case ActionKind.READY:
-      return { ...state,
+      return {
+        ...state,
         showBtn: true,
         actionLabel: 'Salvar Imagem',
         action: true,
@@ -81,7 +84,8 @@ const reducer = (state: State, action: Action) => {
         errorMsg: ''
       }
     case ActionKind.SAVING:
-      return { ...state,
+      return {
+        ...state,
         showBtn: true,
         actionLabel: 'A Salvar...',
         action: false,
@@ -89,7 +93,8 @@ const reducer = (state: State, action: Action) => {
         errorMsg: ''
       }
     case ActionKind.SAVED:
-      return { ...state,
+      return {
+        ...state,
         showBtn: false,
         actionLabel: '',
         action: false,
@@ -97,12 +102,22 @@ const reducer = (state: State, action: Action) => {
         errorMsg: ''
       }
     case ActionKind.ERROR:
-      return { ...state,
+      return {
+        ...state,
         showBtn: false,
         actionLabel: '',
         action: false,
         successMsg: '',
         errorMsg: 'Erro ao salvar a imagem. Tente novamente.'
+      }
+    case ActionKind.ERROR_EMAIL:
+      return {
+        ...state,
+        showBtn: false,
+        actionLabel: '',
+        action: false,
+        successMsg: '',
+        errorMsg: `Erro ao enviar a imagem. Verifique a imagem gerada neste <a href="${action.imagePath}" target="_blank" style="color: #75D0D1;">link</a>.`
       }
   }
 }
@@ -157,6 +172,15 @@ const Preview: NextPage = () => {
     ctx.closePath();
   }
 
+  const showError = (type: ActionKind = ActionKind.ERROR, imagePath: string = '') => {
+    dispatch({ type: ActionKind[type], imagePath });
+    if (type !== ActionKind.ERROR_EMAIL) {
+      setTimeout(() => {
+        dispatch({ type: ActionKind.READY })
+      }, 3000);
+    }
+  }
+
   const saveImage = () => {
     if (image && rotationCanvas && rotationCanvas.current) {
       dispatch({ type: ActionKind.SAVING })
@@ -193,20 +217,18 @@ const Preview: NextPage = () => {
           if (upload.ok) {
             const url = `${upload.url}/${filename}`;
             // Send image url to email sender
-            await fetch(`/api/email?fileUrl=${url}&filename=${filename}`);
+            const email = await fetch(`/api/email?fileUrl=${url}&filename=${filename}`);
+            // Upload was ok but the email didn't go through, so show a button to open the generated image on a new tab
+            if (!email.ok) {
+              showError(ActionKind.ERROR_EMAIL, url);
+            } else {
+              dispatch({ type: ActionKind.SAVED });
+            }
           } else {
-            dispatch({ type: ActionKind.ERROR });
-            setTimeout(() => {
-              dispatch({ type: ActionKind.READY })
-            }, 3000);
+            showError();
           }
-          dispatch({ type: ActionKind.SAVED });
         } catch (err) {
-          console.log(err);
-          dispatch({ type: ActionKind.ERROR })
-          setTimeout(() => {
-            dispatch({ type: ActionKind.READY })
-          }, 3000);
+          showError();
         }
       }, 'image/jpeg');
     }
@@ -233,7 +255,7 @@ const Preview: NextPage = () => {
         }
 
         {successMsg ? <p>{successMsg}</p> : null}
-        {errorMsg ? <p>{errorMsg}</p> : null}
+        {errorMsg ? <p dangerouslySetInnerHTML={{ __html: errorMsg }} /> : null}
 
         <span></span>
       </div>
