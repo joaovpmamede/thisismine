@@ -33,13 +33,12 @@ const CurrentQuote = (props: { quote: string | null, color: string }) => {
   const { quote, color } = props;
   let SelectedQuote: any = null;
 
-  const rotatedQuotes = [0, 1, 6, 11, 13];
+  const rotatedQuotes = [0, 1, 2, 3, 4, 6, 11, 13, 14];
   let style;
 
   quotesNames.forEach((q, index) => {
     if (q === quote) {
       SelectedQuote = Quotes[index];
-      console.log(rotatedQuotes.indexOf(index));
       if (rotatedQuotes.indexOf(index) >= 0) {
         style = { transform: 'rotate(-90deg)' };
       } else {
@@ -198,7 +197,7 @@ const Preview: NextPage = () => {
       ctx.restore();
 
       // Convert image to file (by default a PNG) so we can upload and save it on Dropbox
-      rotationCanvas.current.toBlob(async function(blob: any) {
+      rotationCanvas.current.toBlob(async function (blob: any) {
         try {
           const date = new Date();
           const filename = encodeURIComponent(`${date.toISOString()}.jpeg`);
@@ -247,7 +246,7 @@ const Preview: NextPage = () => {
           {successMsg ? <Link href={`/`}>Voltar</Link> : <Link href={`/${type ? type : '/'}`}>Voltar</Link>}
         </Button>
 
-        {type === 'portrait' && showBtn ? 
+        {type === 'portrait' && showBtn ?
           <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1" onClick={() => action ? saveImage() : {}}>
             {actionLabel}
           </Button>
