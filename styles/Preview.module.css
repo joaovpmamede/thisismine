@@ -26,7 +26,15 @@
   max-width: 94px;
 }
 
-.icon_preview svg {
+.quote_preview {
+  position: absolute;
+  top: 140px;
+  right: 213px;
+  max-width: 45px;
+}
+
+.icon_preview svg,
+.quote_preview svg {
   width: 100%;
 }
 
