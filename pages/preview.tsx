@@ -124,19 +124,17 @@ const initialState = {
 const Preview: NextPage = () => {
   const { state } = useContext(AppContext);
   const [{ showBtn, actionLabel, action, successMsg, errorMsg }, dispatch] = useReducer(reducer, initialState);
-  const { machine, type, image, icon, quote } = state;
+  const { machine, type, image, icon, quote, rotation } = state;
 
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
 
   const previewImage = 'preview_machine_' + machine;
   let previewWidth = 0;
-  let proportion = 1;
   let previewHeight = 0;
 
   if (type === 'portrait') {
-    previewWidth = 90;
-    proportion = 410 / 300;
-    previewHeight = Math.ceil(previewWidth * proportion);
+    previewWidth = rotation ? 123 : 90;
+    previewHeight = rotation ? 90 : 123;
   }
 
   let pdfSuffix;
@@ -179,9 +177,9 @@ const Preview: NextPage = () => {
       img.src = image;
       const ctx = rotationCanvas.current.getContext('2d')!;
       ctx.save();
-      rotationCanvas.current.height = 410;
-      rotationCanvas.current.width = 300;
-      roundedImage(ctx, 0, 0, 300, 410, 16);
+      rotationCanvas.current.height = rotation ? 300 : 410;
+      rotationCanvas.current.width = rotation ? 410 : 300;
+      roundedImage(ctx, 0, 0, rotationCanvas.current.width, rotationCanvas.current.height, 16);
       //ctx.rotate(-90 * Math.PI / 180);
       //ctx.translate(-300, 0);
       ctx.clip();
@@ -258,7 +256,7 @@ const Preview: NextPage = () => {
         {type === 'portrait' && image &&
           <>
             {/*eslint-disable-next-line @next/next/no-img-element */}
-            <img className={styles.portrait_preview} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
+            <img className={`${styles.portrait_preview} ${rotation ? styles.portrait_preview_rotation : ''} `} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
             <canvas ref={rotationCanvas} className={styles.rotationCanvas}></canvas>
           </>
         }
