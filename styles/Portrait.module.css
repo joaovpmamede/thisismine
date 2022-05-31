@@ -91,7 +91,7 @@
 }
 
 .rotated {
-  transform: rotate(-90deg) translate(-10%, -40%);
+  transform: rotate(180deg);
   transform-origin: center;
 }
 
