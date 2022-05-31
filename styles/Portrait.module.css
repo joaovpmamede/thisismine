@@ -80,6 +80,7 @@
   position: relative;
   border-radius: 76px;
   margin: 0 auto;
+  z-index: 2;
 }
 
 .video{
