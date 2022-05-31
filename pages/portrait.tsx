@@ -79,7 +79,6 @@ const Portrait: NextPage = () => {
         ctx.rotate(-90 * Math.PI / 180);
         setPhoto(true);
         dispatch({ type: 'update', key: 'image', value: photoRef.current.toDataURL() });
-        console.log(photoRef.current.toDataURL());
       }
     }
   };
