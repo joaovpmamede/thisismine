@@ -21,6 +21,7 @@ export type AppState = {
   icon: string | null;
   quote: string | null;
   logged: boolean;
+  rotation: boolean;
 }
 
 export type ValueOf<T> = T[keyof T];

@@ -90,9 +90,14 @@
   overflow: hidden;
 }
 
-.generatedImage{
-  width: 760px;
-  height: 410px;
+.rotated {
+  transform: rotate(-90deg) translate(-10%, -40%);
+  transform-origin: center;
+}
+
+.rotatedCanvas {
+  transform: rotate(-90deg) translate(-55px, -55px);
+  transform-origin: center;
 }
 
 .hidden{

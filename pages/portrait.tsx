@@ -35,6 +35,7 @@ const Portrait: NextPage = () => {
   const [cameras, setCameras] = useState<any[]>([]);
   const [currentCamera, setCurrentCamera] = useState<MediaDeviceInfo>();
   const [currentStream, setCurrentStream] = useState<MediaStream | null>(null);
+  const [rotated, setRotated] = useState<boolean>(false);
   const [threshold, setThreshold] = useState<number>(64);
 
   const getVideo = useCallback(() => {
@@ -65,18 +66,20 @@ const Portrait: NextPage = () => {
 
       if (ctx) {
         //create canvas from video src
-        const width = 300;
-        const height = 400;
+        const width = rotated ? 410 : 300;
+        const height = rotated ? 300 : 410;
         photo.width = width;
         photo.height = height;
-        ctx!.drawImage(video, 0, 0, 300, 410, 0, 0, 300, 410);
+        ctx!.drawImage(video, rotated ? (710 - 300) * 0.5 : 0, 0, rotated ? 410 : 300, rotated ? 300 : 410, 0, 0, rotated ? 410 : 300, rotated ? 300 : 410);
 
         //read canvas and apply filter
-        const sourceImageData = ctx.getImageData(0, 0, 300, 410);
+        const sourceImageData = ctx.getImageData(0, 0, rotated ? 410 : 300, rotated ? 300 : 410);
         const outputImageData = applyThreshold(sourceImageData, threshold);
         ctx.putImageData(outputImageData, 0, 0);
+        ctx.rotate(-90 * Math.PI / 180);
         setPhoto(true);
-        dispatch({ type: 'update', key: 'image', value: photoRef.current.toDataURL() })
+        dispatch({ type: 'update', key: 'image', value: photoRef.current.toDataURL() });
+        console.log(photoRef.current.toDataURL());
       }
     }
   };
@@ -102,6 +105,11 @@ const Portrait: NextPage = () => {
     const otherCamera = cameras.filter(camera => camera !== currentCamera);
     setCurrentCamera(otherCamera[0]);
   }, [cameras, currentCamera, stopMediaTracks]);
+
+  const rotateCamera = useCallback(() => {
+    dispatch({ type: 'update', key: 'rotation', value: !rotated })
+    setRotated(!rotated);
+  }, [rotated, setRotated, dispatch]);
 
   useEffect(() => {
     const getDevices = (mediaDevices: MediaDeviceInfo[]) => {
@@ -141,15 +149,15 @@ const Portrait: NextPage = () => {
 
         <div className={styles.portraitGrid}>
           <div>
-            <div className={styles.rotationSVG}>
+            <div className={styles.rotationSVG} onClick={() => rotateCamera()}>
               <TabletRotation />
             </div>
             <span className={styles.rotationHelper}>Roda para uma <br />melhor fotografia</span>
           </div>
           <div className={styles.canvas_wrap}>
             <div className={styles.mask}>
-              <video className={`${styles.video} ${photo ? styles.hidden : ''}`} ref={videoRef} style={{ width: '740px', height: '410px' }} />
-              <canvas className={`${!photo ? styles.hidden : ''}`} ref={photoRef} />
+              <video className={`${styles.video} ${rotated ? styles.rotated : ''} ${photo ? styles.hidden : ''}`} ref={videoRef} style={{ width: '740px', height: '410px' }} />
+              <canvas className={`${!photo ? styles.hidden : ''} ${rotated ? styles.rotatedCanvas : ''}`} ref={photoRef} />
             </div>
           </div>
           <div>
@@ -159,7 +167,7 @@ const Portrait: NextPage = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div >
       <div className="container">
 
         <div className="btns" style={{ paddingTop: photo ? '86px' : 0 }}>
