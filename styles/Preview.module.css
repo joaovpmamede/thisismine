@@ -29,11 +29,10 @@
   max-width: 94px;
 }
 
-.quote_preview {
-  position: absolute;
-  top: 140px;
-  right: 213px;
-  max-width: 45px;
+.quotes_preview {
+  width: 700px;
+  height: auto;
+  max-width: 100%;
 }
 
 .icon_preview svg,
