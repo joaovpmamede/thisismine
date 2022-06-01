@@ -89,12 +89,13 @@
   margin: 0 auto;
   border-radius: 76px;
   overflow: hidden;
+  transform: translateX(-50%)
 }
 
 .rotated {
-  transform: rotate(180deg);
+  transform: translateX(-50%) rotate(180deg);
   transform-origin: center;
-  transform: translateY(-200px)
+  
 }
 
 .rotatedCanvas {
