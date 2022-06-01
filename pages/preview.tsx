@@ -5,42 +5,6 @@ import Link from 'next/link';
 import AppContext from "../context/appContext";
 import styles from '../styles/Preview.module.css';
 import Button from '../components/Button';
-import { Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27 } from '../components/Icons/icons';
-import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20 } from '../components/Icons/previewquotes';
-
-
-const Icons = [Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27];
-const iconNames = ['icon1', 'icon2', 'icon3', 'icon4', 'icon5', 'icon6', 'icon7', 'icon8', 'icon9', 'icon10',
-  'icon11', 'icon12', 'icon13', 'icon14', 'icon15', 'icon16', 'icon17', 'icon18', 'icon19', 'icon20',
-  'icon21', 'icon22', 'icon23', 'icon24', 'icon25', 'icon26', 'icon27'];
-const Quotes = [Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20];
-const quotesNames = ['quote1', 'quote2', 'quote3', 'quote4', 'quote5', 'quote6', 'quote7', 'quote8', 'quote9', 'quote10', 'quote11', 'quote12', 'quote13', 'quote14', 'quote15', 'quote16', 'quote17', 'quote18', 'quote19', 'quote20'];
-
-const CurrentIcon = (props: { icon: string | null, color: string }) => {
-  const { icon, color } = props;
-  let SelectedIcon: any = null;
-
-  iconNames.forEach((ic, index) => {
-    if (ic === icon) {
-      SelectedIcon = Icons[index];
-    }
-  });
-
-  return <SelectedIcon color={color} />;
-}
-
-const CurrentQuote = (props: { quote: string | null, color: string }) => {
-  const { quote, color } = props;
-  let SelectedQuote: any = null;
-
-  quotesNames.forEach((q, index) => {
-    if (q === quote) {
-      SelectedQuote = Quotes[index];
-    }
-  });
-
-  return <SelectedQuote color={color} />;
-}
 
 type State = {
   showBtn: boolean;
@@ -126,25 +90,26 @@ const Preview: NextPage = () => {
   const [{ showBtn, actionLabel, action, successMsg, errorMsg }, dispatch] = useReducer(reducer, initialState);
   const { machine, type, image, icon, quote, rotation } = state;
 
+  console.log(machine, icon, type);
+
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
 
   const previewImage = 'preview_machine_' + machine;
   let previewWidth = 0;
   let previewHeight = 0;
+  let preview = '';
 
   if (type === 'portrait') {
     previewWidth = rotation ? 123 : 90;
     previewHeight = rotation ? 90 : 123;
   }
 
-  let pdfSuffix;
-  let currentColor = 'black';
-  if (machine && machine >= 3) {
-    currentColor = 'white';
-    pdfSuffix = '_w';
-  } else {
-    currentColor = 'black';
-    pdfSuffix = '_b';
+  if (type === 'quote') {
+    preview = '/images/preview/maquina' + machine + quote + '.png';
+  }
+
+  if (type === 'icons') {
+    preview = '/images/preview/maquina' + machine + icon + '.png';
   }
 
   function roundedImage(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number = 16) {
@@ -250,20 +215,23 @@ const Preview: NextPage = () => {
       </div>
 
       <div className={styles.image_wrap}>
-        {/*eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.image} src={`/images/${previewImage}.png`} alt="Uniqos" />
 
         {type === 'portrait' && image &&
           <>
+            {/*eslint-disable-next-line @next/next/no-img-element */}
+            <img className={styles.image} src={`/images/${previewImage}.png`} alt="Uniqos" />
+
             {/*eslint-disable-next-line @next/next/no-img-element */}
             <img className={`${styles.portrait_preview} ${rotation ? styles.portrait_preview_rotation : ''} `} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
             <canvas ref={rotationCanvas} className={styles.rotationCanvas}></canvas>
           </>
         }
 
-        {type === 'icons' && <div className={styles.icon_preview}><CurrentIcon icon={icon} color={currentColor} /></div>}
 
-        {type === 'quote' && <div className={styles.quote_preview}><CurrentQuote quote={quote} color={currentColor} /></div>}
+        {(type === 'quote' || type === 'icons') &&
+          /*eslint-disable-next-line @next/next/no-img-element */
+          <img className={styles.quotes_preview} src={preview} alt="Preview" />
+        }
 
       </div>
 
