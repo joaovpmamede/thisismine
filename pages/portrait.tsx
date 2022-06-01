@@ -168,7 +168,7 @@ const Portrait: NextPage = () => {
           </div>
         </div>
       </div >
-      <div className="container">
+      <div className={styles.container}>
 
         <div className="btns" style={{ paddingTop: photo ? '86px' : 0 }}>
           {photo ?

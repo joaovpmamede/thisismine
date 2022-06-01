@@ -1,8 +1,8 @@
 .container {
   position: relative;
   width: 944px;
-  height: calc(100vh - 133px);
   margin: 0 auto;
+  height: 132px;
 }
 
 .containerBig{
@@ -60,13 +60,19 @@
   color: #36333F;
   text-align: center;
   font: 700 36px/34px 'IBM Plex Mono', monospace;
-  width: 100px;
-  padding: 0 10px;
+  width: 100%;
+  padding: 0 0 0 4px;
   text-align: center;
   border: none;
   background-color: transparent;
   height: 94px;
   outline: none;
+}
+
+.filterInput::-webkit-outer-spin-button,
+.filterInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .filterInput:focus-visible {
