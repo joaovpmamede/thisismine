@@ -94,6 +94,7 @@
 .rotated {
   transform: rotate(180deg);
   transform-origin: center;
+  transform: translateX(-200px)
 }
 
 .rotatedCanvas {
