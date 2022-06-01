@@ -5,26 +5,6 @@ import Link from 'next/link';
 import AppContext from "../context/appContext";
 import styles from '../styles/Preview.module.css';
 import Button from '../components/Button';
-import { Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27 } from '../components/Icons/icons';
-
-
-const Icons = [Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27];
-const iconNames = ['icon1', 'icon2', 'icon3', 'icon4', 'icon5', 'icon6', 'icon7', 'icon8', 'icon9', 'icon10',
-  'icon11', 'icon12', 'icon13', 'icon14', 'icon15', 'icon16', 'icon17', 'icon18', 'icon19', 'icon20',
-  'icon21', 'icon22', 'icon23', 'icon24', 'icon25', 'icon26', 'icon27'];
-
-const CurrentIcon = (props: { icon: string | null, color: string }) => {
-  const { icon, color } = props;
-  let SelectedIcon: any = null;
-
-  iconNames.forEach((ic, index) => {
-    if (ic === icon) {
-      SelectedIcon = Icons[index];
-    }
-  });
-
-  return <SelectedIcon color={color} />;
-}
 
 type State = {
   showBtn: boolean;
