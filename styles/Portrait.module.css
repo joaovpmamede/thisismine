@@ -89,11 +89,11 @@
   margin: 0 auto;
   border-radius: 76px;
   overflow: hidden;
-  transform: translateX(-50%)
+  transform: translateX(-220px)
 }
 
 .rotated {
-  transform: translateX(-50%) rotate(180deg);
+  transform: translateX(-220px) rotate(180deg);
   transform-origin: center;
   
 }
