@@ -70,7 +70,7 @@ const Portrait: NextPage = () => {
         const height = rotated ? 300 : 410;
         photo.width = width;
         photo.height = height;
-        ctx!.drawImage(video, rotated ? (710 - 300) * 0.5 : 0, 0, rotated ? 410 : 300, rotated ? 300 : 410, 0, 0, rotated ? 410 : 300, rotated ? 300 : 410);
+        ctx!.drawImage(video, (710 - 300) * 0.5, 0, rotated ? 410 : 300, rotated ? 300 : 410, 0, 0, rotated ? 410 : 300, rotated ? 300 : 410);
 
         //read canvas and apply filter
         const sourceImageData = ctx.getImageData(0, 0, rotated ? 410 : 300, rotated ? 300 : 410);
@@ -106,9 +106,10 @@ const Portrait: NextPage = () => {
   }, [cameras, currentCamera, stopMediaTracks]);
 
   const rotateCamera = useCallback(() => {
+    if (photo) return false;
     dispatch({ type: 'update', key: 'rotation', value: !rotated })
     setRotated(!rotated);
-  }, [rotated, setRotated, dispatch]);
+  }, [rotated, setRotated, dispatch, photo]);
 
   useEffect(() => {
     const getDevices = (mediaDevices: MediaDeviceInfo[]) => {
