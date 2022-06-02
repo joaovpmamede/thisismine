@@ -222,7 +222,7 @@ const Preview: NextPage = () => {
             <img className={styles.image} src={`/images/${previewImage}.png`} alt="Uniqos" />
 
             {/*eslint-disable-next-line @next/next/no-img-element */}
-            <img className={`${styles.portrait_preview}`} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
+            <img className={`${styles.portrait_preview} ${rotation ? styles.rotationCanvasRot : ''}`} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
             <canvas ref={rotationCanvas} className={styles.rotationCanvas}></canvas>
           </>
         }

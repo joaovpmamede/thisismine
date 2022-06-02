@@ -65,3 +65,7 @@
   left: 0;
   display: none;
 }
+
+.rotationCanvasRot{
+  transform: rotate(180deg);
+}
