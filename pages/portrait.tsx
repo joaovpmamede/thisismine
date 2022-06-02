@@ -76,7 +76,7 @@ const Portrait: NextPage = () => {
         const sourceImageData = ctx.getImageData(0, 0, 300, 410);
         const outputImageData = applyThreshold(sourceImageData, threshold);
         ctx.putImageData(outputImageData, 0, 0);
-        ctx.rotate(-90 * Math.PI / 180);
+        //ctx.rotate(-90 * Math.PI / 180);
         setPhoto(true);
         dispatch({ type: 'update', key: 'image', value: photoRef.current.toDataURL() });
       }
