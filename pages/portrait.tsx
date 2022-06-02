@@ -66,14 +66,14 @@ const Portrait: NextPage = () => {
 
       if (ctx) {
         //create canvas from video src
-        const width = rotated ? 410 : 300;
-        const height = rotated ? 300 : 410;
+        const width = 300;
+        const height = 410;
         photo.width = width;
         photo.height = height;
-        ctx!.drawImage(video, (710 - 300) * 0.5, 0, rotated ? 410 : 300, rotated ? 300 : 410, 0, 0, rotated ? 410 : 300, rotated ? 300 : 410);
+        ctx!.drawImage(video, (710 - 300) * 0.5, 0, 300, 410, 0, 0, 300, 410);
 
         //read canvas and apply filter
-        const sourceImageData = ctx.getImageData(0, 0, rotated ? 410 : 300, rotated ? 300 : 410);
+        const sourceImageData = ctx.getImageData(0, 0, 300, 410);
         const outputImageData = applyThreshold(sourceImageData, threshold);
         ctx.putImageData(outputImageData, 0, 0);
         ctx.rotate(-90 * Math.PI / 180);
