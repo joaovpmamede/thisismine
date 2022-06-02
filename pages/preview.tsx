@@ -100,8 +100,8 @@ const Preview: NextPage = () => {
   let preview = '';
 
   if (type === 'portrait') {
-    previewWidth = rotation ? 123 : 90;
-    previewHeight = rotation ? 90 : 123;
+    previewWidth = 90;
+    previewHeight = 123;
   }
 
   if (type === 'quote') {
@@ -142,8 +142,8 @@ const Preview: NextPage = () => {
       img.src = image;
       const ctx = rotationCanvas.current.getContext('2d')!;
       ctx.save();
-      rotationCanvas.current.height = rotation ? 300 : 410;
-      rotationCanvas.current.width = rotation ? 410 : 300;
+      rotationCanvas.current.height = 410;
+      rotationCanvas.current.width = 300;
       roundedImage(ctx, 0, 0, rotationCanvas.current.width, rotationCanvas.current.height, 16);
       //ctx.rotate(-90 * Math.PI / 180);
       //ctx.translate(-300, 0);
@@ -222,7 +222,7 @@ const Preview: NextPage = () => {
             <img className={styles.image} src={`/images/${previewImage}.png`} alt="Uniqos" />
 
             {/*eslint-disable-next-line @next/next/no-img-element */}
-            <img className={`${styles.portrait_preview} ${rotation ? styles.portrait_preview_rotation : ''} `} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
+            <img className={`${styles.portrait_preview}`} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
             <canvas ref={rotationCanvas} className={styles.rotationCanvas}></canvas>
           </>
         }
