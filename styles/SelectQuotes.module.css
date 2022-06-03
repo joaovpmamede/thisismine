@@ -3,7 +3,7 @@
 }
 
 .grid_wrap{
-  height: calc(100% - 160px);
+  height: calc(100% - 120px);
   overflow: hidden;
   padding-top: 40px;
 }
