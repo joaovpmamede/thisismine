@@ -9,7 +9,6 @@ import styles from '../styles/Portrait.module.css';
 import Button from '../components/Button';
 import { TakePhoto } from '../components/Icons/takePhoto';
 import { ToggleCamera } from '../components/Icons/toggleCamera';
-import { TabletRotation } from '../components/Icons/tabletRotation';
 
 const applyThreshold = (sourceImageData: ImageData, threshold: number) => {
   const src = sourceImageData.data;
@@ -105,12 +104,6 @@ const Portrait: NextPage = () => {
     setCurrentCamera(otherCamera[0]);
   }, [cameras, currentCamera, stopMediaTracks]);
 
-  const rotateCamera = useCallback(() => {
-    if (photo) return false;
-    dispatch({ type: 'update', key: 'rotation', value: !rotated })
-    setRotated(!rotated);
-  }, [rotated, setRotated, dispatch, photo]);
-
   useEffect(() => {
     const getDevices = (mediaDevices: MediaDeviceInfo[]) => {
       let cameras = mediaDevices.filter(mediaDevice => mediaDevice.kind === 'videoinput');
@@ -148,12 +141,7 @@ const Portrait: NextPage = () => {
       <div className="containerBig">
 
         <div className={styles.portraitGrid}>
-          <div>
-            <div className={styles.rotationSVG} onClick={() => rotateCamera()}>
-              <TabletRotation />
-            </div>
-            <span className={styles.rotationHelper}>Roda para uma <br />melhor fotografia</span>
-          </div>
+          <div></div>
           <div className={styles.canvas_wrap}>
             <div className={styles.mask}>
               <video className={`${styles.video} ${rotated ? styles.rotated : ''} ${photo ? styles.hidden : ''}`} ref={videoRef} style={{ width: '740px', height: '410px' }} />
