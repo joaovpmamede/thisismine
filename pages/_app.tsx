@@ -21,6 +21,7 @@ export type AppState = {
   icon: string | null;
   quote: string | null;
   logged: boolean;
+  loggedUser: string | null;
   rotation: boolean;
 }
 
@@ -43,7 +44,8 @@ const reducer = (state: AppState, action: AppAction) => {
 
 const users = [
   { user: 'smoker', pass: '123' },
-  { user: 'uniqos', pass: '123' }
+  { user: 'uniqos', pass: '123' },
+  { user: 'uniqos1', pass: '123' }
 ]
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
@@ -69,6 +71,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       const valid = users.filter(u => u.user === user && u.pass === pass);
       if (valid.length > 0) {
         dispatch({ type: 'update', key: 'logged', value: 'true' });
+        dispatch({ type: 'update', key: 'loggedUser', value: user });
         window.localStorage.setItem('usession', String(Date.now() + 24 * 60 * 60 * 1000));
       } else {
         if (messageRef.current) {
