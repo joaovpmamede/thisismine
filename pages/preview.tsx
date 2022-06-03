@@ -88,9 +88,7 @@ const initialState = {
 const Preview: NextPage = () => {
   const { state } = useContext(AppContext);
   const [{ showBtn, actionLabel, action, successMsg, errorMsg }, dispatch] = useReducer(reducer, initialState);
-  const { machine, type, image, icon, quote, rotation } = state;
-
-  console.log(machine, icon, type);
+  const { machine, type, image, icon, quote, rotation, loggedUser } = state;
 
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
 
@@ -171,7 +169,7 @@ const Preview: NextPage = () => {
           if (upload.ok) {
             const url = `${upload.url}/${filename}`;
             // Send image url to email sender
-            const email = await fetch(`/api/email?fileUrl=${url}&filename=${filename}`);
+            const email = await fetch(`/api/email?user=${loggedUser}&fileUrl=${url}&filename=${filename}`);
             // Upload was ok but the email didn't go through, so show a button to open the generated image on a new tab
             if (!email.ok) {
               showError(ActionKind.ERROR_EMAIL, url);
