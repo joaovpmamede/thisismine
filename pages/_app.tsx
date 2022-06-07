@@ -6,7 +6,6 @@ import type { AppProps } from 'next/app'
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import TagManager from 'react-gtm-module';
 
 import AppContext, { initialState } from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
@@ -90,10 +89,6 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         dispatch({ type: 'update', key: 'logged', value: 'true' });
       }
     }
-
-    TagManager.initialize({
-      gtmId: 'G-SMLV342MXT'
-    });
   }, []);
 
   return (
