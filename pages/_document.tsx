@@ -6,8 +6,9 @@ export default function Document() {
   return (
     <Html>
       <Head>
-        <meta name="description" content="device decoration" />
+
         <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="description" content="device decoration" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="57x57" href="/images/favicons/apple-icon-57x57.png" />
         <link rel="apple-touch-icon" sizes="60x60" href="/images/favicons/apple-icon-60x60.png" />
@@ -24,6 +25,21 @@ export default function Document() {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;500;700&display=swap" rel="stylesheet" />
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=G-SMLV342MXT`}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-SMLV342MXT', {
+              page_path: window.location.pathname,
+            });
+          `,
+          }}></script>
       </Head>
       <body>
         <Main />
