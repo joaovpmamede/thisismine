@@ -6,6 +6,7 @@ import type { AppProps } from 'next/app'
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import TagManager from 'react-gtm-module';
 
 import AppContext, { initialState } from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
@@ -81,8 +82,6 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     }
   }
 
-  //1 653 493 060 895
-
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const uSession = window.localStorage.getItem('usession');
@@ -91,8 +90,11 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         dispatch({ type: 'update', key: 'logged', value: 'true' });
       }
     }
-  }, []);
 
+    TagManager.initialize({
+      gtmId: 'G-SMLV342MXT'
+    });
+  }, []);
 
   return (
     <DispatchContext.Provider value={dispatch}>
@@ -116,7 +118,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
           </header>
           {logged && <Component {...pageProps} />}
           {!logged &&
-            <div className="login"  >
+            <div className="login">
               <h1 className="login__title" >Login</h1>
               <label className="login__label">User</label>
               <input className="login__input" name="user" type="text" ref={userRef} />
