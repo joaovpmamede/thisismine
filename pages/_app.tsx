@@ -17,6 +17,7 @@ import Button from '../components/Button';
 export type AppState = {
   machine: number | null;
   type: string | null;
+  color: string | null;
   image: string | null;
   icon: string | null;
   quote: string | null;

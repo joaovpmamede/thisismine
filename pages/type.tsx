@@ -35,7 +35,7 @@ const Type: NextPage = () => {
 
   return (
     <div className="container">
-      <h3 className={styles.title}>Escolhe o teu tipo de personalização</h3>
+      <h3 className="title">Escolhe o teu tipo de personalização</h3>
       <div className={styles.grid}>
         <a href="#" className={`${styles.item} ${selected==='portrait' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'portrait')}>
           <Face />
@@ -56,7 +56,7 @@ const Type: NextPage = () => {
       </div>
       <div className="btns">
         <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
-          <Link href={'/machine'}>Voltar</Link>
+          <Link href={'/color'}>Voltar</Link>
         </Button>
 
         {selected && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">

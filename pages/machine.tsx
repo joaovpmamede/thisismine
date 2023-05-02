@@ -43,7 +43,7 @@ const Machine: NextPage = () => {
         </Button>
 
         {machine && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-          <Link href={'/type'}>Avançar</Link>
+          <Link href={'/color'}>Avançar</Link>
         </Button>}
 
         <span></span>

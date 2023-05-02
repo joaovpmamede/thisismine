@@ -88,7 +88,7 @@ const initialState = {
 const Preview: NextPage = () => {
   const { state } = useContext(AppContext);
   const [{ showBtn, actionLabel, action, successMsg, errorMsg }, dispatch] = useReducer(reducer, initialState);
-  const { machine, type, image, icon, quote, rotation, loggedUser } = state;
+  const { machine, color, type, image, icon, quote, rotation, loggedUser } = state;
 
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
 

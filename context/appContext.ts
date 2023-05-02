@@ -4,6 +4,7 @@ import type { AppState } from '../pages/_app';
 export const initialState = {
   image: null,
   machine: null,
+  color: null,
   type: null,
   icon: null,
   quote: null,

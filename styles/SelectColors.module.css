@@ -1,0 +1,15 @@
+.grid {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.item {
+  display: block;
+  width: 42px;
+  height: 42px;
+  margin: 0 1rem;
+  border: 1px solid;
+  border-radius: 50%;
+}
