@@ -1,50 +1,6 @@
-.container{
-  height: calc(100vh - 133px - 40px);
-}
-
-.grid_wrap{
-  height: calc(100% - 120px);
-  overflow: hidden;
-  padding-top: 40px;
-}
-
-.grid{
-  display: grid;
-  grid-template-columns: repeat(5,1fr);
-  grid-column-gap: 19px;
-  grid-row-gap: 19px;
-  width: 100%;
-  transition: all .6s;
-}
-
-.item {
-  height: 200px;
-  border: 1px solid #75D0D1;
-  border-radius: 32px;
-}
-
 .item > div {
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.item svg{
-  width: 35%;
-  height: auto;
-}
-
-.selected{
-  background-color: #D6F1F2;
-}
-
-.scrollers{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.scroll_arrow{
-  display: block;
-  margin: 0 20px;
 }
