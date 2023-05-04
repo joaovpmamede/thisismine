@@ -11,7 +11,7 @@ import styles from '../styles/Type.module.css';
 import Button from '../components/Button'
 
 const Type: NextPage = () => {
-  const {state: { type }} = useContext<AppContext>(AppContext);
+  const {state: { type, machine, color }} = useContext<AppContext>(AppContext);
   const dispatch = useContext(DispatchContext);
   const [selected, setSelected] = useState<AppContext['state']['type']>(type);
 
@@ -37,17 +37,21 @@ const Type: NextPage = () => {
     <div className="container">
       <h3 className="title">Escolhe o teu tipo de personalização</h3>
       <div className={styles.grid}>
-        <a href="#" className={`${styles.item} ${selected==='portrait' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'portrait')}>
-          <Face />
-          <h3 className={styles.item_title}>portrait</h3>
-          <p className={styles.item_content}>Tira uma foto</p>
-        </a>
-        <a href="#" className={`${styles.item} ${selected==='icons' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'icons')}>
-          <Life />
-          <h3 className={styles.item_title}>Life icon</h3>
-          <p className={styles.item_content}>Escolhe o icon com que mais te identificas</p>
-        </a>
-        <a href="#" className={`${styles.item} ${selected==='quote' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'quote')}>
+        {machine && machine > 1 && (
+          <a href="#" className={`${styles.item} ${selected==='portrait' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'portrait')}>
+            <Face />
+            <h3 className={styles.item_title}>portrait</h3>
+            <p className={styles.item_content}>Tira uma foto</p>
+          </a>
+        )}
+        {machine && machine > 1 && (
+          <a href="#" className={`${styles.item} ${selected==='icons' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'icons')}>
+            <Life />
+            <h3 className={styles.item_title}>Life icon</h3>
+            <p className={styles.item_content}>Escolhe o icon com que mais te identificas</p>
+          </a>
+        )}
+        <a href="#" style={machine && machine > 1 ? {} : { gridColumnStart: 2 }} className={`${styles.item} ${selected==='quote' ? styles.selected:''}`} onClick={(e) => handleTypeSelection(e,'quote')}>
           <Quote />
           <h3 className={styles.item_title}>Quote</h3>
           <p className={styles.item_content}>Escolhe a tua quote favorita e aplica</p>

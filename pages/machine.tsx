@@ -28,14 +28,13 @@ const Machine: NextPage = () => {
       <div className={styles.grid}>
         {
           images.map((image, index) => {
-            const s = selected === index ? true : false;
-
             return (
               <a href="#" className={`${styles.item} ${selected === index + 1 ? styles.selected : ''}`} key={`machine${index}`} onClick={(e) => handleMachineSelection(e, index + 1)}>
                 <Image layout="intrinsic" src={`/images/machine_${image}.png`} width="214" height="337" alt={image} />
               </a>
             )
-          })}
+          })
+        }
       </div>
       <div className="btns">
         <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">

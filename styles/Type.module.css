@@ -7,7 +7,7 @@
   overflow: hidden;
 }
 
-.item{
+.item {
   height: 50vh;
   border: 1px solid #75D0D1;
   border-radius: 32px;
@@ -21,11 +21,11 @@
   background-color: #D6F1F2;
 }
 
-.selected svg path{
+.selected svg path {
   stroke: #36333F;
 }
 
-.item_title{
+.item_title {
   font: 700 18px/17px 'IBM Plex Mono',  monospace;
   text-transform: uppercase;
   color: #36333F;
@@ -38,7 +38,7 @@
   left: 0;
 }
 
-.item_content{
+.item_content {
   font: 400 14px/20px 'IBM Plex Mono', monospace;
   color: #36333F;
   position: absolute;

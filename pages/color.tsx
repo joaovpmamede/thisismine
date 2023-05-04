@@ -9,16 +9,16 @@ import Button from '../components/Button'
 
 const Machine: NextPage = () => {
   const { state } = useContext(AppContext);
+  const { color } = state;
   const dispatch = useContext(DispatchContext);
-  const { machine } = state;
-
-  const [selected, setSelected] = useState<AppContext['state']['machine']>(machine);
+  
   const colors = ['#008000', '#f44336', '#03a9f4', '#d2aa1a'];
+  const [selected, setSelected] = useState<AppContext['state']['color']>(color);
 
-  const handleColorSelection = useCallback((e: any, index: number) => {
+  const handleColorSelection = useCallback((e: any, color: string) => {
     e.preventDefault();
-    setSelected(index);
-    dispatch({ type: "update", key: 'color', value: index });
+    setSelected(color);
+    dispatch({ type: "update", key: 'color', value: color });
   }, [dispatch, setSelected]);
 
   return (
@@ -27,10 +27,8 @@ const Machine: NextPage = () => {
       <div className={styles.grid}>
         {
           colors.map((color, index) => {
-            const s = selected === index ? true : false;
-
             return (
-              <a href="#" className={styles.item} style={{borderColor: color, backgroundColor: `${selected === index + 1 ? color : ''}`}} key={`machine${index}`} onClick={(e) => handleColorSelection(e, index + 1)}>
+              <a href="#" className={styles.item} style={{borderColor: color, backgroundColor: `${selected === color ? color : ''}`}} key={`machine${index}`} onClick={(e) => handleColorSelection(e, color)}>
               </a>
             )
           })}
@@ -40,7 +38,7 @@ const Machine: NextPage = () => {
           <Link href={'/machine'}>Voltar</Link>
         </Button>
 
-        {machine && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
+        {color && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
           <Link href={'/type'}>Avançar</Link>
         </Button>}
 
