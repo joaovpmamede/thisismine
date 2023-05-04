@@ -113,7 +113,8 @@ a {
 }
 
 .select-container {
-  height: calc(100vh - 133px - 40px);
+  height: calc(100vh - 133px - 40px - 2rem);
+  margin: 2rem auto;
 }
 
 .scrollers {
@@ -146,6 +147,9 @@ a {
   height: 200px;
   border: 1px solid #75D0D1;
   border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .select-item svg {

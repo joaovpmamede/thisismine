@@ -4,7 +4,6 @@ import Link from 'next/link';
 
 import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
-import styles from '../styles/SelectQuotes.module.css';
 import Button from '../components/Button';
 import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20 } from '../components/Icons/quotes';
 
@@ -57,7 +56,7 @@ const Quote: NextPage = () => {
           {Quotes.map((ic, index) => {
             const CurrentQuote = Quotes[index];
             return (
-              <a href="#" key={`quote${index}`} className={`select-item ${styles.item} ${selected === 'quote' + (index + 1) ? 'selected' : ''}`} onClick={(e) => handleQuoteSelection(e, 'quote' + (index + 1))}>
+              <a href="#" key={`quote${index}`} className={`select-item ${selected === 'quote' + (index + 1) ? 'selected' : ''}`} onClick={(e) => handleQuoteSelection(e, 'quote' + (index + 1))}>
                 <CurrentQuote color="black" />
               </a>
             );
