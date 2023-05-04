@@ -1,1 +1,12 @@
-.checkbox {}
+.checkbox {
+  position: absolute;
+  opacity: 0;
+}
+
+.label {
+  cursor: pointer;
+}
+
+.checkbox:checked + .label {
+  background-color: #D6F1F2;
+} 

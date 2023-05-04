@@ -19,7 +19,8 @@ const Voting: NextPage = () => {
 
   const [selected, setSelected] = useState({});
 
-  const handleCheckboxChange = (i: number, event) => {
+  const handleCheckboxChange = (event: any) => {
+    const checkboxId = event.target.id;
     const isChecked = event.target.checked;
 
     if (isChecked && Object.keys(selected).length >= 4) {
@@ -30,10 +31,10 @@ const Voting: NextPage = () => {
 
     if (isChecked) {
       // add checkbox to selected state
-      setSelected({ ...selected, [i]: true });
+      setSelected({ ...selected, [checkboxId]: true });
     } else {
       // remove checkbox from selected state
-      const { [i]: omit, ...rest } = selected;
+      const { [checkboxId]: omit, ...rest } = selected;
       setSelected(rest);
     }
   };
@@ -73,16 +74,19 @@ const Voting: NextPage = () => {
             // console.log(selectedCheckboxes)
 
             return (
-              <label htmlFor="" className={`select-item`}>
+              <>
                 <input 
-                  type='checkbox' 
+                  type='checkbox'
+                  id={`icon${index}`}
                   value={`icon${index}`} 
                   className={styles.checkbox}
-                  onChange={(e) => handleCheckboxChange(index, e)}
-                  checked={selected[index] || false}
+                  onChange={handleCheckboxChange}
+                  checked={selected[`icon${index}`] || false}
                 />
-                <CurrentIcon color="black" />
-              </label>
+                <label htmlFor={`icon${index}`} className={`select-item ${styles.label}`}>
+                  <CurrentIcon color="black" />
+                </label>
+              </>
             );
           })}
         </div>
