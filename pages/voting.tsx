@@ -3,7 +3,7 @@ import { useState, useContext, useCallback } from 'react';
 import Link from 'next/link';
 
 import AppContext from "../context/appContext";
-import styles from '../styles/SelectIcons.module.css';
+import styles from '../styles/Voting.module.css';
 import Button from '../components/Button';
 import { Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7, Icon8, Icon9, Icon10, Icon11, Icon12, Icon13, Icon14, Icon15, Icon16, Icon17, Icon18, Icon19, Icon20, Icon21, Icon22, Icon23, Icon24, Icon25, Icon26, Icon27 } from '../components/Icons/icons';
 
@@ -16,6 +16,27 @@ const Voting: NextPage = () => {
   const totalPages = Math.floor((Icons.length - 1) / 10);
 
   const [currentPage, setCurrentPage] = useState<number>(0);
+
+  const [selected, setSelected] = useState({});
+
+  const handleCheckboxChange = (i: number, event) => {
+    const isChecked = event.target.checked;
+
+    if (isChecked && Object.keys(selected).length >= 4) {
+      // limit reached, prevent checkbox from being selected
+      event.preventDefault();
+      return;
+    }
+
+    if (isChecked) {
+      // add checkbox to selected state
+      setSelected({ ...selected, [i]: true });
+    } else {
+      // remove checkbox from selected state
+      const { [i]: omit, ...rest } = selected;
+      setSelected(rest);
+    }
+  };
 
 
   const handleUp = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
@@ -49,9 +70,17 @@ const Voting: NextPage = () => {
         <div className="select-grid" style={{ transform: `translateY(${-1 * currentPage * 438}px)` }}>
           {Icons.map((ic, index) => {
             const CurrentIcon = Icons[index];
+            // console.log(selectedCheckboxes)
+
             return (
-              <label htmlFor="" className={`${styles.item}`}>
-                <input type='checkbox' key={`icon${index}`} className={styles.checkbox} />
+              <label htmlFor="" className={`select-item`}>
+                <input 
+                  type='checkbox' 
+                  value={`icon${index}`} 
+                  className={styles.checkbox}
+                  onChange={(e) => handleCheckboxChange(index, e)}
+                  checked={selected[index] || false}
+                />
                 <CurrentIcon color="black" />
               </label>
             );
