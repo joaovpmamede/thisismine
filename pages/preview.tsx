@@ -103,11 +103,11 @@ const Preview: NextPage = () => {
   }
 
   if (type === 'quote') {
-    preview = '/images/preview/maquina' + machine + quote + '.png';
+    preview = `/images/preview/${machine}_${color}_${quote}.png`;
   }
 
   if (type === 'icons') {
-    preview = '/images/preview/maquina' + machine + icon + '.png';
+    preview = `/images/preview/${machine}_${color}_${icon}.png`;
   }
 
   function roundedImage(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number = 16) {
@@ -188,51 +188,45 @@ const Preview: NextPage = () => {
 
   return (
     <div className="container">
-      <div className={styles.title_wrap}>
-        <h1 className={styles.title}>
-          Vê como ficou <br />
-          a tua <span>personalização </span></h1>
+      <div className='selection-container'>
+        <h1 className={styles.title}>Aqui <br />está a tua <br /><span>personalização </span></h1>
+
+        <div className={styles.image_wrap}>
+          {type === 'portrait' && image &&
+            <>
+              {/*eslint-disable-next-line @next/next/no-img-element */}
+              <img className={styles.image} src={`/images/${previewImage}.png`} alt="Uniqos" />
+
+              {/*eslint-disable-next-line @next/next/no-img-element */}
+              <img className={`${styles.portrait_preview} ${rotation ? styles.rotationCanvasRot : ''}`} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
+              <canvas ref={rotationCanvas} className={styles.rotationCanvas}></canvas>
+            </>
+          }
+
+          {(type === 'quote' || type === 'icons') &&
+            /*eslint-disable-next-line @next/next/no-img-element */
+            <img className={styles.quotes_preview} src={preview} alt="Preview" />
+          }
+        </div>
       </div>
 
-      <div className="btns">
-        <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
-          {successMsg ? <Link href={`/`}>Voltar</Link> : <Link href={`/${type ? type : '/'}`}>Voltar</Link>}
-        </Button>
-
-        {type === 'portrait' && showBtn ?
-          <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1" onClick={() => action ? saveImage() : {}}>
-            {actionLabel}
+      <footer className="footer">
+        <div className="footer__btns">
+          <Button dir="leftBtn">
+            {successMsg ? <Link href={`/`}>Voltar</Link> : <Link href={`/${type ? type : '/'}`}>Voltar</Link>}
           </Button>
-          : null
-        }
 
-        {successMsg ? <p>{successMsg}</p> : null}
-        {errorMsg ? <p dangerouslySetInnerHTML={{ __html: errorMsg }} /> : null}
+          {type === 'portrait' && showBtn ?
+            <Button dir="rightBtn" bgcolor="#36333F" onClick={() => action ? saveImage() : {}}>
+              {actionLabel}
+            </Button>
+            : null
+          }
 
-        <span></span>
-      </div>
-
-      <div className={styles.image_wrap}>
-
-        {type === 'portrait' && image &&
-          <>
-            {/*eslint-disable-next-line @next/next/no-img-element */}
-            <img className={styles.image} src={`/images/${previewImage}.png`} alt="Uniqos" />
-
-            {/*eslint-disable-next-line @next/next/no-img-element */}
-            <img className={`${styles.portrait_preview} ${rotation ? styles.rotationCanvasRot : ''}`} src={image} alt="Preview" width={previewWidth} height={previewHeight} />
-            <canvas ref={rotationCanvas} className={styles.rotationCanvas}></canvas>
-          </>
-        }
-
-
-        {(type === 'quote' || type === 'icons') &&
-          /*eslint-disable-next-line @next/next/no-img-element */
-          <img className={styles.quotes_preview} src={preview} alt="Preview" />
-        }
-
-      </div>
-
+          {successMsg ? <p>{successMsg}</p> : null}
+          {errorMsg ? <p dangerouslySetInnerHTML={{ __html: errorMsg }} /> : null}
+        </div>
+      </footer>
     </div >
   );
 };

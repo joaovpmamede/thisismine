@@ -15,7 +15,7 @@ import { Uniqos } from '../components/Icons/uniqos';
 import Button from '../components/Button';
 
 export type AppState = {
-  machine: number | null;
+  machine: string | null;
   type: string | null;
   color: string | null;
   image: string | null;
@@ -100,11 +100,11 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
             <title>This is mine</title>
           </Head>
           <header className="header">
-            {type && (currentPage === '/icons' || currentPage === '/quotes' || currentPage === '/portrait') ?
+            {type && (currentPage === '/icons' || currentPage === '/quote' || currentPage === '/portrait') ?
               <div className="header__type">
-                <Button height={40} color={type === 'portrait' ? '#75D0D1' : '#36333F'} bgcolor={type === 'portrait' ? '#36333F' : '#fff'} bordercolor={type === 'portrait' ? '#36333F' : '#75D0D1'} onClick={() => handleType('portrait')}>portrait</Button>
-                <Button height={40} color={type === 'icons' ? '#75D0D1' : '#36333F'} bgcolor={type === 'icons' ? '#36333F' : '#fff'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('icons')}>life icon</Button>
-                <Button height={40} color={type === 'quote' ? '#75D0D1' : '#36333F'} bgcolor={type === 'quote' ? '#36333F' : '#fff'} bordercolor={type === 'quote' ? '#36333F' : '#75D0D1'} onClick={() => handleType('quote')}>quote</Button>
+                <Button height={40} color='#fff' bgcolor={type === 'portrait' ? '#36333F' : '#929096'} bordercolor={type === 'portrait' ? '#36333F' : '#75D0D1'} onClick={() => handleType('portrait')}>portrait</Button>
+                <Button height={40} color='#fff' bgcolor={type === 'icons' ? '#36333F' : '#929096'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('icons')}>life icon</Button>
+                <Button height={40} color='#fff' bgcolor={type === 'quote' ? '#36333F' : '#929096'} bordercolor={type === 'quote' ? '#36333F' : '#75D0D1'} onClick={() => handleType('quote')}>quote</Button>
               </div> : <div></div>
             }
             <Link href="/" passHref={true}>

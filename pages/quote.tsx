@@ -5,17 +5,14 @@ import Link from 'next/link';
 import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
 import Button from '../components/Button';
-import { Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20 } from '../components/Icons/quotes';
+import QuotesArr from '../components/Icons/quotes';
 
 
 const Quote: NextPage = () => {
   const { state } = useContext(AppContext);
   const dispatch = useContext(DispatchContext);
   const { quote } = state;
-
-  const Quotes = [Quote1, Quote2, Quote3, Quote4, Quote5, Quote6, Quote7, Quote8, Quote9, Quote10, Quote11, Quote12, Quote13, Quote14, Quote15, Quote16, Quote17, Quote18, Quote19, Quote20];
-  const totalPages = Math.floor((Quotes.length - 1) / 8);
-
+  const totalPages = Math.floor((QuotesArr.length - 1) / 8);
   const [selected, setSelected] = useState<AppContext['state']['quote']>(quote);
   const [currentPage, setCurrentPage] = useState<number>(0);
 
@@ -25,7 +22,7 @@ const Quote: NextPage = () => {
     dispatch({ type: "update", key: 'quote', value: selectedQuote });
   }, [dispatch, setSelected]);
 
-  const handleUp = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+  const handleDown = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     e.preventDefault();
     if (totalPages <= 0) return false;
 
@@ -37,7 +34,7 @@ const Quote: NextPage = () => {
 
   }, [currentPage, setCurrentPage, totalPages]);
 
-  const handleDown = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+  const handleUp = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     e.preventDefault();
     if (totalPages <= 0) return false;
 
@@ -48,13 +45,15 @@ const Quote: NextPage = () => {
     }
 
   }, [currentPage, setCurrentPage, totalPages]);
+  console.log(currentPage);
+  console.log(totalPages);
 
   return (
     <div className="container select-container">
       <div className="select-grid_wrap">
         <div className="select-grid" style={{ transform: `translateY(${-1 * currentPage * 438}px)` }}>
-          {Quotes.map((ic, index) => {
-            const CurrentQuote = Quotes[index];
+          {QuotesArr.map((ic, index) => {
+            const CurrentQuote = QuotesArr[index];
             return (
               <a href="#" key={`quote${index}`} className={`select-item ${selected === 'quote' + (index + 1) ? 'selected' : ''}`} onClick={(e) => handleQuoteSelection(e, 'quote' + (index + 1))}>
                 <CurrentQuote color="black" />
@@ -63,32 +62,35 @@ const Quote: NextPage = () => {
           })}
         </div>
       </div>
-      <div className="btns">
-        <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
-          <Link href={'/type'}>Voltar</Link>
-        </Button>
+      <footer className="footer">
+        <div className="footer__btns">
+          <Button dir="leftBtn" bgcolor="#929096">
+            <Link href={'/type'}>Voltar</Link>
+          </Button>
 
-        {quote && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-          <Link href={'/preview'}>Avançar</Link>
-        </Button>}
+          {!quote && <Button dir="rightBtn" bgcolor="#929096">
+            <p>Avançar</p>
+          </Button>}
+          {quote && <Button dir="rightBtn" bgcolor="#36333F">
+            <Link href={'/preview'}>Avançar</Link>
+          </Button>}
+        </div>
 
-        {totalPages > 0 ?
+        {totalPages > 0 &&
           <div className="scrollers">
             <a className="scroll_arrow" onClick={(e) => handleUp(e)}>
-              <svg width="66" height="36" viewBox="0 0 66 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3.4098 1.71151e-05H62.4197C63.092 0.00138855 63.7488 0.199926 64.3074 0.570662C64.8661 0.941399 65.3017 1.46778 65.5592 2.08344C65.8168 2.6991 65.8848 3.37651 65.7548 4.03044C65.6248 4.68437 65.3025 5.28555 64.8285 5.75825L35.3236 35.011C35.0073 35.3247 34.6317 35.5735 34.2184 35.7432C33.8051 35.913 33.3621 36.0004 32.9148 36.0004C32.4674 36.0004 32.0244 35.913 31.6111 35.7432C31.1978 35.5735 30.8222 35.3247 30.5059 35.011L1.00093 5.75825C0.523381 5.28691 0.197971 4.68552 0.0659197 4.03039C-0.0661315 3.37527 0.0011522 2.69598 0.259308 2.07888C0.517464 1.46177 0.954833 0.934686 1.51579 0.564536C2.07675 0.194387 2.73597 -0.00211166 3.4098 1.71151e-05Z" fill="#75D0D1" />
+              <svg enableBackground="new 0 0 66 36" height="36" width="66" viewBox="0 0 66 36" xmlns="http://www.w3.org/2000/svg">
+                <path fill={`${currentPage > 0 ? '#36333F' : '#929096'}`} d="m62.6 36h-59c-.7 0-1.3-.2-1.9-.6s-1-.9-1.3-1.5-.3-1.3-.2-2 .5-1.3.9-1.7l29.6-29.2c.3-.3.7-.6 1.1-.7.4-.2.8-.3 1.3-.3.4 0 .9.1 1.3.3s.8.4 1.1.7l29.5 29.3c.5.5.8 1.1.9 1.7.1.7.1 1.3-.2 1.9s-.7 1.1-1.2 1.5c-.6.4-1.2.6-1.9.6z"/>
               </svg>
             </a>
             <a className="scroll_arrow" onClick={(e) => handleDown(e)}>
-              <svg width="66" height="36" viewBox="0 0 66 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M62.5896 36.0001H3.57979C2.90596 36.0022 2.24665 35.8057 1.68569 35.4356C1.12473 35.0654 0.687452 34.5383 0.429297 33.9212C0.171141 33.3041 0.103767 32.6248 0.235818 31.9697C0.367869 31.3146 0.69337 30.7132 1.17092 30.2419L30.6758 1.01108C30.9921 0.697417 31.3677 0.448592 31.781 0.278836C32.1943 0.109081 32.6373 0.0217285 33.0847 0.0217285C33.532 0.0217285 33.9751 0.109081 34.3884 0.278836C34.8017 0.448592 35.1772 0.697417 35.4935 1.01108L64.9985 30.2638C65.465 30.7376 65.7806 31.3368 65.9064 31.9871C66.0321 32.6373 65.9623 33.3098 65.7056 33.921C65.4489 34.5322 65.0167 35.0552 64.4627 35.4248C63.9087 35.7944 63.2574 35.9945 62.5896 36.0001Z" fill="#75D0D1" />
+              <svg enableBackground="new 0 0 66 36" height="36" width="66" viewBox="0 0 66 36" xmlns="http://www.w3.org/2000/svg">
+                <path fill={`${currentPage + 1 < totalPages ? '#36333F' : '#929096'}`} d="m3.5 0h59c.7 0 1.3.2 1.9.6s1 .9 1.3 1.5.3 1.3.2 2-.5 1.3-.9 1.7l-29.5 29.2c-.3.3-.7.6-1.1.7-.4.2-.9.3-1.3.3s-.9-.1-1.3-.3-.8-.4-1.2-.7l-29.5-29.2c-.4-.5-.7-1.1-.9-1.8-.1-.6 0-1.3.2-1.9.3-.6.7-1.1 1.3-1.5.5-.4 1.2-.6 1.8-.6z"/>
               </svg>
             </a>
           </div>
-          :
-          <span></span>
         }
-      </div>
+        </footer>
 
     </div>
   );

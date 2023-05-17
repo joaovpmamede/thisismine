@@ -71,7 +71,6 @@ const Voting: NextPage = () => {
         <div className="select-grid" style={{ transform: `translateY(${-1 * currentPage * 438}px)` }}>
           {Icons.map((ic, index) => {
             const CurrentIcon = Icons[index];
-            // console.log(selectedCheckboxes)
 
             return (
               <>

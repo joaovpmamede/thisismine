@@ -1,9 +1,5 @@
 .image_wrap{
-  position: fixed;
-  bottom: 8vh;
-  right: 2vw;
-  z-index: 1;
-  max-width: 55vw;
+  margin-left: 6vw;
 }
 
 .image{
@@ -40,15 +36,9 @@
   width: 100%;
 }
 
-.title_wrap{
-  padding-top: 27vh;
-  padding-left: 10vw;
-}
-
 .title{
   font-weight: 500;
-  font-size: 30px;
-  line-height: 50px;
+  font-size: 36px;
 }
 
 .title span {

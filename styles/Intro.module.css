@@ -1,28 +1,22 @@
 .container {
-  position: relative;
-  width: 100vw;
-  height: calc(100vh - 133px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 130px);
+  padding: 0 1rem;
+  background-color: #F3E9D0;
 }
 
-.image{
-  position: absolute;
-  bottom: 8vh;
-  right: 2vw;
-  z-index: 1;
-  max-width: 60vw;
-  height: auto;
+.image {
+  width: 50%;
+  max-width: 720px;
 }
 
-.title_wrap{
-  padding-top: 27vh;
-  padding-left: 10vw;
-}
-
-.title{
-  
+.title {
+  margin-bottom: 60px;
+  font-size: 36px;
   font-weight: 500;
-  font-size: 30px;
-  line-height: 50px;
+  line-height: 1.2;
 }
 
 .title span {

@@ -1,52 +1,97 @@
 import type { NextPage } from 'next';
-import { useState, useContext, useCallback } from 'react';
+import { useState, useContext, useCallback, useRef, forwardRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
-import styles from '../styles/SelectColors.module.css';
 import Button from '../components/Button'
 
-const Machine: NextPage = () => {
+
+// const Machine: NextPage = () => {
+const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (props, ref) => {
   const { state } = useContext(AppContext);
-  const { color } = state;
+  const { color, machine } = state;
   const dispatch = useContext(DispatchContext);
   
-  const colors = ['#008000', '#f44336', '#03a9f4', '#d2aa1a'];
+  const colorsRegular = ['azure', 'beige', 'green', 'grey', 'red'];
+  const colorsPrime = ['black', 'bronze', 'golden', 'green'];
+  const colors = machine === 'prime' ? colorsPrime : colorsRegular;
   const [selected, setSelected] = useState<AppContext['state']['color']>(color);
+  const [top, setScrollRow] = useState(0);
 
   const handleColorSelection = useCallback((e: any, color: string) => {
-    e.preventDefault();
     setSelected(color);
     dispatch({ type: "update", key: 'color', value: color });
   }, [dispatch, setSelected]);
 
+  const scrollContainerRef = useRef<HTMLInputElement>();
+
+  const handleScroll = (direction: string) => {
+    const scrollContainer = scrollContainerRef.current;
+    const scrollAmount = scrollContainer ? scrollContainer.clientHeight + 20 : 0;
+
+    if (scrollContainer) {
+      if (direction === 'down' && top === 0) {
+        setScrollRow(scrollAmount);
+        scrollContainer.scrollTop += scrollAmount;
+      } else if (direction === 'up' && top === scrollAmount) {
+        setScrollRow(0);
+        scrollContainer.scrollTop -= scrollAmount;
+      }
+    }
+  };
+
   return (
-    <div className="container">
-      <h3 className="title">Escolhe a cor da tua máquina</h3>
-      <div className={styles.grid}>
-        {
-          colors.map((color, index) => {
-            return (
-              <a href="#" className={styles.item} style={{borderColor: color, backgroundColor: `${selected === color ? color : ''}`}} key={`machine${index}`} onClick={(e) => handleColorSelection(e, color)}>
-              </a>
-            )
-          })}
+    <div>
+      <div className="selection-container">
+        <h3 className="selection-title">Escolhe a cor da tua máquina</h3>
+        <div className="selection" ref={scrollContainerRef}>
+          <ul className="selection-grid">
+            {colors.map((color, index) => {
+              return (
+                <li className={`selection-item ${selected && colors.indexOf(selected) === index ? 'selection-selected' : ''}`} key={`${machine}_${color}`} onClick={(e) => handleColorSelection(e, color)}>
+                  <Image layout="intrinsic" src={`/images/${machine}_${color}.png`} width="214" height="337" alt={`${machine}_${color}`} />
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
-      <div className="btns">
-        <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
-          <Link href={'/machine'}>Voltar</Link>
-        </Button>
+      <footer className="footer">
+        <div className="footer__btns">
+          <Button dir="leftBtn" bgcolor="#929096">
+            <Link href={'/machine'}>Voltar</Link>
+          </Button>
 
-        {color && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-          <Link href={'/type'}>Avançar</Link>
-        </Button>}
-
-        <span></span>
-      </div>
-
+          {!color && <Button dir="rightBtn" bgcolor="#929096">
+            <p>Avançar</p>
+          </Button>}
+          {color && <Button dir="rightBtn" bgcolor="#36333F">
+            <Link href={'/type'}>Avançar</Link>
+          </Button>}
+        </div>
+        {colors.length > 3 && 
+          <div className="scrollers">
+            <button className="scroll_arrow" onClick={() => handleScroll('up')}>
+              <svg enableBackground="new 0 0 66 36" height="36" width="66" viewBox="0 0 66 36" xmlns="http://www.w3.org/2000/svg">
+                <path fill={`${top > 0 ? '#36333F' : '#929096'}`} d="m62.6 36h-59c-.7 0-1.3-.2-1.9-.6s-1-.9-1.3-1.5-.3-1.3-.2-2 .5-1.3.9-1.7l29.6-29.2c.3-.3.7-.6 1.1-.7.4-.2.8-.3 1.3-.3.4 0 .9.1 1.3.3s.8.4 1.1.7l29.5 29.3c.5.5.8 1.1.9 1.7.1.7.1 1.3-.2 1.9s-.7 1.1-1.2 1.5c-.6.4-1.2.6-1.9.6z"/>
+              </svg>
+            </button>
+            <button className="scroll_arrow" onClick={() => handleScroll('down')}>
+              <svg enableBackground="new 0 0 66 36" height="36" width="66" viewBox="0 0 66 36" xmlns="http://www.w3.org/2000/svg">
+                <path fill={`${top > 0 ? '#929096' : '#36333F'}`} d="m3.5 0h59c.7 0 1.3.2 1.9.6s1 .9 1.3 1.5.3 1.3.2 2-.5 1.3-.9 1.7l-29.5 29.2c-.3.3-.7.6-1.1.7-.4.2-.9.3-1.3.3s-.9-.1-1.3-.3-.8-.4-1.2-.7l-29.5-29.2c-.4-.5-.7-1.1-.9-1.8-.1-.6 0-1.3.2-1.9.3-.6.7-1.1 1.3-1.5.5-.4 1.2-.6 1.8-.6z"/>
+              </svg>
+            </button>
+          </div>
+        }
+      </footer>
     </div>
   );
 };
+
+// export default Machine;
+
+const Machine = forwardRef<HTMLDivElement>(ScrollableComponent);
 
 export default Machine;
