@@ -46,6 +46,7 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
     <div>
       <div className="selection-container">
         <h3 className="selection-title">Escolhe a cor da tua máquina</h3>
+        {/* @ts-ignore */}
         <div className="selection" ref={scrollContainerRef}>
           <ul className="selection-grid">
             {colors.map((color, index) => {
