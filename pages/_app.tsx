@@ -105,7 +105,14 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
                 <Button height={40} color='#fff' bgcolor={type === 'portrait' ? '#36333F' : '#929096'} bordercolor={type === 'portrait' ? '#36333F' : '#75D0D1'} onClick={() => handleType('portrait')}>portrait</Button>
                 <Button height={40} color='#fff' bgcolor={type === 'icons' ? '#36333F' : '#929096'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('icons')}>life icon</Button>
                 <Button height={40} color='#fff' bgcolor={type === 'quote' ? '#36333F' : '#929096'} bordercolor={type === 'quote' ? '#36333F' : '#75D0D1'} onClick={() => handleType('quote')}>quote</Button>
-              </div> : <div></div>
+              </div>
+              :
+              ((currentPage === '/voting-icons' || currentPage === '/voting-quotes') ?
+                <div className="header__type">
+                  <Button height={40} color='#fff' bgcolor={currentPage === '/voting-icons' ? '#36333F' : '#929096'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('voting-icons')}>life icon</Button>
+                  <Button height={40} color='#fff' bgcolor={currentPage === '/voting-quotes' ? '#36333F' : '#929096'} bordercolor={type === 'quote' ? '#36333F' : '#75D0D1'} onClick={() => handleType('voting-quotes')}>quote</Button>
+                </div> : <div></div>
+              )
             }
             <Link href="/" passHref={true}>
               <Uniqos href="/" />

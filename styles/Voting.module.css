@@ -1,3 +1,31 @@
+.copy {
+  width: 30%;
+}
+
+.title {
+  margin-top: 0.5rem;
+  font: 500 32px/1.2 'IBM Plex Mono', monospace;
+}
+
+.title span {
+  color: #75D0D1;
+}
+
+.grid_wrap {
+  width: 70%;
+  overflow: hidden;
+  height: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-column-gap: 12px;
+  grid-row-gap: 12px;
+  width: 100%;
+  transition: all .6s;
+}
+
 .checkbox {
   position: absolute;
   opacity: 0;
@@ -8,5 +36,33 @@
 }
 
 .checkbox:checked + .label {
-  background-color: #D6F1F2;
+  background-color: #36333F;
 } 
+
+.textarea {
+  width: 100%;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 16px;
+  font-family: 'IBM Plex Mono';
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 244px);
+  padding: 2rem 40px;
+  background-color: #E9E9EA;
+}
+
+.form {
+  position: relative;
+}
+
+.button {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.5rem;
+}
