@@ -6,16 +6,19 @@ import Button from '../components/Button';
 import QuotesArr from '../components/Icons/quotes';
 import styles from '../styles/Voting.module.css';
 
+interface Selected {
+  [key: string]: boolean;
+}
 
 // const Icons: NextPage = () => {
 const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (props, ref) => {
   const { state } = useContext(AppContext);
   const { icon } = state;
   const totalPages = Math.floor((QuotesArr.length - 1) / 3);
-  const scrollContainerRef = useRef<HTMLInputElement>();
+  const scrollContainerRef = useRef<HTMLLIElement>(null);
 
   const [currentPage, setCurrentPage] = useState<number>(0);
-  const [selected, setSelected] = useState({});
+  const [selected, setSelected] = useState<Selected>({});
 
   const handleCheckboxChange = (event: any) => {
     const checkboxId: string = event.target.id;
@@ -71,18 +74,22 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
           <ul className={styles.grid} style={{ transform: `translateY(-${scrollContainerRef.current ? currentPage * scrollContainerRef.current.clientHeight : 0}px)` }}>
             {QuotesArr.map((ic, index) => {
               const CurrentIcon = QuotesArr[index];
+              const quote = `icon${index}`
+              const isSelected = Object.keys(selected).length > 0 ? selected[quote] : false;
+
               return (
-                <li>
+                // @ts-ignore
+                <li ref={scrollContainerRef}>
                   <input 
                     type='checkbox'
-                    id={`icon${index}`}
-                    value={`icon${index}`} 
+                    id={quote}
+                    value={quote} 
                     className={styles.checkbox}
                     onChange={handleCheckboxChange}
-                    checked={selected[`icon${index}`] || false}
+                    checked={isSelected || false}
                   />
-                  <label htmlFor={`icon${index}`} className={`select-item ${styles.label}`} ref={scrollContainerRef}>
-                    <CurrentIcon color={selected[`icon${index}`] ? 'white' : 'black'} />
+                  <label htmlFor={quote} className={`select-item ${styles.label}`}>
+                    <CurrentIcon color={isSelected ? 'white' : 'black'} />
                   </label>
                 </li>
               );
