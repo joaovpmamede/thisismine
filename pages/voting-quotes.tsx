@@ -79,7 +79,7 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
 
               return (
                 // @ts-ignore
-                <li ref={scrollContainerRef}>
+                <li key={quote} ref={scrollContainerRef}>
                   <input 
                     type='checkbox'
                     id={quote}

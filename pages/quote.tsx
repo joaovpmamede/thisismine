@@ -58,8 +58,8 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
 
             return (
               // @ts-ignore
-              <li ref={scrollContainerRef}>
-                <a href="#" key={`quote${index}`} className={`select-item ${isSelected ? 'selected' : ''}`} onClick={(e) => handleQuoteSelection(e, quote)}>
+              <li key={`quote${index}`} ref={scrollContainerRef}>
+                <a href="#" className={`select-item ${isSelected ? 'selected' : ''}`} onClick={(e) => handleQuoteSelection(e, quote)}>
                   <CurrentQuote color={`${isSelected ? 'white' : 'black'}`} />
                 </a>
               </li>

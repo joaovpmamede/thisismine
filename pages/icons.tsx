@@ -56,8 +56,8 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
 
             return (
               // @ts-ignore
-              <li ref={scrollContainerRef}>
-                <a key={`icon${index}`} className={`select-item ${isSelected ? 'selected' : ''}`} onClick={(e) => handleIconSelection(e, icon)}>
+              <li key={`icon${index}`} ref={scrollContainerRef}>
+                <a className={`select-item ${isSelected ? 'selected' : ''}`} onClick={(e) => handleIconSelection(e, icon)}>
                   <CurrentIcon color={`${isSelected ? 'white' : 'black'}`} />
                 </a>
               </li>
