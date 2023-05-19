@@ -1,5 +1,4 @@
-import type { NextPage } from 'next';
-import { useState, useContext, useCallback, useRef, forwardRef } from 'react';
+import { useState, useContext, useCallback, useRef, forwardRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -26,6 +25,10 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
   }, [dispatch, setSelected]);
 
   const scrollContainerRef = useRef<HTMLInputElement>(null);
+  
+  useEffect(() => {
+    dispatch({ type: "update", key: 'type', value: null });
+  }, []);
 
   const handleScroll = (direction: string) => {
     const scrollContainer = scrollContainerRef.current;

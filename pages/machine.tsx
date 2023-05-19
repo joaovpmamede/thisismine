@@ -1,5 +1,5 @@
 import type { NextPage } from 'next';
-import { useState, useContext, useCallback } from 'react';
+import { useState, useContext, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -20,6 +20,10 @@ const Machine: NextPage = () => {
     setSelected(images[index]);
     dispatch({ type: "update", key: 'machine', value: images[index] });
   }, [dispatch, setSelected]);
+
+  useEffect(() => {
+    dispatch({ type: "update", key: 'color', value: null });
+  }, []);
 
   return (
     <div>

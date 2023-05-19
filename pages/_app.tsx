@@ -57,14 +57,13 @@ const users = [
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const { type, logged, votingType } = state;
+  const { type, logged, votingType, machine } = state;
 
   const userRef = useRef<HTMLInputElement>(null);
   const passRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLParagraphElement>(null);
   const router = useRouter();
   const currentPage = router.pathname;
-  const [currentType, setCurrentType] = useState<string>('icons');
 
   const handleType = (type: string) => {
     dispatch({ type: 'update', 'key': 'type', value: type });
@@ -111,7 +110,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
             <title>This is mine</title>
           </Head>
           <header className="header">
-            {type && (currentPage === '/icons' || currentPage === '/quote' || currentPage === '/portrait') ?
+            {type && machine !=='one' && (currentPage === '/icons' || currentPage === '/quote' || currentPage === '/portrait') ?
               <div className="header__type">
                 <Button height={40} color='#fff' bgcolor={type === 'portrait' ? '#36333F' : '#929096'} bordercolor={type === 'portrait' ? '#36333F' : '#75D0D1'} onClick={() => handleType('portrait')}>portrait</Button>
                 <Button height={40} color='#fff' bgcolor={type === 'icons' ? '#36333F' : '#929096'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('icons')}>life icon</Button>

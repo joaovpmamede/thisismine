@@ -1,5 +1,5 @@
 import type { NextPage } from 'next';
-import { useState, useContext,useCallback } from 'react';
+import { useState, useContext, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 
 import AppContext from "../context/appContext";
@@ -14,7 +14,6 @@ const Type: NextPage = () => {
   const {state: { type, machine, color }} = useContext<AppContext>(AppContext);
   const dispatch = useContext(DispatchContext);
   const [selected, setSelected] = useState<AppContext['state']['type']>(type);
-  console.log(machine);
 
   const handleTypeSelection = useCallback(async (e: any, type: string) => {
     e.preventDefault();
@@ -33,6 +32,11 @@ const Type: NextPage = () => {
     setSelected(type);
     dispatch({ type: "update", key: 'type', value: type });
   }, [setSelected, dispatch]);
+  
+  useEffect(() => {
+    dispatch({ type: "update", key: 'icon', value: null });
+    dispatch({ type: "update", key: 'quote', value: null });
+  }, []);
 
   return (
     <div>
@@ -40,14 +44,14 @@ const Type: NextPage = () => {
         <h3 className="selection-title">Escolhe<br/> o teu tipo de personalização</h3>
         <div className="selection">
           <ul className="selection-grid" >
-            {machine !== 'one' && (
+            {machine && machine !== 'one' && (
               <li className={`selection-item ${styles.item} ${selected === 'portrait' ? 'selection-selected' : '' }`} onClick={(e) => handleTypeSelection(e,'portrait')}>
                 <Face fill={`${selected === 'portrait' ? '#fff' : '#2F2F30' }`} />
                 <h3 className={styles.item_title} style={{color: `${selected === 'portrait' ? '#fff' : '#2F2F30' }`}}>portrait</h3>
                 <p className={styles.item_content} style={{color: `${selected === 'portrait' ? '#fff' : '#2F2F30' }`}}>Tira uma foto para a tua máquina</p>
               </li>
             )}
-            {machine !== 'one' && (
+            {machine && machine !== 'one' && (
               <li className={`selection-item ${styles.item} ${selected === 'icons' ? 'selection-selected' : '' }`} onClick={(e) => handleTypeSelection(e,'icons')}>
                 <Life fill={selected === 'icons' ? '#fff' : '#2F2F30'} />
                 <h3 className={styles.item_title} style={{color: `${selected === 'icons' ? '#fff' : '#2F2F30' }`}}>Life icon</h3>
