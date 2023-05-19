@@ -25,7 +25,7 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
     dispatch({ type: "update", key: 'color', value: color });
   }, [dispatch, setSelected]);
 
-  const scrollContainerRef = useRef<HTMLInputElement>();
+  const scrollContainerRef = useRef<HTMLInputElement>(null);
 
   const handleScroll = (direction: string) => {
     const scrollContainer = scrollContainerRef.current;

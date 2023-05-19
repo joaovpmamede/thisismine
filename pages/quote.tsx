@@ -13,9 +13,11 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
   const { quote } = state;
   const dispatch = useContext(DispatchContext);
   const totalRows = Math.floor(QuotesArr.length / 5) - 2;
-  const scrollContainerRef = useRef<HTMLLIElement>(null);
   const [selected, setSelected] = useState<AppContext['state']['quote']>(quote);
-  const [currentRow, setCurrentRow] = useState<number>(0);
+  const [scrollAmount, setScrollRow] = useState<number>(0);
+  const scrollContainerRef = useRef<HTMLLIElement>(null);
+  const scrollULRef = useRef<HTMLLIElement>(null);
+  const ulHeight = scrollULRef?.current?.clientHeight || 0;
 
   const handleQuoteSelection = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, selectedQuote: string) => {
     e.preventDefault();
@@ -23,34 +25,27 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
     dispatch({ type: "update", key: 'quote', value: selectedQuote });
   }, [dispatch, setSelected]);
 
-  const handleDown = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    e.preventDefault();
-    if (totalRows <= 0) return false;
+  const handleScroll = (direction: string) => {
+    const scrollContainer = scrollContainerRef.current;
+    const scrollAmount = scrollContainer ? scrollContainer.clientHeight + scrollContainer.scrollTop : 0;
 
-    if (currentRow < totalRows) {
-      setCurrentRow(currentRow + 1);
-    } else {
-      return false;
+    if (scrollContainer) {
+      if (direction === 'down') {
+        setScrollRow(scrollAmount);
+        scrollContainer.scrollTop = scrollAmount;
+      } else if (direction === 'up' ) {
+        setScrollRow(scrollContainer.scrollTop);
+        scrollContainer.scrollTop -= scrollContainer.clientHeight;
+      }
     }
-
-  }, [currentRow, setCurrentRow, totalRows]);
-
-  const handleUp = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    e.preventDefault();
-    if (totalRows <= 0) return false;
-
-    if (currentRow > 0) {
-      setCurrentRow(currentRow - 1);
-    } else {
-      return false;
-    }
-
-  }, [currentRow, setCurrentRow, totalRows]);
+  };
 
   return (
     <div className="container select-container">
-      <div className="select-grid_wrap">
-        <ul className="select-grid" style={{ transform: `translateY(-${scrollContainerRef.current ? currentRow * (scrollContainerRef.current.clientHeight+12) : 0}px)` }}>
+      {/* @ts-ignore */}
+      <div className="select-grid_wrap" ref={scrollContainerRef}>
+        {/* @ts-ignore */}
+        <ul className="select-grid" ref={scrollULRef}>
           {QuotesArr.map((ic, index) => {
             const CurrentQuote = QuotesArr[index];
             const quote = `quote_${index + 1}`;
@@ -83,16 +78,16 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
 
         {totalRows > 0 &&
           <div className="scrollers">
-            <a className="scroll_arrow" onClick={(e) => handleUp(e)}>
+            <button className="scroll_arrow" onClick={() => handleScroll('up')}>
               <svg enableBackground="new 0 0 66 36" height="36" width="66" viewBox="0 0 66 36" xmlns="http://www.w3.org/2000/svg">
-                <path fill={`${currentRow > 0 ? '#36333F' : '#929096'}`} d="m62.6 36h-59c-.7 0-1.3-.2-1.9-.6s-1-.9-1.3-1.5-.3-1.3-.2-2 .5-1.3.9-1.7l29.6-29.2c.3-.3.7-.6 1.1-.7.4-.2.8-.3 1.3-.3.4 0 .9.1 1.3.3s.8.4 1.1.7l29.5 29.3c.5.5.8 1.1.9 1.7.1.7.1 1.3-.2 1.9s-.7 1.1-1.2 1.5c-.6.4-1.2.6-1.9.6z"/>
+                <path fill={`${scrollAmount > 0 ? '#36333F' : '#929096'}`} d="m62.6 36h-59c-.7 0-1.3-.2-1.9-.6s-1-.9-1.3-1.5-.3-1.3-.2-2 .5-1.3.9-1.7l29.6-29.2c.3-.3.7-.6 1.1-.7.4-.2.8-.3 1.3-.3.4 0 .9.1 1.3.3s.8.4 1.1.7l29.5 29.3c.5.5.8 1.1.9 1.7.1.7.1 1.3-.2 1.9s-.7 1.1-1.2 1.5c-.6.4-1.2.6-1.9.6z"/>
               </svg>
-            </a>
-            <a className="scroll_arrow" onClick={(e) => handleDown(e)}>
+            </button>
+            <button className="scroll_arrow" onClick={() => handleScroll('down')}>
               <svg enableBackground="new 0 0 66 36" height="36" width="66" viewBox="0 0 66 36" xmlns="http://www.w3.org/2000/svg">
-                <path fill={`${currentRow < totalRows ? '#36333F' : '#929096'}`} d="m3.5 0h59c.7 0 1.3.2 1.9.6s1 .9 1.3 1.5.3 1.3.2 2-.5 1.3-.9 1.7l-29.5 29.2c-.3.3-.7.6-1.1.7-.4.2-.9.3-1.3.3s-.9-.1-1.3-.3-.8-.4-1.2-.7l-29.5-29.2c-.4-.5-.7-1.1-.9-1.8-.1-.6 0-1.3.2-1.9.3-.6.7-1.1 1.3-1.5.5-.4 1.2-.6 1.8-.6z"/>
+                <path fill={`${scrollAmount > ulHeight-500 ? '#929096' : '#36333F'}`} d="m3.5 0h59c.7 0 1.3.2 1.9.6s1 .9 1.3 1.5.3 1.3.2 2-.5 1.3-.9 1.7l-29.5 29.2c-.3.3-.7.6-1.1.7-.4.2-.9.3-1.3.3s-.9-.1-1.3-.3-.8-.4-1.2-.7l-29.5-29.2c-.4-.5-.7-1.1-.9-1.8-.1-.6 0-1.3.2-1.9.3-.6.7-1.1 1.3-1.5.5-.4 1.2-.6 1.8-.6z"/>
               </svg>
-            </a>
+            </button>
           </div>
         }
         </footer>
