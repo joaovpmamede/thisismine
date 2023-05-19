@@ -11,6 +11,8 @@ export const initialState = {
   logged: false,
   loggedUser: null,
   rotation: false,
+  votingType: 'icons',
+  votedSelection: [],
 };
 
 type AppContext = {

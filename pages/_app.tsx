@@ -1,6 +1,6 @@
 /* global window */
 
-import React, { useReducer, useRef, useEffect } from 'react';
+import React, { useReducer, useRef, useEffect, useState } from 'react';
 import '../styles/globals.css'
 import type { AppProps } from 'next/app'
 import Head from 'next/head';
@@ -14,6 +14,10 @@ import { Iqos } from '../components/Icons/iqos';
 import { Uniqos } from '../components/Icons/uniqos';
 import Button from '../components/Button';
 
+interface Selected {
+  [key: string]: boolean;
+}
+
 export type AppState = {
   machine: string | null;
   type: string | null;
@@ -24,6 +28,8 @@ export type AppState = {
   logged: boolean;
   loggedUser: string | null;
   rotation: boolean;
+  votingType: string,
+  votedSelection: Array<string>,
 }
 
 export type ValueOf<T> = T[keyof T];
@@ -51,13 +57,14 @@ const users = [
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const { type, logged } = state;
+  const { type, logged, votingType } = state;
 
   const userRef = useRef<HTMLInputElement>(null);
   const passRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLParagraphElement>(null);
   const router = useRouter();
   const currentPage = router.pathname;
+  const [currentType, setCurrentType] = useState<string>('icons');
 
   const handleType = (type: string) => {
     dispatch({ type: 'update', 'key': 'type', value: type });
@@ -80,6 +87,10 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         }
       }
     }
+  }
+
+  const handleVotingType = (type: string) => {
+    dispatch({ type: "update", key: 'votingType', value: type });
   }
 
   useEffect(() => {
@@ -107,10 +118,10 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
                 <Button height={40} color='#fff' bgcolor={type === 'quote' ? '#36333F' : '#929096'} bordercolor={type === 'quote' ? '#36333F' : '#75D0D1'} onClick={() => handleType('quote')}>quote</Button>
               </div>
               :
-              ((currentPage === '/voting-icons' || currentPage === '/voting-quotes') ?
+              ((currentPage === '/voting') ?
                 <div className="header__type">
-                  <Button height={40} color='#fff' bgcolor={currentPage === '/voting-icons' ? '#36333F' : '#929096'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('voting-icons')}>life icon</Button>
-                  <Button height={40} color='#fff' bgcolor={currentPage === '/voting-quotes' ? '#36333F' : '#929096'} bordercolor={type === 'quote' ? '#36333F' : '#75D0D1'} onClick={() => handleType('voting-quotes')}>quote</Button>
+                  <Button height={40} color='#fff' bgcolor={votingType === 'icons' ? '#36333F' : '#929096'} onClick={() => handleVotingType('icons')}>life icon</Button>
+                  <Button height={40} color='#fff' bgcolor={votingType === 'quotes' ? '#36333F' : '#929096'} onClick={() => handleVotingType('quotes')}>quote</Button>
                 </div> : <div></div>
               )
             }

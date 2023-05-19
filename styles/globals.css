@@ -178,6 +178,7 @@ button {
 
 
 .selection-container {
+  position: relative;
   height: calc(100vh - 244px);
   padding: 2rem 40px;
   display: flex;

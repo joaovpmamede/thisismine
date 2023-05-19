@@ -9,6 +9,7 @@ import styles from '../styles/Voting.module.css';
 
 const Message: NextPage = () => {
   const { state } = useContext(AppContext);
+  console.log(state)
 
   return (
     <div>
