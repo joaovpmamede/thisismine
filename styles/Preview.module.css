@@ -1,8 +1,8 @@
-.image_wrap{
+.image_wrap {
   margin-left: 6vw;
 }
 
-.image{
+.image {
   width: 100%;
   height: auto;
 }
@@ -14,7 +14,7 @@
   border-radius: 8px;
 }
 
-.portrait_preview_rotation{
+.portrait_preview_rotation {
   transform: rotate(-90deg) translate(0, 17px);
 }
 
@@ -36,7 +36,8 @@
   width: 100%;
 }
 
-.title{
+.title {
+  width: 30%;
   font-weight: 500;
   font-size: 36px;
 }
@@ -56,6 +57,6 @@
   display: none;
 }
 
-.rotationCanvasRot{
+.rotationCanvasRot {
   transform: rotate(180deg);
 }

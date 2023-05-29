@@ -1,5 +1,5 @@
 import type { NextPage } from 'next';
-import { useState, useContext, useCallback } from 'react';
+import { useContext } from 'react';
 import Link from 'next/link';
 
 import AppContext from "../context/appContext";

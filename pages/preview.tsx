@@ -92,7 +92,7 @@ const Preview: NextPage = () => {
 
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
 
-  const previewImage = 'preview_machine_' + machine;
+  const previewImage = `preview_${machine}_${color}`;
   let previewWidth = 0;
   let previewHeight = 0;
   let preview = '';
