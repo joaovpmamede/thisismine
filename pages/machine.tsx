@@ -1,11 +1,10 @@
 import type { NextPage } from 'next';
-import { useState, useContext, useCallback } from 'react';
+import { useState, useContext, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
-import styles from '../styles/SelectMachine.module.css';
 import Button from '../components/Button'
 
 const Machine: NextPage = () => {
@@ -14,41 +13,48 @@ const Machine: NextPage = () => {
   const { machine } = state;
 
   const [selected, setSelected] = useState<AppContext['state']['machine']>(machine);
-  const images = ['white', 'gold', 'black', 'blue'];
+  const images = ['iluma', 'one', 'prime'];
 
   const handleMachineSelection = useCallback((e: any, index: number) => {
     e.preventDefault();
-    setSelected(index);
-    dispatch({ type: "update", key: 'machine', value: index });
+    setSelected(images[index]);
+    dispatch({ type: "update", key: 'machine', value: images[index] });
   }, [dispatch, setSelected]);
 
+  useEffect(() => {
+    dispatch({ type: "update", key: 'color', value: null });
+  }, []);
+
   return (
-    <div className="container">
-      <h3 className={styles.title}>Escolhe a tua máquina</h3>
-      <div className={styles.grid}>
-        {
-          images.map((image, index) => {
-            const s = selected === index ? true : false;
-
-            return (
-              <a href="#" className={`${styles.item} ${selected === index + 1 ? styles.selected : ''}`} key={`machine${index}`} onClick={(e) => handleMachineSelection(e, index + 1)}>
-                <Image layout="intrinsic" src={`/images/machine_${image}.png`} width="214" height="337" alt={image} />
-              </a>
-            )
-          })}
+    <div>
+      <div className="selection-container">
+        <h3 className="selection-title">Escolhe<br/> a tua máquina</h3>
+        <div className="selection">
+          <ul className="selection-grid">
+            {images.map((image, index) => {
+              return (
+                <li className={`selection-item ${selected && images.indexOf(selected) === index ? 'selection-selected' : ''}`} key={`machine${index}`} onClick={(e) => handleMachineSelection(e, index)}>
+                  <Image layout="intrinsic" src={`/images/machine_${image}.png`} width="214" height="337" alt={image} />
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
-      <div className="btns">
-        <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
-          <Link href={'/'}>Voltar</Link>
-        </Button>
+      <footer className="footer">
+        <div className="footer__btns">
+          <Button dir="leftBtn" bgcolor="#929096">
+            <Link href={'/'}>Voltar</Link>
+          </Button>
 
-        {machine && <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
-          <Link href={'/type'}>Avançar</Link>
-        </Button>}
-
-        <span></span>
-      </div>
-
+          {!machine && <Button dir="rightBtn" bgcolor="#929096">
+            <p>Avançar</p>
+          </Button>}
+          {machine && <Button dir="rightBtn" bgcolor="#36333F">
+            <Link href={'/color'}>Avançar</Link>
+          </Button>}
+        </div>
+      </footer>
     </div>
   );
 };

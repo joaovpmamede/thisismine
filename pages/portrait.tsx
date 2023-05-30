@@ -158,16 +158,16 @@ const Portrait: NextPage = () => {
       </div >
       <div className={styles.container}>
 
-        <div className="btns" style={{ paddingTop: photo ? '86px' : 0 }}>
+        <div className={styles.btns} style={{ paddingTop: photo ? '76px' : 0 }}>
           {photo ?
-            <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F" onClick={() => rejectPhoto()}>Nova Foto</Button> :
-            <Button dir="leftBtn" bgcolor="#fff" bordercolor="#75D0D1" color="#36333F">
+            <Button dir="leftBtn" onClick={() => rejectPhoto()}>Nova Foto</Button> :
+            <Button dir="leftBtn">
               <Link href={'/type'}>Voltar</Link>
             </Button>
           }
 
           {photo ?
-            <Button dir="rightBtn" bgcolor="#36333F" bordercolor="#36333F" color="#75D0D1">
+            <Button dir="rightBtn" bgcolor="#36333F">
               <Link href={'/preview'}>Avançar</Link>
             </Button>
             :

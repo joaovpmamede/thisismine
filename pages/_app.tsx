@@ -1,6 +1,6 @@
 /* global window */
 
-import React, { useReducer, useRef, useEffect } from 'react';
+import React, { useReducer, useRef, useEffect, useState } from 'react';
 import '../styles/globals.css'
 import type { AppProps } from 'next/app'
 import Head from 'next/head';
@@ -14,15 +14,22 @@ import { Iqos } from '../components/Icons/iqos';
 import { Uniqos } from '../components/Icons/uniqos';
 import Button from '../components/Button';
 
+interface Selected {
+  [key: string]: boolean;
+}
+
 export type AppState = {
-  machine: number | null;
+  machine: string | null;
   type: string | null;
+  color: string | null;
   image: string | null;
   icon: string | null;
   quote: string | null;
   logged: boolean;
   loggedUser: string | null;
   rotation: boolean;
+  votingType: string,
+  votedSelection: Array<string>,
 }
 
 export type ValueOf<T> = T[keyof T];
@@ -50,7 +57,7 @@ const users = [
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const { type, logged } = state;
+  const { type, logged, votingType, machine } = state;
 
   const userRef = useRef<HTMLInputElement>(null);
   const passRef = useRef<HTMLInputElement>(null);
@@ -81,6 +88,10 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     }
   }
 
+  const handleVotingType = (type: string) => {
+    dispatch({ type: "update", key: 'votingType', value: type });
+  }
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const uSession = window.localStorage.getItem('usession');
@@ -99,12 +110,19 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
             <title>This is mine</title>
           </Head>
           <header className="header">
-            {type && (currentPage === '/icons' || currentPage === '/quotes' || currentPage === '/portrait') ?
+            {type && machine !=='one' && (currentPage === '/icons' || currentPage === '/quote' || currentPage === '/portrait') ?
               <div className="header__type">
-                <Button height={40} color={type === 'portrait' ? '#75D0D1' : '#36333F'} bgcolor={type === 'portrait' ? '#36333F' : '#fff'} bordercolor={type === 'portrait' ? '#36333F' : '#75D0D1'} onClick={() => handleType('portrait')}>portrait</Button>
-                <Button height={40} color={type === 'icons' ? '#75D0D1' : '#36333F'} bgcolor={type === 'icons' ? '#36333F' : '#fff'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('icons')}>life icon</Button>
-                <Button height={40} color={type === 'quote' ? '#75D0D1' : '#36333F'} bgcolor={type === 'quote' ? '#36333F' : '#fff'} bordercolor={type === 'quote' ? '#36333F' : '#75D0D1'} onClick={() => handleType('quote')}>quote</Button>
-              </div> : <div></div>
+                <Button height={40} color='#fff' bgcolor={type === 'portrait' ? '#36333F' : '#929096'} bordercolor={type === 'portrait' ? '#36333F' : '#75D0D1'} onClick={() => handleType('portrait')}>portrait</Button>
+                <Button height={40} color='#fff' bgcolor={type === 'icons' ? '#36333F' : '#929096'} bordercolor={type === 'icons' ? '#36333F' : '#75D0D1'} onClick={() => handleType('icons')}>life icon</Button>
+                <Button height={40} color='#fff' bgcolor={type === 'quote' ? '#36333F' : '#929096'} bordercolor={type === 'quote' ? '#36333F' : '#75D0D1'} onClick={() => handleType('quote')}>quote</Button>
+              </div>
+              :
+              ((currentPage === '/voting') ?
+                <div className="header__type">
+                  <Button height={40} color='#fff' bgcolor={votingType === 'icons' ? '#36333F' : '#929096'} onClick={() => handleVotingType('icons')}>life icon</Button>
+                  <Button height={40} color='#fff' bgcolor={votingType === 'quotes' ? '#36333F' : '#929096'} onClick={() => handleVotingType('quotes')}>quote</Button>
+                </div> : <div></div>
+              )
             }
             <Link href="/" passHref={true}>
               <Uniqos href="/" />
