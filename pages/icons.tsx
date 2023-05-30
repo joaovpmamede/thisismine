@@ -1,4 +1,4 @@
-import { useState, useContext, useCallback, useRef, forwardRef } from 'react';
+import { useState, useContext, useCallback, useRef, forwardRef, useEffect } from 'react';
 import Link from 'next/link';
 
 import AppContext from "../context/appContext";
@@ -38,6 +38,24 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
       }
     }
   };
+
+  useEffect(() => {
+    const handleContainerScroll = () => {
+      const scrollContainer = scrollContainerRef.current;
+      if(scrollContainer) {
+        setScrollRow(scrollContainer.scrollTop);
+      }
+    };
+
+    const scrollContainer = scrollContainerRef.current;
+    if(scrollContainer) {
+      scrollContainer.addEventListener('scroll', handleContainerScroll);
+
+      return () => {
+        scrollContainer.removeEventListener('scroll', handleContainerScroll);
+      };
+    }
+  }, []);
 
   return (
     <div className="container select-container">

@@ -140,7 +140,7 @@ button {
 }
 
 .select-grid_wrap {
-  height: calc(100vh - 276px);
+  height: calc(100vh - 287px);
   overflow-y: scroll;
   padding: 2rem 40px;
   background-color: #E9E9EA;
