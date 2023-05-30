@@ -1,7 +1,7 @@
 import { GoogleSpreadsheet } from 'google-spreadsheet';
 
 type SpreadsheetData = {
-  id: number | string;
+  id: string;
 };
 
 export async function saveDataToSpreadsheet(data: SpreadsheetData) {

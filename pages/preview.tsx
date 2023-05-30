@@ -1,5 +1,5 @@
 import type { NextPage } from 'next';
-import { useContext, useReducer, useRef } from 'react';
+import { useContext, useReducer, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import AppContext from "../context/appContext";
@@ -91,6 +91,7 @@ const Preview: NextPage = () => {
   const { machine, color, type, image, icon, quote, rotation, loggedUser } = state;
 
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
+  const [buttonState, setButtonState] = useState<boolean | string>(false);
 
   const previewImage = `preview_${machine}_${color}`;
   let previewWidth = 0;
@@ -186,6 +187,29 @@ const Preview: NextPage = () => {
     }
   }
 
+  const saveImageVote = async () => {
+    setButtonState('processing');
+    const id: string = type === 'icons' ? (icon ? icon : '') : (quote ? quote : '');
+
+    try {
+      const response = await fetch('/api/save', {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id }),
+      });
+      if (!response.ok) {
+        throw new Error("Network response was not OK");
+      }
+      setButtonState('success');
+      dispatch({ type: ActionKind.SAVED });
+    } catch (error) {
+      setButtonState('fail');
+    }
+  }
+  console.log(showBtn);
+
   return (
     <div className="container">
       <div className='selection-container'>
@@ -220,12 +244,26 @@ const Preview: NextPage = () => {
             <Button dir="rightBtn" bgcolor="#36333F" onClick={() => action ? saveImage() : {}}>
               {actionLabel}
             </Button>
-            : null
+            : 
+              buttonState === 'processing' ? 
+                <Button dir="rightBtn" bgcolor="#36333F">
+                  A submeter...
+                </Button> 
+              : buttonState === 'fail' ? 
+                <Button dir="rightBtn" bgcolor="#36333F" onClick={() => saveImageVote()}>
+                  Tenta de novo
+                </Button> 
+                : buttonState === 'success' || !showBtn ? 
+                    null 
+                  :
+                    <Button dir="rightBtn" bgcolor="#36333F" onClick={() => saveImageVote()}>
+                      Submeter
+                    </Button>
           }
 
-          {successMsg ? <p>{successMsg}</p> : null}
-          {errorMsg ? <p dangerouslySetInnerHTML={{ __html: errorMsg }} /> : null}
         </div>
+        {successMsg ? <p>{successMsg}</p> : null}
+        {errorMsg ? <p dangerouslySetInnerHTML={{ __html: errorMsg }} /> : null}
       </footer>
     </div >
   );
