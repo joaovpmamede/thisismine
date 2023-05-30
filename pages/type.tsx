@@ -46,20 +46,20 @@ const Type: NextPage = () => {
           <ul className="selection-grid" >
             {machine && machine !== 'one' && (
               <li className={`selection-item ${styles.item} ${selected === 'portrait' ? 'selection-selected' : '' }`} onClick={(e) => handleTypeSelection(e,'portrait')}>
-                <Face fill={`${selected === 'portrait' ? '#fff' : '#2F2F30' }`} />
+                <Face classes={styles.item_svg} fill={`${selected === 'portrait' ? '#fff' : '#2F2F30' }`} />
                 <h3 className={styles.item_title} style={{color: `${selected === 'portrait' ? '#fff' : '#2F2F30' }`}}>portrait</h3>
                 <p className={styles.item_content} style={{color: `${selected === 'portrait' ? '#fff' : '#2F2F30' }`}}>Tira uma foto para a tua máquina</p>
               </li>
             )}
             {machine && machine !== 'one' && (
               <li className={`selection-item ${styles.item} ${selected === 'icons' ? 'selection-selected' : '' }`} onClick={(e) => handleTypeSelection(e,'icons')}>
-                <Life fill={selected === 'icons' ? '#fff' : '#2F2F30'} />
+                <Life classes={styles.item_svg} fill={selected === 'icons' ? '#fff' : '#2F2F30'} />
                 <h3 className={styles.item_title} style={{color: `${selected === 'icons' ? '#fff' : '#2F2F30' }`}}>Life icon</h3>
                 <p className={styles.item_content} style={{color: `${selected === 'icons' ? '#fff' : '#2F2F30' }`}}>Escolhe o icon com que mais te identificas</p>
               </li>
             )}
             <li style={machine && machine !== 'one' ? {} : { gridColumnStart: 2 }} className={`selection-item ${styles.item} ${selected==='quote' ? 'selection-selected' : '' }`} onClick={(e) => handleTypeSelection(e,'quote')}>
-              <Quote fill={`${selected === 'quote' ? '#fff' : '#2F2F30' }`} />
+              <Quote classes={styles.item_svg} fill={`${selected === 'quote' ? '#fff' : '#2F2F30' }`} />
               <h3 className={styles.item_title} style={{color: `${selected === 'quote' ? '#fff' : '#2F2F30' }`}}>Quote</h3>
               <p className={styles.item_content} style={{color: `${selected === 'quote' ? '#fff' : '#2F2F30' }`}}>Escolhe a tua quote favorita e aplica</p>
             </li>

@@ -180,7 +180,7 @@ button {
 
 .selection-container {
   position: relative;
-  height: calc(100vh - 244px);
+  height: calc(100vh - 257px);
   padding: 2rem 40px;
   display: flex;
   align-items: center;
@@ -210,7 +210,7 @@ button {
 
 .selection-item {
   display: block;
-  height: calc(100vh - 308px);
+  height: calc(100vh - 331px);
   border-radius: 32px;
   background-color: #fff;
 }
