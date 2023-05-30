@@ -240,3 +240,22 @@ button {
   max-height: 80% !important;
   object-fit: contain;
 }
+
+.portrait_preview_prime {
+  position: absolute;
+  top: 20vh;
+  left: 18vh;
+  height: auto;
+  width: 15vh;
+  border-radius: 8px;
+}
+
+.portrait_preview_iluma {
+  position: absolute;
+  top: 40%;
+  left: 29vh;
+  height: auto;
+  width: 7.5vh;
+  max-width: 90px;
+  border-radius: 8px;
+}
