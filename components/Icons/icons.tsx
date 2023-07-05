@@ -736,7 +736,7 @@ export const Icon30 = (props: { color: string }) => {
   const { color } = props;
   const selectedColor = color ? color : 'black';
   return (
-    <svg enable-background="new 0 0 260 260" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+    <svg enableBackground="new 0 0 260 260" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
       <path d="m130.1 77.8c-58 0-105 47-105 105h15c0-49.7 40.3-90 90-90s90 40.3 90 90h15c0-58-47-105-105-105z" fill="#ed1c24"/>
       <path d="m130.1 92.8c-49.7 0-90 40.3-90 90h15c0-41.4 33.6-75 75-75s75 33.6 75 75h15c0-49.7-40.3-90-90-90z" fill="#f6881f"/>
       <path d="m130.1 107.8c-41.4 0-75 33.6-75 75h15c0-33.1 26.9-60 60-60s60 26.9 60 60h15c0-41.4-33.6-75-75-75z" fill="#dae021"/>
