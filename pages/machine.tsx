@@ -13,7 +13,7 @@ const Machine: NextPage = () => {
   const { machine } = state;
 
   const [selected, setSelected] = useState<AppContext['state']['machine']>(machine);
-  const images = ['iluma', 'one', 'prime'];
+  const images = ['iluma', 'prime']; //'one',
 
   const handleMachineSelection = useCallback((e: any, index: number) => {
     e.preventDefault();

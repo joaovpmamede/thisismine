@@ -199,6 +199,7 @@ const Preview: NextPage = () => {
         },
         body: JSON.stringify({ id }),
       });
+
       if (!response.ok) {
         throw new Error("Network response was not OK");
       }

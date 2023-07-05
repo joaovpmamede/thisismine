@@ -27,18 +27,11 @@ export default function Document() {
         <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;500;700&display=swap" rel="stylesheet" />
         <script
           async
-          src={`https://www.googletagmanager.com/gtag/js?id=G-SMLV342MXT`}
+          src={`https://www.googletagmanager.com/gtag/js?id=G-FDSW2ZXWDT`}
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-SMLV342MXT', {
-              page_path: window.location.pathname,
-            });
-          `,
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-FDSW2ZXWDT');`,
           }}></script>
       </Head>
       <body>
