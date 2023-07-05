@@ -37,7 +37,7 @@ const Machine: NextPage = () => {
           <br /> a tua máquina
         </h3>
         <div className="selection">
-          <ul className="selection-grid">
+          <ul className="selection-grid selection-grid--2">
             {images.map((image, index) => {
               return (
                 <li
