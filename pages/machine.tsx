@@ -12,21 +12,34 @@ const Machine: NextPage = () => {
   const dispatch = useContext(DispatchContext);
   const { machine } = state;
 
-
   const [selected, setSelected] = useState<AppContext['state']['machine']>(machine);
-  const images = ['prime', 'iluma']; //'one',
 
   const handleMachineSelection = useCallback(
-    (e: any, index: number) => {
+    (e: any, type: string) => {
       e.preventDefault();
-      setSelected(images[index]);
-      dispatch({ type: 'update', key: 'machine', value: images[index] });
+      setSelected(type);
+      dispatch({ type: 'update', key: 'machine', value: type });
     },
     [dispatch, setSelected]
   );
 
   useEffect(() => {
     dispatch({ type: 'update', key: 'color', value: null });
+  }, []);
+
+  const [machines, setMachines] = useState([]);
+  useEffect(() => {
+    async function loadPosts() {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/machine-models`);
+      if(!response.ok) {
+        return;
+      }
+
+      const machines = await response.json();
+      setMachines(machines);
+    }
+
+    loadPosts();
   }, []);
 
   return (
@@ -38,23 +51,23 @@ const Machine: NextPage = () => {
         </h3>
         <div className="selection">
           <ul className="selection-grid selection-grid--2">
-            {images.map((image, index) => {
+            {machines.map((machine: any, index: number) => {
               return (
                 <li
                   className={`selection-item ${
-                    selected && images.indexOf(selected) === index
+                    selected && selected === machine.type
                       ? 'selection-selected'
                       : ''
                   }`}
-                  key={`machine${index}`}
-                  onClick={(e) => handleMachineSelection(e, index)}
+                  key={machine.id}
+                  onClick={(e) => handleMachineSelection(e, machine.type)}
                 >
                   <Image
                     layout="intrinsic"
-                    src={`/images/machine_${image}.png`}
+                    src={machine.image}
                     width="214"
                     height="337"
-                    alt={image}
+                    alt={machine.name}
                   />
                 </li>
               );

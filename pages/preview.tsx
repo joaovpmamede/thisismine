@@ -1,5 +1,5 @@
 import type { NextPage } from 'next';
-import { useContext, useReducer, useRef, useState } from 'react';
+import { useContext, useEffect, useReducer, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import AppContext from "../context/appContext";
@@ -92,24 +92,37 @@ const Preview: NextPage = () => {
 
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
   const [buttonState, setButtonState] = useState<boolean | string>(false);
+  const [preview, setPreview] = useState<string>();
 
   const previewImage = `preview_${machine}_${color}`;
   let previewWidth = 0;
   let previewHeight = 0;
-  let preview = '';
+  // let preview = '';
 
   if (type === 'portrait') {
     previewWidth = 90;
     previewHeight = 123;
+  } else {
+
+    useEffect(() => {
+      const id = type === 'quote' ? quote : icon;
+      async function loadPosts() {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/preview/?machine=${machine}&color=${color}&id=${id}`
+        );
+        if(!response.ok) {
+          return;
+        }
+
+        const preview = await response.json();
+        setPreview(preview);
+      }
+
+      loadPosts();
+    }, []);
+
   }
 
-  if (type === 'quote') {
-    preview = `/images/preview/${machine}_${color}_${quote}.png`;
-  }
-
-  if (type === 'icons') {
-    preview = `/images/preview/${machine}_${color}_${icon}.png`;
-  }
 
   function roundedImage(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number = 16) {
     ctx.beginPath();
@@ -189,23 +202,28 @@ const Preview: NextPage = () => {
 
   const saveImageVote = async () => {
     setButtonState('processing');
-    const id: string = type === 'icons' ? (icon ? icon : '') : (quote ? quote : '');
+    const id = type === 'quote' ? quote : icon;
 
-    try {
-      const response = await fetch('/api/save', {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ id }),
-      });
+    const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/vote`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        id,
+      }),
+    });
+    if(!response.ok) {
+      return;
+    }
 
-      if (!response.ok) {
-        throw new Error("Network response was not OK");
-      }
+    const saved = await response.json();
+    
+    if( saved ) {
       setButtonState('success');
       dispatch({ type: ActionKind.SAVED });
-    } catch (error) {
+    } else {
       setButtonState('fail');
     }
   }

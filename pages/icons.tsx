@@ -1,25 +1,25 @@
 import { useState, useContext, useCallback, useRef, forwardRef, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
 import Button from '../components/Button';
-import IconsArr from '../components/Icons/icons';
 
 
 const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (props, ref) => {
   const { state } = useContext(AppContext);
   const { icon } = state;
   const dispatch = useContext(DispatchContext);
-  const totalRows = Math.floor(IconsArr.length / 5) - 2;
+  const [totalRows, setTotalRows] = useState<number>(0);
+  const [icons, setIcons] = useState([]);
   const [selected, setSelected] = useState<AppContext['state']['icon']>(icon);
   const [scrollAmount, setScrollRow] = useState<number>(0);
   const scrollContainerRef = useRef<HTMLLIElement>(null);
   const scrollULRef = useRef<HTMLLIElement>(null);
   const ulHeight = scrollULRef?.current?.clientHeight || 0;
 
-  const handleIconSelection = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, selectedIcon: string) => {
-    e.preventDefault();
+  const handleIconSelection = useCallback((selectedIcon: string) => {
     setSelected(selectedIcon);
     dispatch({ type: "update", key: 'icon', value: selectedIcon });
   }, [dispatch, setSelected]);
@@ -29,6 +29,7 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
     const scrollAmount = scrollContainer ? scrollContainer.clientHeight + scrollContainer.scrollTop : 0;
 
     if (scrollContainer) {
+      console.log(scrollAmount);
       if (direction === 'down') {
         setScrollRow(scrollAmount);
         scrollContainer.scrollTop = scrollAmount;
@@ -57,23 +58,44 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
     }
   }, []);
 
+  useEffect(() => {
+    async function loadPosts() {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/icons`);
+      if(!response.ok) {
+        return;
+      }
+
+      const icons = await response.json();
+      setIcons(icons);
+      setTotalRows(Math.floor(icons.length / 5) - 2);
+    }
+
+    loadPosts();
+  }, [totalRows]);
+
   return (
     <div className="container select-container">
       {/* @ts-ignore */}
       <div className="select-grid_wrap" ref={scrollContainerRef}>
         {/* @ts-ignore */}
         <ul className="select-grid" ref={scrollULRef}>
-          {IconsArr.map((ic, index) => {
-            const CurrentIcon = IconsArr[index];
-            const icon = `icon_${index + 1}`;
-            const isSelected = selected === icon;
+          {icons.map((icon: any, index: number) => {
+            const isSelected = selected === icon.id;
 
             return (
-              // @ts-ignore
-              <li key={`icon${index}`} ref={scrollContainerRef}>
-                <a className={`select-item ${isSelected ? 'selected' : ''}`} onClick={(e) => handleIconSelection(e, icon)}>
-                  <CurrentIcon color={`${isSelected ? 'white' : 'black'}`} />
-                </a>
+              <li key={icon.id}>
+                <button
+                  className={`select-item ${isSelected ? 'selected' : ''}`} 
+                  onClick={() => handleIconSelection(icon.id)}
+                >
+                  <Image 
+                    layout="intrinsic" 
+                    src={isSelected ? icon.selected_image : icon.default_image} 
+                    width="260" 
+                    height="260" 
+                    alt={icon.name} 
+                  />
+                </button>
               </li>
             );
           })}

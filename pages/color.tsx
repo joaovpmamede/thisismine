@@ -7,15 +7,11 @@ import DispatchContext from "../context/dispatchContext";
 import Button from '../components/Button'
 
 
-// const Machine: NextPage = () => {
 const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (props, ref) => {
   const { state } = useContext(AppContext);
   const { color, machine } = state;
   const dispatch = useContext(DispatchContext);
-  
-  const colorsRegular = ['azure', 'beige', 'green', 'grey', 'red'];
-  const colorsPrime = ['black', 'bronze', 'golden', 'green'];
-  const colors = machine === 'prime' ? colorsPrime : colorsRegular;
+  const [machines, setMachines] = useState([]);
   const [selected, setSelected] = useState<AppContext['state']['color']>(color);
   const [scrollPosition, setScrollPosition] = useState(0);
 
@@ -63,17 +59,40 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
     }
   }, []);
 
+  useEffect(() => {
+    async function loadPosts() {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/machines/?model=${machine}`);
+      if(!response.ok) {
+        return;
+      }
+
+      const machines = await response.json();
+      setMachines(machines);
+    }
+
+    loadPosts();
+  }, []);
+
   return (
     <div>
       <div className="selection-container">
         <h3 className="selection-title">Escolhe a cor da tua máquina</h3>
-        {/* @ts-ignore */}
         <div className="selection" ref={scrollContainerRef}>
           <ul className="selection-grid">
-            {colors.map((color, index) => {
+            {machines.map((machine: any, index: number) => {
               return (
-                <li className={`selection-item ${selected && colors.indexOf(selected) === index ? 'selection-selected' : ''}`} key={`${machine}_${color}`} onClick={(e) => handleColorSelection(e, color)}>
-                  <Image layout="intrinsic" src={`/images/${machine}_${color}.png`} width="214" height="337" alt={`${machine}_${color}`} />
+                <li 
+                  className={`selection-item ${selected && selected === machine.color ? 'selection-selected' : ''}`} 
+                  key={machine.id} 
+                  onClick={(e) => handleColorSelection(e, machine.color)}
+                >
+                  <Image 
+                    layout="intrinsic" 
+                    src={machine.image} 
+                    width="214" 
+                    height="337" 
+                    alt={machine.name} 
+                  />
                 </li>
               )
             })}
@@ -93,7 +112,7 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
             <Link href={'/type'}>Avançar</Link>
           </Button>}
         </div>
-        {colors.length > 3 && 
+        {machines.length > 3 && 
           <div className="scrollers">
             <button className="scroll_arrow" onClick={() => handleScroll('up')}>
               <svg enableBackground="new 0 0 66 36" height="36" width="66" viewBox="0 0 66 36" xmlns="http://www.w3.org/2000/svg">
@@ -111,8 +130,6 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
     </div>
   );
 };
-
-// export default Machine;
 
 const Machine = forwardRef<HTMLDivElement>(ScrollableComponent);
 

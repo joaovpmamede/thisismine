@@ -1,10 +1,10 @@
 import { useState, useContext, useCallback, useRef, forwardRef, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
 import Button from '../components/Button';
-import QuotesArr from '../components/Icons/quotes';
 
 
 // const Quote: NextPage = () => {
@@ -12,15 +12,15 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
   const { state } = useContext(AppContext);
   const { quote } = state;
   const dispatch = useContext(DispatchContext);
-  const totalRows = Math.floor(QuotesArr.length / 5) - 2;
+  const [totalRows, setTotalRows] = useState<number>(0);
+  const [quotes, setQuotes] = useState([]);
   const [selected, setSelected] = useState<AppContext['state']['quote']>(quote);
   const [scrollAmount, setScrollRow] = useState<number>(0);
   const scrollContainerRef = useRef<HTMLLIElement>(null);
   const scrollULRef = useRef<HTMLLIElement>(null);
   const ulHeight = scrollULRef?.current?.clientHeight || 0;
 
-  const handleQuoteSelection = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, selectedQuote: string) => {
-    e.preventDefault();
+  const handleQuoteSelection = useCallback((selectedQuote: string) => {
     setSelected(selectedQuote);
     dispatch({ type: "update", key: 'quote', value: selectedQuote });
   }, [dispatch, setSelected]);
@@ -58,23 +58,44 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
     }
   }, []);
 
+  useEffect(() => {
+    async function loadPosts() {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/quotes`);
+      if(!response.ok) {
+        return;
+      }
+
+      const quotes = await response.json();
+      setQuotes(quotes);
+      setTotalRows(Math.floor(quotes.length / 5) - 2);
+    }
+
+    loadPosts();
+  }, [totalRows]);
+
   return (
     <div className="container select-container">
       {/* @ts-ignore */}
       <div className="select-grid_wrap" ref={scrollContainerRef}>
         {/* @ts-ignore */}
         <ul className="select-grid" ref={scrollULRef}>
-          {QuotesArr.map((ic, index) => {
-            const CurrentQuote = QuotesArr[index];
-            const quote = `quote_${index + 1}`;
-            const isSelected = selected === quote;
+          {quotes.map((quote: any, index: number) => {
+            const isSelected = selected === quote.id;
 
             return (
-              // @ts-ignore
-              <li key={`quote${index}`} ref={scrollContainerRef}>
-                <a href="#" className={`select-item ${isSelected ? 'selected' : ''}`} onClick={(e) => handleQuoteSelection(e, quote)}>
-                  <CurrentQuote color={`${isSelected ? 'white' : 'black'}`} />
-                </a>
+              <li key={quote.id}>
+                <button 
+                  className={`select-item ${isSelected ? 'selected' : ''}`} 
+                  onClick={() => handleQuoteSelection(quote.id)}
+                >
+                  <Image 
+                    layout="intrinsic" 
+                    src={isSelected ? quote.selected_image : quote.default_image} 
+                    width="260" 
+                    height="260" 
+                    alt={quote.name} 
+                  />
+                </button>
               </li>
             );
           })}

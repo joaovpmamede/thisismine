@@ -161,16 +161,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 100%;
   border-radius: 32px;
   background-color: #fff;
-}
-
-.select-item svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
 }
 
 .select-item.selected {
