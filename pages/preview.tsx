@@ -102,26 +102,25 @@ const Preview: NextPage = () => {
   if (type === 'portrait') {
     previewWidth = 90;
     previewHeight = 123;
-  } else {
-
-    useEffect(() => {
-      const id = type === 'quote' ? quote : icon;
-      async function loadPosts() {
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/preview/?machine=${machine}&color=${color}&id=${id}`
-        );
-        if(!response.ok) {
-          return;
-        }
-
-        const preview = await response.json();
-        setPreview(preview);
+  }
+  useEffect(() => {
+    const id = type === 'quote' ? quote : icon;
+    async function loadPosts() {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/preview/?machine=${machine}&color=${color}&id=${id}`
+      );
+      if(!response.ok) {
+        return;
       }
 
-      loadPosts();
-    }, []);
+      const preview = await response.json();
+      setPreview(preview);
+    }
 
-  }
+    if (type !== 'portrait') {
+      loadPosts();
+    }
+  }, []);
 
 
   function roundedImage(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number = 16) {
