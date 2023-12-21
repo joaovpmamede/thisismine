@@ -181,6 +181,20 @@ const Preview: NextPage = () => {
             body: formData,
           });
           if (upload.ok) {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/vote`, {
+              method: 'POST',
+              headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                id: 'photo',
+              }),
+            });
+            if(!response.ok) {
+              return;
+            }
+
             const url = `${upload.url}/${filename}`;
             // Send image url to email sender
             const email = await fetch(`/api/email?user=${loggedUser}&fileUrl=${url}&filename=${filename}`);
