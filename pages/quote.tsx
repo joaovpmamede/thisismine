@@ -1,6 +1,5 @@
 import { useState, useContext, useCallback, useRef, forwardRef, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
@@ -88,8 +87,7 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
                   className={`select-item ${isSelected ? 'selected' : ''}`} 
                   onClick={() => handleQuoteSelection(quote.id)}
                 >
-                  <Image 
-                    layout="intrinsic" 
+                  <img
                     src={isSelected ? quote.selected_image : quote.default_image} 
                     width="260" 
                     height="260" 

@@ -1,7 +1,6 @@
 import type { NextPage } from 'next';
 import { useState, useContext, useCallback, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 import AppContext from '../context/appContext';
 import DispatchContext from '../context/dispatchContext';
@@ -62,8 +61,7 @@ const Machine: NextPage = () => {
                   key={machine.id}
                   onClick={(e) => handleMachineSelection(e, machine.type)}
                 >
-                  <Image
-                    layout="intrinsic"
+                  <img
                     src={machine.image}
                     width="214"
                     height="337"

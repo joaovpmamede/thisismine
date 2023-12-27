@@ -1,6 +1,5 @@
 import { useState, useContext, useCallback, useRef, forwardRef, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 import AppContext from "../context/appContext";
 import DispatchContext from "../context/dispatchContext";
@@ -86,8 +85,7 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
                   key={machine.id} 
                   onClick={(e) => handleColorSelection(e, machine.color)}
                 >
-                  <Image 
-                    layout="intrinsic" 
+                  <img
                     src={machine.image} 
                     width="214" 
                     height="337" 
