@@ -28,7 +28,6 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (pro
     const scrollAmount = scrollContainer ? scrollContainer.clientHeight + scrollContainer.scrollTop : 0;
 
     if (scrollContainer) {
-      console.log(scrollAmount);
       if (direction === 'down') {
         setScrollRow(scrollAmount);
         scrollContainer.scrollTop = scrollAmount;
