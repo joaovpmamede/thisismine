@@ -70,19 +70,30 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     router.push(`/${type}`);
   }
 
-  const handleLogin = () => {
+  async function getUser(user: string, pass: string) {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/login?user=${user}&pass=${pass}`);
+    if(!response.ok) {
+      return;
+    }
+
+    const loginResponse = await response.json();
+    return loginResponse;
+  }
+
+  async function handleLogin() {
     if (userRef.current && passRef.current) {
       const user = userRef.current.value;
       const pass = passRef.current.value;
+      const userLogin = await getUser(user, pass);
 
-      const valid = users.filter(u => u.user === user && u.pass === pass);
-      if (valid.length > 0) {
-        dispatch({ type: 'update', key: 'logged', value: 'true' });
+      if ( userLogin === true ) {
+        dispatch({ type: 'update', key: 'logged', value: true });
         dispatch({ type: 'update', key: 'loggedUser', value: user });
         window.localStorage.setItem('usession', String(Date.now() + 24 * 60 * 60 * 1000));
+        window.localStorage.setItem('user', String(user));
       } else {
         if (messageRef.current) {
-          messageRef.current.innerHTML = 'Dados inválidos';
+          messageRef.current.innerHTML = userLogin;
         }
       }
     }
@@ -95,9 +106,11 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const uSession = window.localStorage.getItem('usession');
+      const user = window.localStorage.getItem('user');
       const now = Date.now();
       if (uSession && now <= parseInt(uSession, 10)) {
-        dispatch({ type: 'update', key: 'logged', value: 'true' });
+        dispatch({ type: 'update', key: 'logged', value: true });
+        dispatch({ type: 'update', key: 'loggedUser', value: user });
       }
     }
   }, []);
