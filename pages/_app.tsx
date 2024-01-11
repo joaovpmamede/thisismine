@@ -74,7 +74,6 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   }
 
   const handleLogin = () => {
-      
     if( selectRef.current)  {
       const event = selectRef.current.value;
       if(  !event) {
@@ -133,7 +132,12 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
 
       const events = await response.json();
       
-      if (events.length > 1) {
+      if (events.length === 0) {
+        setEvents(false);
+        if (messageRef.current) {
+          messageRef.current.innerHTML = 'Não existem festivais ativos';
+        }
+      } else if (events.length > 1) {
         setEvents(events);
       } else {
         window.localStorage.setItem('currentEvent', String(events[0]));
@@ -176,9 +180,27 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
             <div className="login">
               <h1 className="login__title" >Login</h1>
               <label className="login__label">User</label>
-              <input className="login__input" name="user" type="text" ref={userRef} />
+              <input 
+                className={[
+                  "login__input",
+                  !events ? 'login__input--disabled' : '',
+                ].join(' ')} 
+                name="user" 
+                type="text" 
+                ref={userRef} 
+                disabled={!events? true : false} 
+              />
               <label className="login__label">Password</label>
-              <input className="login__input" name="pass" type="password" ref={passRef} />
+              <input 
+                className={[
+                  "login__input",
+                  !events ? 'login__input--disabled' : '',
+                ].join(' ')} 
+                name="pass" 
+                type="password" 
+                ref={passRef} 
+                disabled={!events? true : false} 
+              />
               { events.length > 1 && (
                 <div className="">
                   <label className="login__label">Selecciona um festival</label>

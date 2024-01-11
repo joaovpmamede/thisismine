@@ -103,6 +103,10 @@ button {
   height: 24px;
 }
 
+.login__input--disabled {
+  background-color: #ddd !important;
+}
+
 .login__label {
   font: 300 14px/24px 'IBM Plex Mono', monospace;
   color: #666;
