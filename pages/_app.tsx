@@ -84,7 +84,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         }
       }
     }
-    
+
     if (userRef.current && passRef.current) {
       const user = userRef.current.value;
       const pass = passRef.current.value;
@@ -188,8 +188,8 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
                     ref={selectRef}
                   >
                     <option value="">--Selecciona um festival--</option>
-                    {events.map((event: any) => (
-                      <option value={event}>{event}</option>
+                    {events.map((event: any, index: number) => (
+                      <option key={index} value={event}>{event}</option>
                     ))}
                   </select>
                 </div>
