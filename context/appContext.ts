@@ -10,6 +10,7 @@ export const initialState = {
   quote: null,
   logged: false,
   loggedUser: null,
+  currentEvent: null,
   rotation: false,
   votingType: 'icons',
   votedSelection: [],

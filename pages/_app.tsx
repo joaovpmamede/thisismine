@@ -27,6 +27,7 @@ export type AppState = {
   quote: string | null;
   logged: boolean;
   loggedUser: string | null;
+  currentEvent: string | null;
   rotation: boolean;
   votingType: string,
   votedSelection: Array<string>,
@@ -59,8 +60,10 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const { type, logged, votingType, machine } = state;
 
+  const [events, setEvents] = useState<any>([]);
   const userRef = useRef<HTMLInputElement>(null);
   const passRef = useRef<HTMLInputElement>(null);
+  const selectRef = useRef<HTMLSelectElement>(null);
   const messageRef = useRef<HTMLParagraphElement>(null);
   const router = useRouter();
   const currentPage = router.pathname;
@@ -70,30 +73,31 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     router.push(`/${type}`);
   }
 
-  async function getUser(user: string, pass: string) {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/login?user=${user}&pass=${pass}`);
-    if(!response.ok) {
-      return;
+  const handleLogin = () => {
+      
+    if( selectRef.current)  {
+      const event = selectRef.current.value;
+      if(  !event) {
+        if (messageRef.current) {
+          messageRef.current.innerHTML = 'Selecciona um festival';
+          return false;
+        }
+      }
     }
-
-    const loginResponse = await response.json();
-    return loginResponse;
-  }
-
-  async function handleLogin() {
+    
     if (userRef.current && passRef.current) {
       const user = userRef.current.value;
       const pass = passRef.current.value;
-      const userLogin = await getUser(user, pass);
 
-      if ( userLogin === true ) {
-        dispatch({ type: 'update', key: 'logged', value: true });
+      const valid = users.filter(u => u.user === user && u.pass === pass);
+      if (valid.length > 0) {
+        dispatch({ type: 'update', key: 'logged', value: 'true' });
         dispatch({ type: 'update', key: 'loggedUser', value: user });
         window.localStorage.setItem('usession', String(Date.now() + 24 * 60 * 60 * 1000));
         window.localStorage.setItem('user', String(user));
       } else {
         if (messageRef.current) {
-          messageRef.current.innerHTML = userLogin;
+          messageRef.current.innerHTML = 'Dados inválidos';
         }
       }
     }
@@ -103,16 +107,41 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     dispatch({ type: "update", key: 'votingType', value: type });
   }
 
+  const setCurrentEvent = (event: string) => {
+    window.localStorage.setItem('currentEvent', String(event));
+    dispatch({ type: 'update', key: 'currentEvent', value: event });
+  }
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const uSession = window.localStorage.getItem('usession');
       const user = window.localStorage.getItem('user');
       const now = Date.now();
       if (uSession && now <= parseInt(uSession, 10)) {
-        dispatch({ type: 'update', key: 'logged', value: true });
+        dispatch({ type: 'update', key: 'logged', value: 'true' });
         dispatch({ type: 'update', key: 'loggedUser', value: user });
       }
     }
+  }, []);
+
+  useEffect(() => {
+    async function loadEvents() {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/events`);
+      if(!response.ok) {
+        return;
+      }
+
+      const events = await response.json();
+      
+      if (events.length > 1) {
+        setEvents(events);
+      } else {
+        window.localStorage.setItem('currentEvent', String(events[0]));
+        dispatch({ type: 'update', key: 'currentEvent', value: events[0] });
+      }
+    }
+
+    loadEvents();
   }, []);
 
   return (
@@ -150,6 +179,21 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
               <input className="login__input" name="user" type="text" ref={userRef} />
               <label className="login__label">Password</label>
               <input className="login__input" name="pass" type="password" ref={passRef} />
+              { events.length > 1 && (
+                <div className="">
+                  <label className="login__label">Selecciona um festival</label>
+                  <select 
+                    onChange={(e) => setCurrentEvent(e.target.value)}
+                    className='login__select'
+                    ref={selectRef}
+                  >
+                    <option value="">--Selecciona um festival--</option>
+                    {events.map((event: any) => (
+                      <option value={event}>{event}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <button className="login__btn" onClick={() => handleLogin()}>Login</button>
               <p className="login__message" ref={messageRef}></p>
             </div>

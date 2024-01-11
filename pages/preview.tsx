@@ -88,7 +88,7 @@ const initialState = {
 const Preview: NextPage = () => {
   const { state } = useContext(AppContext);
   const [{ showBtn, actionLabel, action, successMsg, errorMsg }, dispatch] = useReducer(reducer, initialState);
-  const { machine, color, type, image, icon, quote, rotation, loggedUser } = state;
+  const { machine, color, type, image, icon, quote, rotation, loggedUser, currentEvent } = state;
 
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
   const [buttonState, setButtonState] = useState<boolean | string>(false);
@@ -188,7 +188,7 @@ const Preview: NextPage = () => {
               },
               body: JSON.stringify({
                 id: 'photo',
-                user: loggedUser,
+                event: currentEvent,
               }),
             });
             if(!response.ok) {
@@ -217,7 +217,7 @@ const Preview: NextPage = () => {
   const saveImageVote = async () => {
     setButtonState('processing');
     const id = type === 'quote' ? quote : icon;
-    console.log('loggedUser', loggedUser);
+    console.log('currentEvent', currentEvent);
 
     const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/vote`, {
       method: 'POST',
@@ -227,7 +227,7 @@ const Preview: NextPage = () => {
       },
       body: JSON.stringify({
         id,
-        user: loggedUser,
+        event: currentEvent,
       }),
     });
     if(!response.ok) {

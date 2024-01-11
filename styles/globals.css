@@ -108,6 +108,15 @@ button {
   color: #666;
 }
 
+.login__select {
+  display: block;
+  width: 200px;
+  height: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #bbb;
+  font: 300 14px/24px 'IBM Plex Mono', monospace;
+}
+
 .login__btn {
   background: #75D0D1;
   border: none;
