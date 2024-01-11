@@ -217,7 +217,6 @@ const Preview: NextPage = () => {
   const saveImageVote = async () => {
     setButtonState('processing');
     const id = type === 'quote' ? quote : icon;
-    console.log('currentEvent', currentEvent);
 
     const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/vote`, {
       method: 'POST',
