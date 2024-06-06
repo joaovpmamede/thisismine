@@ -2,6 +2,6 @@
 module.exports = {
   reactStrictMode: true,
   images: {
-    domains: ['s3.amazonaws.com', 'www.uniqos.test', 'iqos.minuscode.com'],
+    domains: ['s3.amazonaws.com', 'iqos.minuscode.com'],
   },
-}
+};
