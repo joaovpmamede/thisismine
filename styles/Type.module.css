@@ -1,4 +1,8 @@
 .item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   padding: 90px 36px 36px 36px;
   position: relative;
@@ -7,28 +11,21 @@
 .item_svg {
   width: 40%;
   max-width: 86px;
+  margin-bottom: 24px;
 }
 
 .item_title {
-  font: 700 18px/17px 'IBM Plex Mono',  monospace;
+  font: 700 18px/17px 'IBM Plex Mono', monospace;
   text-transform: uppercase;
-  color: #36333F;
-  padding: 117px 0 23px;
-  position: absolute;
+  color: #36333f;
   width: 100%;
   text-align: center;
-  padding: 0 20px;
-  top: 60%;
-  left: 0;
+  margin-bottom: 14px;
 }
 
 .item_content {
   font: 400 14px/20px 'IBM Plex Mono', monospace;
-  color: #36333F;
-  position: absolute;
+  color: #36333f;
   width: 100%;
   text-align: center;
-  padding: 0 40px;
-  top: 70%;
-  left: 0;
 }

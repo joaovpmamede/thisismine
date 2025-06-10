@@ -11,7 +11,8 @@ const Machine: NextPage = () => {
   const dispatch = useContext(DispatchContext);
   const { machine } = state;
 
-  const [selected, setSelected] = useState<AppContext['state']['machine']>(machine);
+  const [selected, setSelected] =
+    useState<AppContext['state']['machine']>(machine);
 
   const handleMachineSelection = useCallback(
     (e: any, type: string) => {
@@ -29,8 +30,10 @@ const Machine: NextPage = () => {
   const [machines, setMachines] = useState([]);
   useEffect(() => {
     async function loadPosts() {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/machine-models`);
-      if(!response.ok) {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/machine-models`
+      );
+      if (!response.ok) {
         return;
       }
 
@@ -63,8 +66,8 @@ const Machine: NextPage = () => {
                 >
                   <img
                     src={machine.image}
-                    width="214"
-                    height="337"
+                    // width="214"
+                    // height="337"
                     alt={machine.name}
                   />
                 </li>
