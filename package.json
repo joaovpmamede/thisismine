@@ -14,7 +14,7 @@
   "dependencies": {
     "@aws-cdk/aws-s3": "^1.138.0",
     "@aws-cdk/core": "^1.138.0",
-    "@netlify/plugin-nextjs": "^5.11.2",
+    "@netlify/plugin-nextjs": "4.41.3",
     "aws-sdk": "^2.1144.0",
     "google-spreadsheet": "^3.3.0",
     "next": "12.0.7",
