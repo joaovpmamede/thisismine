@@ -1,0 +1,10 @@
+.item {
+  overflow: hidden;
+}
+
+.image {
+  width: auto;
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}

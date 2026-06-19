@@ -8,6 +8,7 @@ export const initialState = {
   type: null,
   icon: null,
   quote: null,
+  design: null,
   logged: false,
   loggedUser: null,
   currentEvent: null,

@@ -5,6 +5,12 @@ import Link from 'next/link';
 import AppContext from "../context/appContext";
 import styles from '../styles/Preview.module.css';
 import Button from '../components/Button';
+import veevAzul1Design from '../assets/images/veev-azul-1-design.png';
+import veevAzul2Design from '../assets/images/veev-azul-2-design.png';
+import veevAzul3Design from '../assets/images/veev-azul-3-design.png';
+import veevRoxo1Design from '../assets/images/veev-roxo-1-design.png';
+import veevRoxo2Design from '../assets/images/veev-roxo-2-design.png';
+import veevRoxo3Design from '../assets/images/veev-roxo-3-design.png';
 
 type State = {
   showBtn: boolean;
@@ -85,10 +91,23 @@ const initialState = {
   errorMsg: '',
 }
 
+const designPreviews = {
+  azul: {
+    '1': veevAzul1Design,
+    '2': veevAzul2Design,
+    '3': veevAzul3Design,
+  },
+  roxo: {
+    '1': veevRoxo1Design,
+    '2': veevRoxo2Design,
+    '3': veevRoxo3Design,
+  },
+};
+
 const Preview: NextPage = () => {
   const { state } = useContext(AppContext);
   const [{ showBtn, actionLabel, action, successMsg, errorMsg }, dispatch] = useReducer(reducer, initialState);
-  const { machine, color, type, image, icon, quote, rotation, loggedUser, currentEvent } = state;
+  const { machine, color, type, image, icon, quote, design, rotation, loggedUser, currentEvent } = state;
 
   const rotationCanvas = useRef<HTMLCanvasElement>(null);
   const [buttonState, setButtonState] = useState<boolean | string>(false);
@@ -117,7 +136,7 @@ const Preview: NextPage = () => {
       setPreview(preview);
     }
 
-    if (type !== 'portrait') {
+    if (type !== 'portrait' && type !== 'design') {
       loadPosts();
     }
   }, []);
@@ -216,7 +235,7 @@ const Preview: NextPage = () => {
 
   const saveImageVote = async () => {
     setButtonState('processing');
-    const id = type === 'quote' ? quote : icon;
+    const id = type === 'design' ? `${machine}-${color}-design-${design}` : type === 'quote' ? quote : icon;
 
     const response = await fetch(`${process.env.NEXT_PUBLIC_WORDPRESS_API_URL}/wp-json/uniqos/v1/vote`, {
       method: 'POST',
@@ -243,6 +262,10 @@ const Preview: NextPage = () => {
     }
   }
   const portrait_preview = `portrait_preview_${machine}`;
+  const designPreview =
+    color === 'azul' || color === 'roxo'
+      ? designPreviews[color][design as '1' | '2' | '3']
+      : null;
 
   return (
     <div className="container">
@@ -264,6 +287,11 @@ const Preview: NextPage = () => {
           {(type === 'quote' || type === 'icons') &&
             /*eslint-disable-next-line @next/next/no-img-element */
             <img className={styles.quotes_preview} src={preview} alt="Preview" />
+          }
+
+          {type === 'design' && designPreview &&
+            /*eslint-disable-next-line @next/next/no-img-element */
+            <img className={styles.quotes_preview} src={designPreview.src} alt="Preview" />
           }
         </div>
       </div>

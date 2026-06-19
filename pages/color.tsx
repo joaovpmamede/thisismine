@@ -35,6 +35,7 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (
 
   useEffect(() => {
     dispatch({ type: 'update', key: 'type', value: null });
+    dispatch({ type: 'update', key: 'design', value: null });
   }, []);
 
   const handleScroll = (direction: string) => {
@@ -130,7 +131,9 @@ const ScrollableComponent: React.ForwardRefRenderFunction<HTMLDivElement> = (
           )}
           {color && (
             <Button dir="rightBtn" bgcolor="#36333F">
-              <Link href={'/type'}>Avançar</Link>
+              <Link href={machine === 'veev' ? '/design' : '/type'}>
+                Avançar
+              </Link>
             </Button>
           )}
         </div>

@@ -25,6 +25,7 @@ export type AppState = {
   image: string | null;
   icon: string | null;
   quote: string | null;
+  design: string | null;
   logged: boolean;
   loggedUser: string | null;
   currentEvent: string | null;
