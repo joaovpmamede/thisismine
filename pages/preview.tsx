@@ -5,12 +5,12 @@ import Link from 'next/link';
 import AppContext from "../context/appContext";
 import styles from '../styles/Preview.module.css';
 import Button from '../components/Button';
-import veevAzul1Design from '../assets/images/veev-azul-1-design.png';
-import veevAzul2Design from '../assets/images/veev-azul-2-design.png';
-import veevAzul3Design from '../assets/images/veev-azul-3-design.png';
-import veevRoxo1Design from '../assets/images/veev-roxo-1-design.png';
-import veevRoxo2Design from '../assets/images/veev-roxo-2-design.png';
-import veevRoxo3Design from '../assets/images/veev-roxo-3-design.png';
+import veevAzul1 from '../assets/images/veev-azul-1.png';
+import veevAzul2 from '../assets/images/veev-azul-2.png';
+import veevAzul3 from '../assets/images/veev-azul-3.png';
+import veevRoxo1 from '../assets/images/veev-roxo-1.png';
+import veevRoxo2 from '../assets/images/veev-roxo-2.png';
+import veevRoxo3 from '../assets/images/veev-roxo-3.png';
 
 type State = {
   showBtn: boolean;
@@ -93,14 +93,14 @@ const initialState = {
 
 const designPreviews = {
   azul: {
-    '1': veevAzul1Design,
-    '2': veevAzul2Design,
-    '3': veevAzul3Design,
+    '1': veevAzul1,
+    '2': veevAzul2,
+    '3': veevAzul3,
   },
   roxo: {
-    '1': veevRoxo1Design,
-    '2': veevRoxo2Design,
-    '3': veevRoxo3Design,
+    '1': veevRoxo1,
+    '2': veevRoxo2,
+    '3': veevRoxo3,
   },
 };
 

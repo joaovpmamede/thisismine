@@ -6,23 +6,23 @@ import AppContext from '../context/appContext';
 import DispatchContext from '../context/dispatchContext';
 import Button from '../components/Button';
 import styles from '../styles/Design.module.css';
-import veevAzul1 from '../assets/images/veev-azul-1.png';
-import veevAzul2 from '../assets/images/veev-azul-2.png';
-import veevAzul3 from '../assets/images/veev-azul-3.png';
-import veevRoxo1 from '../assets/images/veev-roxo-1.png';
-import veevRoxo2 from '../assets/images/veev-roxo-2.png';
-import veevRoxo3 from '../assets/images/veev-roxo-3.png';
+import veevAzul1Design from '../assets/images/veev-azul-1-design.png';
+import veevAzul2Design from '../assets/images/veev-azul-2-design.png';
+import veevAzul3Design from '../assets/images/veev-azul-3-design.png';
+import veevRoxo1Design from '../assets/images/veev-roxo-1-design.png';
+import veevRoxo2Design from '../assets/images/veev-roxo-2-design.png';
+import veevRoxo3Design from '../assets/images/veev-roxo-3-design.png';
 
 const designs = {
   azul: [
-    { id: '1', image: veevAzul1, name: 'VEEV azul design 1' },
-    { id: '2', image: veevAzul2, name: 'VEEV azul design 2' },
-    { id: '3', image: veevAzul3, name: 'VEEV azul design 3' },
+    { id: '1', image: veevAzul1Design, name: 'VEEV azul design 1' },
+    { id: '2', image: veevAzul2Design, name: 'VEEV azul design 2' },
+    { id: '3', image: veevAzul3Design, name: 'VEEV azul design 3' },
   ],
   roxo: [
-    { id: '1', image: veevRoxo1, name: 'VEEV roxo design 1' },
-    { id: '2', image: veevRoxo2, name: 'VEEV roxo design 2' },
-    { id: '3', image: veevRoxo3, name: 'VEEV roxo design 3' },
+    { id: '1', image: veevRoxo1Design, name: 'VEEV roxo design 1' },
+    { id: '2', image: veevRoxo2Design, name: 'VEEV roxo design 2' },
+    { id: '3', image: veevRoxo3Design, name: 'VEEV roxo design 3' },
   ],
 };
 
